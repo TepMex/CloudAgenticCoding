@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">КПТ</string>
+    <string name="tab_chains">Записи</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="back_step">Предыдущий шаг</string>
+    <string name="forward_step">Следующий шаг</string>
+    <string name="save_step">Сохранить шаг</string>
+    <string name="save_disabled">Сохранить, нет текста</string>
+    <string name="finish_chain">Завершить цепочку</string>
+    <string name="finish_disabled">Завершить, нет текста</string>
+    <string name="open_capture">К записи</string>
+    <string name="hint_a">Что произошло или чего захотелось?</string>
+    <string name="hint_b">Какая мысль или убеждение включились?</string>
+    <string name="hint_c">Что вы почувствовали и что сделали?</string>
+    <string name="hint_d">Какие факты это не подтверждают?</string>
+    <string name="hint_e">Какая мысль ближе к фактам?</string>
+    <string name="hint_f">Что произошло после и как вы это оцениваете?</string>
+    <string name="chains_empty">Пока нет цепочек. Пройдите шаги A–F — готовая запись появится здесь.</string>
+    <string name="draft_at">Черновик на шаге %1$s</string>
+    <string name="copy">Скопировать</string>
+    <string name="delete">Удалить</string>
+    <string name="dismiss">Отмена</string>
+    <string name="reset">Сбросить</string>
+    <string name="delete_chain_title">Удалить цепочку?</string>
+    <string name="delete_chain_body">Запись от %1$s будет удалена с устройства.</string>
+    <string name="notice_committed">Цепочка сохранена</string>
+    <string name="notice_incomplete">Сначала заполните %1$s</string>
+    <string name="notice_save_failed">Не удалось сохранить</string>
+    <string name="notice_delete_failed">Не удалось удалить</string>
+    <string name="notice_copied">Скопировано</string>
+    <string name="notice_deleted">Удалено</string>
+    <string name="settings_speed">Скорость</string>
+    <string name="settings_haptic">Вибрация при сохранении</string>
+    <string name="settings_keyboard">Клавиатура сразу</string>
+    <string name="settings_draft">Черновик</string>
+    <string name="settings_draft_hint">Черновик хранится, пока вы не завершите шаг F или не сбросите его.</string>
+    <string name="reset_draft">Сбросить черновик</string>
+    <string name="reset_draft_title">Сбросить черновик?</string>
+    <string name="reset_draft_body">Незавершённая цепочка будет стёрта. Сохранённые записи останутся.</string>
+    <string name="settings_data">На устройстве</string>
+    <string name="count_chains">Цепочек: %1$d</string>
+    <string name="clear_all">Удалить все цепочки</string>
+    <string name="clear_all_title">Удалить все цепочки?</string>
+    <string name="clear_all_body">Будут удалены записи: %1$d. Черновик останется.</string>
+    <string name="version_line">КПТ · %1$s</string>
+</resources>
