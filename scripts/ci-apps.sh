@@ -56,6 +56,7 @@ ANDROID_APPS=(
   ear-eye-t
   pacholli
   assumptions
+  kpt
 )
 
 # Repo-root files copied onto the site on every publish.
