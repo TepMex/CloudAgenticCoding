@@ -37,7 +37,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `mandarin-kanshu-pengyou` | [mandarin-kanshu-pengyou](https://tepmex.github.io/CloudAgenticCoding/mandarin-kanshu-pengyou/) | 看书朋友 · local-first Chinese EPUB reading companion |
 | `mandarin-koan` | [mandarin-koan](https://tepmex.github.io/CloudAgenticCoding/mandarin-koan/) | Mandarin Koan |
 | `map-of-chinese` | [map-of-chinese](https://tepmex.github.io/CloudAgenticCoding/map-of-chinese/) | Map of Chinese · Mandarin characters on an initial × final matrix |
-| `mifit-globalstat` | [mifit-globalstat](https://tepmex.github.io/CloudAgenticCoding/mifit-globalstat/) | mifit-globalstat · Mi Fitness steps, calories, and sleep by month (APK) |
+| `mifit-globalstat` | [mifit-globalstat](https://tepmex.github.io/CloudAgenticCoding/mifit-globalstat/) | mifit-globalstat · Mi Fitness steps, calories, and sleep by month, with CSV export (APK) |
 | `mock-br-lk` | [mock-br-lk](https://tepmex.github.io/CloudAgenticCoding/mock-br-lk/) | BRY Chinese · mock student cabinet: hero choice, map of China, quizzes (IndexedDB) |
 | `my-ai-recs` | [my-ai-recs](https://tepmex.github.io/CloudAgenticCoding/my-ai-recs/) | Мои рекомендации · листы опубликованной таблицы как разделы сайта |
 | `my-week` | [my-week](https://tepmex.github.io/CloudAgenticCoding/my-week/) | НЕДЕЛЯ · My Week, Monday sprint checklist (APK) |

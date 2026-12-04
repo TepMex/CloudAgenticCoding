@@ -28,6 +28,12 @@ fun GlobalStatAppShell(
     val stats by vm.stats.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    val exportCsv = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv"),
+    ) { uri ->
+        if (uri != null) vm.saveCsv(context.contentResolver, uri)
+    }
+
     val webLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
@@ -84,6 +90,7 @@ fun GlobalStatAppShell(
             state = stats,
             onMetric = vm::onMetric,
             onSync = vm::sync,
+            onExport = { exportCsv.launch("mifit-globalstat.csv") },
             onSignOut = vm::signOut,
             modifier = modifier.fillMaxSize(),
         )

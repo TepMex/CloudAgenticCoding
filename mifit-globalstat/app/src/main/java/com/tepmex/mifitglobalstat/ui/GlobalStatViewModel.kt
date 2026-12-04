@@ -1,11 +1,14 @@
 package com.tepmex.mifitglobalstat.ui
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.tepmex.mifitglobalstat.data.GlobalStatRepository
 import com.tepmex.mifitglobalstat.domain.MonthlyStats
 import com.tepmex.mifitglobalstat.domain.StatMetric
+import com.tepmex.mifitglobalstat.domain.StatsCsv
 import com.tepmex.mifitglobalstat.domain.YearBand
 import com.tepmex.mifitglobalstat.mi.AuthException
 import com.tepmex.mifitglobalstat.mi.BrowserLoginCancelledException
@@ -15,6 +18,8 @@ import com.tepmex.mifitglobalstat.mi.DeviceUntrustedException
 import com.tepmex.mifitglobalstat.mi.NotificationUrlRequiredException
 import com.tepmex.mifitglobalstat.ui.login.LoginStep
 import com.tepmex.mifitglobalstat.ui.login.LoginUiState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +31,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 sealed interface LoginNavEvent {
     data class OpenBrowser(val url: String) : LoginNavEvent
@@ -36,6 +42,7 @@ sealed interface LoginNavEvent {
 data class StatsUiState(
     val metric: StatMetric = StatMetric.Steps,
     val bands: List<YearBand> = emptyList(),
+    val hasSamples: Boolean = false,
     val syncing: Boolean = false,
     val progress: String? = null,
     val statusMessage: String? = null,
@@ -64,6 +71,7 @@ class GlobalStatViewModel(
         meta.copy(
             metric = metric,
             bands = MonthlyStats.bands(samples, metric),
+            hasSamples = samples.isNotEmpty(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsUiState())
 
@@ -233,6 +241,24 @@ class GlobalStatViewModel(
                 _login.update { LoginUiState() }
             } catch (e: Exception) {
                 _login.update { it.copy(busy = false, error = e.message ?: "Verification failed") }
+            }
+        }
+    }
+
+    fun saveCsv(resolver: ContentResolver, uri: Uri) {
+        val csv = StatsCsv.render(repository.samples.value)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val stream = resolver.openOutputStream(uri)
+                        ?: error("Не удалось сохранить файл")
+                    stream.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
+                }
+                _meta.update { it.copy(statusMessage = "CSV сохранён", error = null) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _meta.update { it.copy(error = e.message ?: "Не удалось сохранить CSV") }
             }
         }
     }

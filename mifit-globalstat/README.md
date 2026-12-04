@@ -2,6 +2,8 @@
 
 Android yearbook for Mi Fitness **steps**, **calories**, **sleep duration**, and **sleep score**. Signs in with a Xiaomi account (browser Custom Tabs / in-app WebView, same flow as [running-log](../running-log) and [ideal-timing](../ideal-timing)), syncs daily reports, and shows one row of twelve months per year. Years stack from oldest to newest. Under each row is the percent change versus the same month last year. Pick the metric at the top.
 
+**CSV** in the top bar saves that whole yearbook: every month, all four metrics, and the percent beside each value, as plain numbers.
+
 See [SPEC.md](./SPEC.md).
 
 ## Requirements

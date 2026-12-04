@@ -59,6 +59,7 @@ fun StatsScreen(
     state: StatsUiState,
     onMetric: (StatMetric) -> Unit,
     onSync: () -> Unit,
+    onExport: () -> Unit,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -74,6 +75,9 @@ fun StatsScreen(
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 actions = {
+                    if (state.hasSamples) {
+                        TextButton(onClick = onExport) { Text("CSV") }
+                    }
                     if (state.syncing) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(22.dp),
