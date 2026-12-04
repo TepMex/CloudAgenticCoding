@@ -1,5 +1,7 @@
 package com.tepmex.inbox.ui
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -11,9 +13,13 @@ import com.tepmex.inbox.data.CaptureRepository
 import com.tepmex.inbox.domain.Capture
 import com.tepmex.inbox.domain.CaptureActions
 import com.tepmex.inbox.domain.CaptureCounts
+import com.tepmex.inbox.domain.InboxStats
 import com.tepmex.inbox.domain.ScheduleAttempt
 import com.tepmex.inbox.notify.InboxSettings
 import com.tepmex.inbox.notify.ReminderAlarms
+import java.time.LocalDate
+import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,11 +27,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Notice {
     SaveFailed,
     TimePassed,
     Copied,
+    Exported,
+    ExportFailed,
 }
 
 sealed interface LaunchEffect {
@@ -50,6 +59,9 @@ class InboxViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val archive: StateFlow<List<Capture>> = repository.observeArchive()
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val createdAtMillis: StateFlow<List<Long>?> = repository.observeCreatedAt()
+        .map<List<Long>, List<Long>?> { it }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val counts: StateFlow<CaptureCounts> = repository.observeCounts()
         .stateIn(viewModelScope, SharingStarted.Eagerly, CaptureCounts(0, 0, 0))
 
@@ -125,6 +137,22 @@ class InboxViewModel(
 
     fun copied() {
         _notices.tryEmit(Notice.Copied)
+    }
+
+    fun writeStatistics(resolver: ContentResolver, uri: Uri) {
+        val stamps = createdAtMillis.value ?: return
+        val zone = ZoneId.systemDefault()
+        val csv = InboxStats.csv(stamps, LocalDate.now(zone), zone)
+        viewModelScope.launch {
+            val written = withContext(Dispatchers.IO) {
+                runCatching {
+                    resolver.openOutputStream(uri)?.use { stream ->
+                        stream.write(csv.toByteArray(Charsets.UTF_8))
+                    } ?: error("no stream")
+                }.isSuccess
+            }
+            _notices.emit(if (written) Notice.Exported else Notice.ExportFailed)
+        }
     }
 
     fun setHaptic(value: Boolean) = settings.setHaptic(value)

@@ -16,6 +16,8 @@ class CaptureRepository(private val dao: CaptureDao) {
 
     fun observeArchive(): Flow<List<Capture>> = observe(Place.ARCHIVE, CaptureActions::sortArchive)
 
+    fun observeCreatedAt(): Flow<List<Long>> = dao.observeCreatedAt()
+
     fun observeCounts(): Flow<CaptureCounts> = combine(
         observeInbox(),
         observeReminders(),

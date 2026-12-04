@@ -20,6 +20,7 @@ object Routes {
     const val PROCESS = "process/{id}"
     const val REMINDERS = "reminders"
     const val ARCHIVE = "archive"
+    const val STATS = "stats"
     const val SETTINGS = "settings"
 
     fun process(id: Long): String = "process/$id"
@@ -36,7 +37,7 @@ fun tabForRoute(route: String?): Tab = when {
     route == null || route == Routes.CAPTURE -> Tab.Capture
     route == Routes.INBOX || route.startsWith("process") -> Tab.Inbox
     route == Routes.REMINDERS -> Tab.Reminders
-    route == Routes.ARCHIVE -> Tab.Archive
+    route == Routes.ARCHIVE || route == Routes.STATS -> Tab.Archive
     route == Routes.SETTINGS -> Tab.Settings
     else -> Tab.Capture
 }

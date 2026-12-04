@@ -8,6 +8,7 @@ Fast Android capture inbox for thoughts, ideas, reminders, and loose text. The U
 - Inbox to process a note or turn it into a reminder
 - Exact alarms and a high-importance notification; firing moves the note to the archive
 - Archive keeps creation time plus either the processing time or the notification time
+- Statistics count captures by day (a month), week (3 months), and month (a year), and export the full history as CSV
 - Settings for haptic feedback, keyboard, lock-screen text, and notification access
 
 ## Requirements
