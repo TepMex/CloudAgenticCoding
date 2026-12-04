@@ -57,6 +57,7 @@ ANDROID_APPS=(
   pacholli
   assumptions
   kpt
+  mifit-globalstat
 )
 
 # Repo-root files copied onto the site on every publish.

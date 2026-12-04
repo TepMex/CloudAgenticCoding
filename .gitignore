@@ -122,3 +122,8 @@ hei-launcher/local.properties
 corne-game/.gradle/
 corne-game/**/build/
 corne-game/local.properties
+
+# Android (mifit-globalstat)
+mifit-globalstat/.gradle/
+mifit-globalstat/**/build/
+mifit-globalstat/local.properties
