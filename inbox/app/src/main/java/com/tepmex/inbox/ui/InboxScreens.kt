@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -21,9 +22,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -111,53 +115,101 @@ fun RemindersScreen(
 @Composable
 fun ArchiveScreen(
     viewModel: InboxViewModel,
+    onStatistics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val items by viewModel.archive.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    ItemList(
-        title = stringResource(R.string.tab_archive),
-        items = items,
-        empty = stringResource(R.string.archive_empty),
-        modifier = modifier,
-    ) { item ->
-        val stamp = CaptureActions.archiveStamp(item)
-        val second = when (stamp?.kind) {
-            ArchiveStampKind.Processed -> stringResource(
-                R.string.archive_processed,
-                formatStamp(context, stamp.atMillis),
-            )
-            ArchiveStampKind.Notified -> stringResource(
-                R.string.archive_notified,
-                formatStamp(context, stamp.atMillis),
-            )
-            null -> null
-        }
-        val copy = rememberCopy()
-        Column(
-            modifier = Modifier.combinedClickable(
-                onClick = {},
-                onLongClick = {
-                    copy(item.text)
-                    viewModel.copied()
-                },
-                onLongClickLabel = stringResource(R.string.copy),
-            ),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+    Column(modifier = modifier.fillMaxSize()) {
+        Text(
+            text = stringResource(R.string.tab_archive),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .semantics { heading() },
+        )
+        Button(
+            onClick = onStatistics,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .heightIn(min = 48.dp),
         ) {
-            Text(text = item.text, style = MaterialTheme.typography.bodyLarge)
+            Icon(Icons.Outlined.BarChart, contentDescription = null)
             Text(
-                text = stringResource(R.string.archive_created, formatStamp(context, item.createdAtMillis)),
+                text = stringResource(R.string.stats_open),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
+        if (items.isEmpty()) {
+            Text(
+                text = stringResource(R.string.archive_empty),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(16.dp),
+            )
+        } else {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                items.forEach { item ->
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp)) {
+                            ArchiveCard(item = item, context = context, onCopied = viewModel::copied)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ArchiveCard(
+    item: Capture,
+    context: Context,
+    onCopied: () -> Unit,
+) {
+    val stamp = CaptureActions.archiveStamp(item)
+    val second = when (stamp?.kind) {
+        ArchiveStampKind.Processed -> stringResource(
+            R.string.archive_processed,
+            formatStamp(context, stamp.atMillis),
+        )
+        ArchiveStampKind.Notified -> stringResource(
+            R.string.archive_notified,
+            formatStamp(context, stamp.atMillis),
+        )
+        null -> null
+    }
+    val copy = rememberCopy()
+    Column(
+        modifier = Modifier.combinedClickable(
+            onClick = {},
+            onLongClick = {
+                copy(item.text)
+                onCopied()
+            },
+            onLongClickLabel = stringResource(R.string.copy),
+        ),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(text = item.text, style = MaterialTheme.typography.bodyLarge)
+        Text(
+            text = stringResource(R.string.archive_created, formatStamp(context, item.createdAtMillis)),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (second != null) {
+            Text(
+                text = second,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            if (second != null) {
-                Text(
-                    text = second,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
         }
     }
 }

@@ -98,6 +98,7 @@ class CaptureActionsTest {
         assertEquals(Tab.Inbox, tabForRoute("process/4"))
         assertEquals(Tab.Reminders, tabForRoute(Routes.REMINDERS))
         assertEquals(Tab.Archive, tabForRoute(Routes.ARCHIVE))
+        assertEquals(Tab.Archive, tabForRoute(Routes.STATS))
         assertEquals(Tab.Settings, tabForRoute(Routes.SETTINGS))
     }
 

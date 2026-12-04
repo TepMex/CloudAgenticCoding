@@ -62,6 +62,8 @@ fun InboxAppShell(
                 Notice.SaveFailed -> context.getString(R.string.notice_save_failed)
                 Notice.TimePassed -> context.getString(R.string.notice_time_passed)
                 Notice.Copied -> context.getString(R.string.notice_copied)
+                Notice.Exported -> context.getString(R.string.notice_exported)
+                Notice.ExportFailed -> context.getString(R.string.notice_export_failed)
             }
             snackbar.showSnackbar(text)
         }
@@ -131,7 +133,18 @@ fun InboxAppShell(
                 )
             }
             composable(Routes.REMINDERS) { RemindersScreen(viewModel = viewModel) }
-            composable(Routes.ARCHIVE) { ArchiveScreen(viewModel = viewModel) }
+            composable(Routes.ARCHIVE) {
+                ArchiveScreen(
+                    viewModel = viewModel,
+                    onStatistics = { nav.navigate(Routes.STATS) },
+                )
+            }
+            composable(Routes.STATS) {
+                StatisticsScreen(
+                    viewModel = viewModel,
+                    onBack = { nav.popBackStack() },
+                )
+            }
             composable(Routes.SETTINGS) { SettingsScreen(viewModel = viewModel) }
         }
     }
