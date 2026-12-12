@@ -11,31 +11,37 @@ object ModelStore {
     const val EXPECTED_SIZE = 121894048L
     const val EXPECTED_SHA256 = "c240fa0d2961413e0230b1743fea98a70624a80ffa3b4cdb86bfb7bc22724631"
 
+    const val PART_COUNT = 6
+    const val DOWNLOAD_BASE = "https://tepmex.github.io/CloudAgenticCoding/langswap-browser/model/"
+
+    fun partName(index: Int): String = "model.part%02d".format(index)
+
+    fun partUrl(index: Int): String = DOWNLOAD_BASE + partName(index)
+
     fun modelFile(context: Context): File = File(context.filesDir, MODEL_FILE)
 
-    fun ensureModel(context: Context): File {
+    fun installedModel(context: Context): File? {
         val target = modelFile(context)
-        if (target.exists() && target.length() == EXPECTED_SIZE && sha256(target) == EXPECTED_SHA256) {
-            return target
-        }
-        val tmp = File(context.filesDir, "$MODEL_FILE.tmp")
-        FileOutputStream(tmp).use { output ->
-            val names = context.assets.list("model")?.filter { it.startsWith("model.part") }?.sorted().orEmpty()
-            require(names.isNotEmpty()) { "В приложении нет частей модели E5" }
-            for (name in names) {
-                context.assets.open("model/$name").use { input -> input.copyTo(output) }
+        return if (isValid(target)) target else null
+    }
+
+    fun isValid(file: File): Boolean {
+        return file.isFile && file.length() == EXPECTED_SIZE && sha256(file) == EXPECTED_SHA256
+    }
+
+    fun concat(inputs: List<java.io.InputStream>, output: File) {
+        FileOutputStream(output).use { destination ->
+            val buffer = ByteArray(64 * 1024)
+            for (input in inputs) {
+                input.use { source ->
+                    while (true) {
+                        val read = source.read(buffer)
+                        if (read <= 0) break
+                        destination.write(buffer, 0, read)
+                    }
+                }
             }
         }
-        if (tmp.length() != EXPECTED_SIZE || sha256(tmp) != EXPECTED_SHA256) {
-            tmp.delete()
-            throw IllegalStateException("Собранная модель E5 не совпала с контрольной суммой")
-        }
-        if (target.exists()) target.delete()
-        if (!tmp.renameTo(target)) {
-            tmp.copyTo(target, overwrite = true)
-            tmp.delete()
-        }
-        return target
     }
 
     fun ensureLemmas(context: Context): File {

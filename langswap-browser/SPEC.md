@@ -10,7 +10,7 @@ LangSwap Browser is an Android reader for web pages. In Reader Mode it replaces 
 2. Reader Mode extracts the article text and shows it as readable sentences.
 3. Settings can import a SQLite database that follows schema V2.0, and can open the bundled sample database.
 4. Russian words are lemmatized locally, mapped through `alias_map`, and matched to `aliases.russian_lemma`.
-5. Context scoring uses multilingual E5-small. Inference runs on device with LiteRT, INT8 dynamic quantization, and a 128-token input.
+5. Context scoring uses multilingual E5-small. Inference runs on device with LiteRT, INT8 dynamic quantization, and a 128-token input. The model weights are not inside the APK. At launch the app asks the user to download them; inference starts only after that download.
 6. Query vectors are compared with stored 384-dimensional float32 little-endian L2-normalized embeddings.
 7. Preprocessing rules, thresholds, and ensemble parameters come from `models.settings_json`.
 8. Every matching sense is ranked, including reject senses, before the user-knowledge check. The default ensemble is `strict_3`.
@@ -41,7 +41,7 @@ LangSwap Browser is an Android reader for web pages. In Reader Mode it replaces 
 
 ## Data model
 
-The imported database stays in app storage. Page results are cached by database fingerprint, ensemble mode, and sentence text. The LiteRT model, tokenizer, and lemma dictionary are stored with the app.
+The imported database stays in app storage. Page results are cached by database fingerprint, ensemble mode, and sentence text. The tokenizer and lemma dictionary ship with the app. The LiteRT model is stored in app files only after the user downloads it.
 
 A lexeme is treated as known when at least one `user_knowledge` row for it has `is_known = 1`.
 
@@ -50,7 +50,8 @@ A lexeme is treated as known when at least one `user_knowledge` row for it has `
 - Browser chrome: address field, open, back, forward, reload, Reader Mode, settings.
 - Reader Mode shows sentences immediately and replaces words as processing finishes.
 - The word sheet shows the Chinese expression, pinyin, translation, original sentence, and original word.
-- Settings show model status, database summary, import, sample database, sample article, ensemble mode, text size, and cache clearing.
+- On launch, if the model is missing, the browser shows a prompt with a download button. Nothing is fetched until the user taps it.
+- Settings show model status, the same download action, database summary, import, sample database, sample article, ensemble mode, text size, and cache clearing.
 
 ## Out of scope
 
@@ -68,4 +69,5 @@ A lexeme is treated as known when at least one `user_knowledge` row for it has `
 - Ranking includes reject senses and applies the knowledge check only after the ensemble decision.
 - Default processing uses `strict_3`.
 - Unit tests cover window cropping, ranking, cascade early stop, vector decoding, and tokenization.
-- The release build produces a sideload-signed APK.
+- The release build produces a sideload-signed APK that does not contain the E5 weights.
+- Starting the app without a downloaded model shows the download prompt and does not begin the transfer by itself.
