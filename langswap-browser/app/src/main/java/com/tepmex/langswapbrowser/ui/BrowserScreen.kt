@@ -36,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.Surface
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -189,6 +190,13 @@ fun BrowserScreen(viewModel: BrowserViewModel, modifier: Modifier = Modifier) {
                 onFinished = viewModel::onPageFinished,
                 onNav = viewModel::onNavigationState,
             )
+            if (!state.modelReady && !state.settingsOpen && !state.readerOpen) {
+                ModelPrompt(
+                    state = state,
+                    onDownload = viewModel::downloadModel,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(12.dp),
+                )
+            }
             if (state.readerOpen) {
                 ReaderPane(state = state, viewModel = viewModel)
             }
@@ -302,6 +310,11 @@ private fun ReaderPane(state: BrowserState, viewModel: BrowserViewModel) {
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
+            if (!state.modelReady) {
+                TextButton(onClick = viewModel::downloadModel, enabled = state.modelDownload == null) {
+                    Text(if (state.modelDownload == null) "Загрузить модель" else "Загрузка")
+                }
+            }
             if (state.processing) CircularProgressIndicator(Modifier.width(22.dp).height(22.dp), strokeWidth = 2.dp)
         }
         if (state.sentences.isEmpty()) {
@@ -407,6 +420,10 @@ private fun SettingsPane(
         }
         Spacer(Modifier.height(8.dp))
         Text(state.modelStatus)
+        if (!state.modelReady) {
+            Spacer(Modifier.height(8.dp))
+            ModelDownloadButton(state, viewModel::downloadModel)
+        }
         Spacer(Modifier.height(8.dp))
         Text(state.status)
         state.lexicon?.let {
@@ -450,6 +467,36 @@ private fun SettingsPane(
             "Подстановка выполняется на устройстве. Сомнительные совпадения остаются на русском.",
             style = MaterialTheme.typography.bodySmall,
         )
+    }
+}
+
+@Composable
+private fun ModelPrompt(
+    state: BrowserState,
+    onDownload: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        tonalElevation = 3.dp,
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Модель E5-small", style = MaterialTheme.typography.titleMedium)
+            Text("Для подстановки слов нужна локальная модель LiteRT, около 116 МБ. Она скачивается отдельно и остаётся на устройстве.")
+            ModelDownloadButton(state, onDownload)
+        }
+    }
+}
+
+@Composable
+private fun ModelDownloadButton(state: BrowserState, onDownload: () -> Unit) {
+    val progress = state.modelDownload
+    if (progress != null) {
+        LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+        Text("Загрузка ${(progress * 100).toInt()}%")
+    } else {
+        Button(onClick = onDownload, enabled = !state.modelReady) { Text("Загрузить модель") }
     }
 }
 

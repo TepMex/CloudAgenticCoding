@@ -9,6 +9,7 @@ import com.tepmex.langswapbrowser.data.LemmaDictionary
 import com.tepmex.langswapbrowser.data.LexiconDatabase
 import com.tepmex.langswapbrowser.data.LexiconInfo
 import com.tepmex.langswapbrowser.nlp.E5Embedder
+import com.tepmex.langswapbrowser.nlp.ModelDownloader
 import com.tepmex.langswapbrowser.nlp.ModelStore
 import com.tepmex.langswapbrowser.nlp.PageCache
 import com.tepmex.langswapbrowser.nlp.Substitution
@@ -41,7 +42,9 @@ data class BrowserState(
     val readerOpen: Boolean = false,
     val settingsOpen: Boolean = false,
     val status: String = "Загрузите базу SQLite в настройках",
-    val modelStatus: String = "Модель ещё не подготовлена",
+    val modelStatus: String = "Модель ещё не загружена",
+    val modelReady: Boolean = false,
+    val modelDownload: Float? = null,
     val lexicon: LexiconInfo? = null,
     val mode: String = "strict_3",
     val availableModes: List<String> = listOf("strict_3", "balanced_4", "single_plain"),
@@ -77,6 +80,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private val engineLock = Mutex()
     private var engine: SubstitutionEngine? = null
     private var processJob: Job? = null
+    private var downloadJob: Job? = null
     private val pending = LinkedHashMap<Int, Int>()
     private var visibleIds: Set<Int> = emptySet()
     private var generation = 0
@@ -158,6 +162,45 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     fun setFont(size: Float) {
         prefs.edit().putFloat("font_sp", size).apply()
         _state.update { it.copy(fontSp = size) }
+    }
+
+    fun downloadModel() {
+        if (downloadJob?.isActive == true || _state.value.modelReady) return
+        downloadJob = viewModelScope.launch(Dispatchers.IO) {
+            try {
+                _state.update {
+                    it.copy(modelDownload = 0f, error = null, modelStatus = "Загрузка модели E5-small")
+                }
+                val context = getApplication<Application>()
+                val model = ModelDownloader.download(context) { fraction ->
+                    _state.update { it.copy(modelDownload = fraction) }
+                }
+                if (tokenizer == null) {
+                    tokenizer = XlmTokenizer.load(ModelStore.tokenizerFile(context))
+                }
+                embedder?.close()
+                embedder = E5Embedder(model, tokenizer!!)
+                _state.update {
+                    it.copy(
+                        modelReady = true,
+                        modelDownload = null,
+                        modelStatus = "LiteRT E5-small INT8 Dynamic, 128 токенов",
+                        error = null,
+                    )
+                }
+                rebuildEngine()
+                if (_state.value.readerOpen) restartProcessing()
+            } catch (error: Exception) {
+                _state.update {
+                    it.copy(
+                        modelDownload = null,
+                        modelReady = false,
+                        modelStatus = "Модель не загружена",
+                        error = error.message ?: "Не удалось скачать модель",
+                    )
+                }
+            }
+        }
     }
 
     fun clearCache() {
@@ -286,18 +329,29 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     private suspend fun prepareRuntime() {
         try {
-            _state.update { it.copy(modelStatus = "Подготовка LiteRT E5-small INT8, 128 токенов") }
             val context = getApplication<Application>()
-            val model = ModelStore.ensureModel(context)
-            val lemmaFile = ModelStore.ensureLemmas(context)
-            val tokenizerFile = ModelStore.tokenizerFile(context)
-            lemmas = LemmaDictionary.open(lemmaFile)
-            tokenizer = XlmTokenizer.load(tokenizerFile)
+            lemmas = LemmaDictionary.open(ModelStore.ensureLemmas(context))
+            tokenizer = XlmTokenizer.load(ModelStore.tokenizerFile(context))
+            val model = ModelStore.installedModel(context)
+            if (model == null) {
+                _state.update {
+                    it.copy(
+                        modelReady = false,
+                        modelStatus = "Модель E5-small не загружена",
+                    )
+                }
+                return
+            }
             embedder = E5Embedder(model, tokenizer!!)
-            _state.update { it.copy(modelStatus = "LiteRT E5-small INT8 Dynamic, 128 токенов") }
+            _state.update {
+                it.copy(
+                    modelReady = true,
+                    modelStatus = "LiteRT E5-small INT8 Dynamic, 128 токенов",
+                )
+            }
             rebuildEngine()
         } catch (error: Exception) {
-            _state.update { it.copy(modelStatus = "Модель недоступна", error = error.message) }
+            _state.update { it.copy(modelReady = false, modelStatus = "Модель недоступна", error = error.message) }
         }
     }
 
@@ -343,7 +397,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private fun missingReason(): String {
         return when {
             lexicon == null -> "Сначала загрузите базу SQLite"
-            embedder == null -> "Модель E5 ещё не готова"
+            embedder == null -> "Сначала загрузите модель E5"
             else -> "Обработка недоступна"
         }
     }
@@ -355,6 +409,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     override fun onCleared() {
         processJob?.cancel()
+        downloadJob?.cancel()
         embedder?.close()
         lexicon?.close()
         super.onCleared()
