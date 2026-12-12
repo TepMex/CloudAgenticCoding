@@ -58,6 +58,7 @@ ANDROID_APPS=(
   assumptions
   kpt
   mifit-globalstat
+  langswap-browser
 )
 
 # Repo-root files copied onto the site on every publish.

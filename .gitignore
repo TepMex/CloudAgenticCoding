@@ -127,3 +127,8 @@ corne-game/local.properties
 mifit-globalstat/.gradle/
 mifit-globalstat/**/build/
 mifit-globalstat/local.properties
+
+# Android (langswap-browser)
+langswap-browser/.gradle/
+langswap-browser/**/build/
+langswap-browser/local.properties
