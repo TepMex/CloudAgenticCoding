@@ -1,0 +1,129 @@
+{
+  "H0_supported": true,
+  "verdict": "Основная гипотеза поддержана по заранее заданному критерию.",
+  "checks": {
+    "H1": {
+      "supported": true,
+      "checks": {
+        "cosine_beats_cov_control": true,
+        "expressed_beats_cov_control": true,
+        "cosine_beats_random_words": true
+      },
+      "selected_cosine": 0.8672,
+      "cov_control_cosine": 0.6932,
+      "random_words_cosine": 0.7045,
+      "selected_expressed": 1.0,
+      "cov_control_expressed": 0.7932
+    },
+    "H2": {
+      "supported": true,
+      "detail": {
+        "best_small": {
+          "size": 256,
+          "cosine_mean": 0.8253
+        },
+        "best_large": {
+          "size": 512,
+          "cosine_mean": 0.8672
+        }
+      }
+    },
+    "H3": {
+      "supported": false,
+      "detail": {
+        "cosine_16": 0.7455,
+        "cosine_64": 0.8672,
+        "gain": 0.1217
+      }
+    },
+    "H4": {
+      "supported": true,
+      "detail": {
+        "best_cosine": 0.8672,
+        "max_size": 4096,
+        "saturation_size": 384,
+        "curve": [
+          {
+            "size": 64,
+            "cosine_mean": 0.5717,
+            "expressed_share": 0.109
+          },
+          {
+            "size": 128,
+            "cosine_mean": 0.6997,
+            "expressed_share": 0.644
+          },
+          {
+            "size": 256,
+            "cosine_mean": 0.8253,
+            "expressed_share": 0.988
+          },
+          {
+            "size": 384,
+            "cosine_mean": 0.8619,
+            "expressed_share": 1.0
+          },
+          {
+            "size": 512,
+            "cosine_mean": 0.8672,
+            "expressed_share": 1.0
+          },
+          {
+            "size": 768,
+            "cosine_mean": 0.8663,
+            "expressed_share": 1.0
+          },
+          {
+            "size": 1024,
+            "cosine_mean": 0.8622,
+            "expressed_share": 1.0
+          },
+          {
+            "size": 2048,
+            "cosine_mean": 0.8401,
+            "expressed_share": 1.0
+          },
+          {
+            "size": 4096,
+            "cosine_mean": 0.808,
+            "expressed_share": 1.0
+          }
+        ]
+      }
+    },
+    "H5": {
+      "supported": true,
+      "semantic_share": 0.8105,
+      "semantic_cognate_share": 0.0003,
+      "morphology_share": 0.1699,
+      "live": 512
+    },
+    "H6": {
+      "supported": false,
+      "decoder_cosine_mean": 0.2863,
+      "top10_jaccard_mean": 0.1218
+    },
+    "H7": {
+      "supported": true,
+      "continuous_expressed": 1.0,
+      "binary_expressed": 1.0,
+      "ratio": 1.0
+    },
+    "H8": {
+      "supported": false,
+      "representative_expressed": 0.013,
+      "latent_expressed": 1.0,
+      "cosine_drop": 0.3652
+    },
+    "H9": {
+      "supported": false,
+      "status": "не проверена",
+      "reason": "Человеческое понимание остаётся непроверенным до ответов слепого теста. Автоматические метрики не подтверждают понятность."
+    }
+  },
+  "selected": {
+    "method": "sae_l1",
+    "size": 512,
+    "k": 64
+  }
+}

@@ -27,6 +27,9 @@ case "$app" in
   minilex-1)
     bun run build
     ;;
+  minilex-2)
+    bun run build
+    ;;
   *)
     bun install --frozen-lockfile
     bun run build
