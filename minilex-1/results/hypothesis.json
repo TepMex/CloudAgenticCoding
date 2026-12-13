@@ -1,0 +1,87 @@
+{
+  "supported": false,
+  "criterion": "Гипотеза поддерживается только если для PCA или ICA размера 256 или 384 при длине 8 и непрерывных весах доля геометрически выраженных отложенных слов не меньше 0.50, эта доля выше частотного и случайного базиса того же размера, запрет однокоренных слов сохраняет не меньше половины доли, и не больше половины осей являются словообразовательными семьями.",
+  "candidates": [
+    {
+      "method": "pca_axes",
+      "size": 256,
+      "length": 8,
+      "weights": "continuous",
+      "expressed_share": 0.3613,
+      "frequency_expressed_share": 0.1006,
+      "random_expressed_share": 0.4656,
+      "cognate_allow": 0.3871,
+      "cognate_block": 0.3871,
+      "family_axes": 0,
+      "checks": {
+        "expressed_share_ge_050": false,
+        "beats_frequency": true,
+        "beats_random": false,
+        "cognate_block_keeps_half": true,
+        "family_axes_not_majority": true
+      },
+      "passed": false
+    },
+    {
+      "method": "pca_axes",
+      "size": 384,
+      "length": 8,
+      "weights": "continuous",
+      "expressed_share": 0.5188,
+      "frequency_expressed_share": 0.1775,
+      "random_expressed_share": 0.58,
+      "cognate_allow": 0.5282,
+      "cognate_block": 0.5242,
+      "family_axes": 0,
+      "checks": {
+        "expressed_share_ge_050": true,
+        "beats_frequency": true,
+        "beats_random": false,
+        "cognate_block_keeps_half": true,
+        "family_axes_not_majority": true
+      },
+      "passed": false
+    },
+    {
+      "method": "ica_axes",
+      "size": 256,
+      "length": 8,
+      "weights": "continuous",
+      "expressed_share": 0.3719,
+      "frequency_expressed_share": 0.1006,
+      "random_expressed_share": 0.4656,
+      "cognate_allow": 0.4093,
+      "cognate_block": 0.4073,
+      "family_axes": 0,
+      "checks": {
+        "expressed_share_ge_050": false,
+        "beats_frequency": true,
+        "beats_random": false,
+        "cognate_block_keeps_half": true,
+        "family_axes_not_majority": true
+      },
+      "passed": false
+    },
+    {
+      "method": "ica_axes",
+      "size": 384,
+      "length": 8,
+      "weights": "continuous",
+      "expressed_share": 0.5056,
+      "frequency_expressed_share": 0.1775,
+      "random_expressed_share": 0.58,
+      "cognate_allow": 0.5323,
+      "cognate_block": 0.5262,
+      "family_axes": 0,
+      "checks": {
+        "expressed_share_ge_050": true,
+        "beats_frequency": true,
+        "beats_random": false,
+        "cognate_block_keeps_half": true,
+        "family_axes_not_majority": true
+      },
+      "passed": false
+    }
+  ],
+  "verdict": "Гипотеза не поддержана по заранее заданному критерию."
+}

@@ -21,6 +21,7 @@ WEB_APPS=(
   before-reading
   plan-schetov
   ffmpeg-commands
+  minilex-1
 )
 
 ANDROID_APPS=(
