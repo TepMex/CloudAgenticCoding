@@ -16,7 +16,7 @@ object PinyinRuby {
         "iang", "iong", "uang", "ueng",
         "ang", "eng", "ong", "ian", "iao", "uai", "uan",
         "van",
-        "ai", "ei", "ao", "ou", "an", "en", "er", "ia", "ie", "iu", "in",
+        "ai", "ei", "ao", "ou", "an", "en", "er", "ia", "ie", "iu", "in", "ing",
         "ua", "uo", "ui", "un", "ue", "ve", "vn",
         "a", "o", "e", "i", "u", "v", "n", "m", "ng",
     )
