@@ -1,0 +1,9 @@
+data/raw/
+data/cache/
+__pycache__/
+*.pyc
+dist/
+.venv/
+results/checkpoints/
+results/models/
+*.pt

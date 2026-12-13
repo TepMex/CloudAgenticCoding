@@ -1,0 +1,15 @@
+{
+  "name": "minilex-2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./serve.ts",
+    "build": "bun ./build.ts",
+    "test": "python3 -m unittest tests.test_core -v",
+    "data:prepare": "python3 -m experiment.prepare",
+    "pilot": "python3 -m experiment.run --mode pilot",
+    "full": "python3 -m experiment.run --mode full",
+    "report": "python3 -m experiment.report"
+  }
+}
