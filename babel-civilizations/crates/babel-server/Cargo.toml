@@ -1,0 +1,20 @@
+[package]
+name = "babel-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+babel-core = { workspace = true }
+babel-experiments = { workspace = true }
+babel-storage = { workspace = true }
+babel-analysis = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+tower-http = { workspace = true }
+futures-util = { workspace = true }
+if-addrs = { workspace = true }
+bincode = { workspace = true }

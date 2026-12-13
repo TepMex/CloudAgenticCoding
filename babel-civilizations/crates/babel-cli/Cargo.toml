@@ -1,0 +1,20 @@
+[package]
+name = "babel-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "babel"
+path = "src/main.rs"
+
+[dependencies]
+babel-core = { workspace = true }
+babel-experiments = { workspace = true }
+babel-storage = { workspace = true }
+babel-server = { workspace = true }
+babel-analysis = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
