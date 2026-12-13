@@ -15,7 +15,7 @@ LangSwap Browser is an Android reader for web pages. In Reader Mode it replaces 
 7. Preprocessing rules, thresholds, and ensemble parameters come from `models.settings_json`.
 8. Every matching sense is ranked, including reject senses, before the user-knowledge check. The default ensemble is `strict_3`.
 9. Doubtful substitutions are left in Russian. A rejected winner is not replaced by a weaker known label.
-10. Tapping a substituted word shows the original Russian fragment, pinyin, and translation.
+10. Tapping a substituted word shows the Chinese expression with pinyin as ruby above it and the translation underneath.
 11. Visible sentences are processed first. Substitutions appear asynchronously while reading.
 12. The plain-sentence embedding is reused for every candidate in that sentence.
 13. Processed sentences are cached. Changing the database or ensemble mode uses a separate cache key.
@@ -48,8 +48,8 @@ A lexeme is treated as known when at least one `user_knowledge` row for it has `
 ## UI / UX
 
 - Browser chrome: address field, open, back, forward, reload, Reader Mode, settings.
-- Reader Mode shows sentences immediately and replaces words as processing finishes.
-- The word sheet shows the Chinese expression, pinyin, translation, original sentence, and original word.
+- Reader Mode keeps only the settings icon and the back-to-page icon visible, and shows sentences immediately while replacing words as processing finishes.
+- The word sheet shows the Chinese expression, pinyin as ruby above the characters, and the translation under the word.
 - On launch, if the model is missing, the browser shows a prompt with a download button. Nothing is fetched until the user taps it.
 - Settings show model status, the same download action, database summary, import, sample database, sample article, ensemble mode, text size, and cache clearing.
 
@@ -65,7 +65,8 @@ A lexeme is treated as known when at least one `user_knowledge` row for it has `
 
 - A V2.0 database can be imported and rejected when required tables are missing.
 - Reader Mode displays extracted sentences and can substitute known Chinese expressions.
-- Tapping a substitution shows the original fragment, pinyin, and translation.
+- Tapping a substitution shows pinyin as ruby above the word and the translation underneath.
+- Reader Mode shows only the settings icon and the back-to-page icon.
 - Ranking includes reject senses and applies the knowledge check only after the ensemble decision.
 - Default processing uses `strict_3`.
 - Unit tests cover window cropping, ranking, cascade early stop, vector decoding, and tokenization.

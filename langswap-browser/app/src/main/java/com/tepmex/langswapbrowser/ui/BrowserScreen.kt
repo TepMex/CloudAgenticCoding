@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -32,12 +33,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -68,6 +69,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
@@ -118,7 +120,7 @@ fun BrowserScreen(viewModel: BrowserViewModel, modifier: Modifier = Modifier) {
     Scaffold(
         modifier = modifier,
         topBar = {
-            Column {
+            if (!state.readerOpen) Column {
                 TopAppBar(
                     title = { Text("LangSwap") },
                     actions = {
@@ -283,56 +285,53 @@ private fun ReaderPane(state: BrowserState, viewModel: BrowserViewModel) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.map { it.index }.toSet() }
             .distinctUntilChanged()
             .collect { indexes ->
-                val ids = indexes.mapNotNull { state.sentences.getOrNull(it)?.id }.toSet()
+                val ids = indexes.mapNotNull { state.sentences.getOrNull(it - 1)?.id }.toSet()
                 viewModel.updateVisible(ids)
             }
     }
-    Column(
+    Box(
         Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
+        Column(Modifier.fillMaxSize()) {
+            if (state.sentences.isEmpty()) {
+                Text(
+                    "На странице не нашлось текста для чтения.",
+                    Modifier.padding(start = 16.dp, end = 16.dp, top = 56.dp),
+                )
+            }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item { Spacer(Modifier.height(52.dp)) }
+                items(state.sentences, key = { it.id }) { sentence ->
+                    SentenceText(
+                        sentence = sentence,
+                        fontSp = state.fontSp,
+                        onWord = viewModel::select,
+                    )
+                }
+                item { Spacer(Modifier.height(32.dp)) }
+            }
+        }
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .align(Alignment.TopCenter)
+                .background(MaterialTheme.colorScheme.background)
+                .padding(horizontal = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = viewModel::closeReader) { Text("К странице") }
-            Column(Modifier.weight(1f)) {
-                Text(state.pageTitle.ifBlank { "Режим чтения" }, fontWeight = FontWeight.SemiBold)
-                Text(
-                    if (state.processing) {
-                        "Подстановка ${state.processedCount} из ${state.sentences.size}"
-                    } else {
-                        state.status
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                )
+            IconButton(onClick = viewModel::closeReader) {
+                Icon(Icons.AutoMirrored.Filled.Article, contentDescription = "К странице")
             }
-            if (!state.modelReady) {
-                TextButton(onClick = viewModel::downloadModel, enabled = state.modelDownload == null) {
-                    Text(if (state.modelDownload == null) "Загрузить модель" else "Загрузка")
-                }
+            IconButton(onClick = { viewModel.openSettings(true) }) {
+                Icon(Icons.Default.Settings, contentDescription = "Настройки")
             }
-            if (state.processing) CircularProgressIndicator(Modifier.width(22.dp).height(22.dp), strokeWidth = 2.dp)
-        }
-        if (state.sentences.isEmpty()) {
-            Text("На странице не нашлось текста для чтения.", Modifier.padding(16.dp))
-        }
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            items(state.sentences, key = { it.id }) { sentence ->
-                SentenceText(
-                    sentence = sentence,
-                    fontSp = state.fontSp,
-                    onWord = viewModel::select,
-                )
-            }
-            item { Spacer(Modifier.height(32.dp)) }
         }
     }
 }
@@ -376,23 +375,82 @@ private fun SentenceText(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun WordSheet(item: Substitution, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-            Text(item.expression, style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("Пиньинь", style = MaterialTheme.typography.labelMedium)
-            Text(item.pinyin, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("Перевод", style = MaterialTheme.typography.labelMedium)
-            Text(item.meaning, style = MaterialTheme.typography.bodyLarge)
-            Spacer(Modifier.height(8.dp))
-            Text("Оригинальный фрагмент", style = MaterialTheme.typography.labelMedium)
-            Text(item.sentence, style = MaterialTheme.typography.bodyLarge)
-            Text("Слово: ${item.original}", style = MaterialTheme.typography.bodyMedium)
-            Spacer(Modifier.height(24.dp))
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            RubyExpression(expression = item.expression, pinyin = item.pinyin)
+            if (item.meaning.isNotBlank()) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    item.meaning,
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RubyExpression(expression: String, pinyin: String) {
+    val pairs = PinyinRuby.align(expression, pinyin)
+    val readingColor = MaterialTheme.colorScheme.onSurfaceVariant
+    if (pairs != null) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            pairs.forEach { pair ->
+                Column(
+                    modifier = Modifier.padding(horizontal = 3.dp).wrapContentWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        pair.reading,
+                        fontSize = 13.sp,
+                        lineHeight = 16.sp,
+                        color = readingColor,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        pair.glyph,
+                        fontSize = 32.sp,
+                        lineHeight = 38.sp,
+                        fontWeight = FontWeight.Medium,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+    } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (pinyin.isNotBlank()) {
+                Text(
+                    pinyin,
+                    fontSize = 13.sp,
+                    lineHeight = 16.sp,
+                    color = readingColor,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            Text(
+                expression,
+                fontSize = 32.sp,
+                lineHeight = 38.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
