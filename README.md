@@ -39,6 +39,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `mandarin-koan` | [mandarin-koan](https://tepmex.github.io/CloudAgenticCoding/mandarin-koan/) | Mandarin Koan |
 | `map-of-chinese` | [map-of-chinese](https://tepmex.github.io/CloudAgenticCoding/map-of-chinese/) | Map of Chinese · Mandarin characters on an initial × final matrix |
 | `mifit-globalstat` | [mifit-globalstat](https://tepmex.github.io/CloudAgenticCoding/mifit-globalstat/) | mifit-globalstat · Mi Fitness steps, calories, and sleep by month, with CSV export (APK) |
+| `minilex-1` | [minilex-1](https://tepmex.github.io/CloudAgenticCoding/minilex-1/) | minilex-1 · эксперимент по минимальному семантическому словарю русского языка |
 | `mock-br-lk` | [mock-br-lk](https://tepmex.github.io/CloudAgenticCoding/mock-br-lk/) | BRY Chinese · mock student cabinet: hero choice, map of China, quizzes (IndexedDB) |
 | `my-ai-recs` | [my-ai-recs](https://tepmex.github.io/CloudAgenticCoding/my-ai-recs/) | Мои рекомендации · листы опубликованной таблицы как разделы сайта |
 | `my-week` | [my-week](https://tepmex.github.io/CloudAgenticCoding/my-week/) | НЕДЕЛЯ · My Week, Monday sprint checklist (APK) |
