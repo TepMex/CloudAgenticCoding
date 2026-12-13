@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1117;
+  --panel: #141b24;
+  --line: #243140;
+  --text: #e6e1d6;
+  --muted: #93a0ad;
+  --accent: #8fd3c8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "IBM Plex Sans", "Segoe UI", sans-serif; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+aside { border-right: 1px solid var(--line); padding: 16px 12px; background: #0e141c; }
+.brand { font-size: 22px; letter-spacing: 0.08em; }
+.sub { color: var(--muted); margin-bottom: 16px; }
+.nav { display: block; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.nav.active, .nav:hover { background: #1b2633; color: var(--accent); }
+main { padding: 20px 24px 40px; min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 24px; font-weight: 560; }
+header p, .muted { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.wide { grid-column: 1 / -1; }
+.big { font-size: 28px; margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+button, select, input { background: #1b2633; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; max-width: 100%; }
+td.toolbar { display: flex; flex-wrap: wrap; }
+canvas { width: 100%; max-width: 900px; background: #10151c; border-radius: 8px; }
+.sensor { width: 160px; height: 160px; image-rendering: pixelated; }
+.error { color: #e7a0a0; margin-bottom: 10px; }
+.notice { color: #8fd3c8; margin-bottom: 10px; }
+label { display: block; margin: 8px 0; }
+@media (max-width: 800px) {
+  .shell { grid-template-columns: 1fr; }
+  aside { display: flex; flex-wrap: wrap; gap: 4px; }
+  .nav { width: auto; }
+  main { padding: 12px; }
+  header { flex-direction: column; align-items: stretch; }
+  header select { width: 100%; }
+  table { font-size: 12px; }
+  th, td { padding: 4px; }
+  .experiments table, .experiments tbody, .experiments tr, .experiments td { display: block; width: 100%; }
+  .experiments thead { display: none; }
+  .experiments tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  td.toolbar { display: flex; flex-wrap: wrap; width: 100%; }
+  td.toolbar button { max-width: 100%; }
+  label input, label select { width: 100%; }
+}

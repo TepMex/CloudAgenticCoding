@@ -1,0 +1,19 @@
+[experiment]
+name = "independent_civilizations"
+scenario = "independent_civilizations"
+seed = 19
+max_agent_steps = 200000
+
+[vision]
+width = 16
+height = 16
+channels = 3
+
+[communication]
+alphabet_size = 32
+max_message_length = 1
+
+[training]
+algorithm = "reinforce"
+learning_rate = 0.002
+batch_size = 32

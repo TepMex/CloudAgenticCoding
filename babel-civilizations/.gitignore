@@ -1,0 +1,6 @@
+/target
+/data
+/frontend/node_modules
+*.ckpt
+*.tar.zst
+.DS_Store

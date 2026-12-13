@@ -1,0 +1,19 @@
+[experiment]
+name = "multimodal_grounding"
+scenario = "multimodal_grounding"
+seed = 7
+max_agent_steps = 200000
+
+[vision]
+width = 16
+height = 16
+channels = 3
+
+[communication]
+alphabet_size = 16
+max_message_length = 1
+
+[training]
+algorithm = "actor_critic"
+learning_rate = 0.002
+batch_size = 32

@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/babel-core",
+    "crates/babel-world",
+    "crates/babel-physics",
+    "crates/babel-sensors",
+    "crates/babel-brain",
+    "crates/babel-learning",
+    "crates/babel-language",
+    "crates/babel-experiments",
+    "crates/babel-analysis",
+    "crates/babel-storage",
+    "crates/babel-server",
+    "crates/babel-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.83"
+
+[workspace.dependencies]
+babel-core = { path = "crates/babel-core" }
+babel-world = { path = "crates/babel-world" }
+babel-physics = { path = "crates/babel-physics" }
+babel-sensors = { path = "crates/babel-sensors" }
+babel-brain = { path = "crates/babel-brain" }
+babel-learning = { path = "crates/babel-learning" }
+babel-language = { path = "crates/babel-language" }
+babel-experiments = { path = "crates/babel-experiments" }
+babel-analysis = { path = "crates/babel-analysis" }
+babel-storage = { path = "crates/babel-storage" }
+babel-server = { path = "crates/babel-server" }
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+bincode = "1.3"
+zstd = "0.13"
+rusqlite = { version = "0.32", features = ["bundled"] }
+rayon = "1.10"
+thiserror = "1.0"
+uuid = { version = "1.11", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1.41", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal", "fs", "io-util"] }
+axum = { version = "0.7", features = ["ws", "macros"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+futures-util = "0.3"
+if-addrs = "0.13"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1

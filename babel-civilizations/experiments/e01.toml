@@ -1,0 +1,51 @@
+[experiment]
+name = "first_language"
+scenario = "emergent_naming"
+seed = 42
+max_agent_steps = 10000000
+eval_every = 2000
+eval_episodes = 256
+
+[world]
+width = 128
+height = 128
+deterministic = true
+
+[agents]
+count = 2
+shared_weights = false
+
+[vision]
+enabled = true
+width = 16
+height = 16
+channels = 3
+
+[brain]
+latent_dim = 48
+hidden_dim = 48
+precision = "fp32"
+
+[communication]
+alphabet_size = 32
+max_message_length = 1
+message_cost = 0.0
+noise_probability = 0.0
+
+[training]
+algorithm = "reinforce"
+learning_rate = 0.002
+batch_size = 64
+entropy_coefficient = 0.012
+
+[runtime]
+backend = "cpu"
+threads = 4
+memory_limit_mb = 8192
+checkpoint_interval_seconds = 600
+
+[server]
+host = "0.0.0.0"
+port = 8787
+lan_only = true
+auth_enabled = true

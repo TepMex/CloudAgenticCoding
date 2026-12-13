@@ -12,6 +12,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `anki-entertainer` | [anki-entertainer](https://tepmex.github.io/CloudAgenticCoding/anki-entertainer/) | Anki Entertainer · LLM text chunks from AnkiDroid deep link (APK) |
 | `ankidroid-llm` | [ankidroid-llm](https://tepmex.github.io/CloudAgenticCoding/ankidroid-llm/) | AnkiDroid LLM · Android story from study queue (APK) |
 | `assumptions` | [assumptions](https://tepmex.github.io/CloudAgenticCoding/assumptions/) | Допущения · журнал эмоций, ожиданий и опасений (APK) |
+| `babel-civilizations` | [babel-civilizations](https://tepmex.github.io/CloudAgenticCoding/babel-civilizations/) | Babel · локальная платформа исследования возникающего языка агентов |
 | `before-reading` | [before-reading](https://tepmex.github.io/CloudAgenticCoding/before-reading/) | Перед чтением · карточки текущего вокабуляра фрагмента, в обе стороны |
 | `byok-assisted-reader` | [byok-assisted-reader](https://tepmex.github.io/CloudAgenticCoding/byok-assisted-reader/) | BYOK-assisted-reader · Chinese EPUB reader with pinyin, sentence structure, and glossary layers (APK) |
 | `chesswatch` | [chesswatch](https://tepmex.github.io/CloudAgenticCoding/chesswatch/) | ChessWatch · Android time tracker (APK) |

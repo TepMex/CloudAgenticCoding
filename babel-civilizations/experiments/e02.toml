@@ -1,0 +1,35 @@
+[experiment]
+name = "compositional_language"
+scenario = "compositional_language"
+seed = 42
+max_agent_steps = 10000000
+eval_every = 2000
+eval_episodes = 256
+
+[vision]
+enabled = true
+width = 16
+height = 16
+channels = 3
+
+[brain]
+latent_dim = 48
+hidden_dim = 48
+precision = "fp32"
+
+[communication]
+alphabet_size = 8
+max_message_length = 4
+message_cost = 0.0
+noise_probability = 0.0
+
+[training]
+algorithm = "reinforce"
+learning_rate = 0.002
+batch_size = 32
+entropy_coefficient = 0.012
+
+[runtime]
+backend = "cpu"
+threads = 4
+memory_limit_mb = 8192

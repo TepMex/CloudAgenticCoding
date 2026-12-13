@@ -1,0 +1,19 @@
+[experiment]
+name = "emergent_syntax"
+scenario = "emergent_syntax"
+seed = 13
+max_agent_steps = 200000
+
+[vision]
+width = 16
+height = 16
+channels = 3
+
+[communication]
+alphabet_size = 12
+max_message_length = 4
+
+[training]
+algorithm = "ppo"
+learning_rate = 0.0015
+batch_size = 32
