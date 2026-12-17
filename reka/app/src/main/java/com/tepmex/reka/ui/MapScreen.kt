@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -36,12 +37,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tepmex.reka.domain.Board
 import com.tepmex.reka.domain.BoardQueries
 import com.tepmex.reka.domain.Focus
 import com.tepmex.reka.domain.Palette
 import com.tepmex.reka.domain.Ribbon
+import com.tepmex.reka.domain.RuHyphen
 
 @Composable
 fun MapScreen(board: Board, ui: UiState, viewModel: RekaViewModel, modifier: Modifier = Modifier) {
@@ -52,7 +57,7 @@ fun MapScreen(board: Board, ui: UiState, viewModel: RekaViewModel, modifier: Mod
     val pulse = BoardQueries.pulse(board, week)
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
@@ -96,6 +101,8 @@ fun MapScreen(board: Board, ui: UiState, viewModel: RekaViewModel, modifier: Mod
                             focus = focus,
                             onValue = { viewModel.select(Focus.Value(it)) },
                             onDirection = { viewModel.select(Focus.Direction(it)) },
+                            onEditValue = { viewModel.editNode(Focus.Value(it)) },
+                            onEditDirection = { viewModel.editNode(Focus.Direction(it)) },
                             onAddValue = { viewModel.openEditor(Editor.ValueNode(-1)) },
                             onAddDirection = { viewModel.openEditor(Editor.DirectionNode(-1)) },
                             modifier = Modifier.weight(1.2f),
@@ -112,6 +119,8 @@ fun MapScreen(board: Board, ui: UiState, viewModel: RekaViewModel, modifier: Mod
                             focus = focus,
                             onValue = { viewModel.select(Focus.Value(it)) },
                             onDirection = { viewModel.select(Focus.Direction(it)) },
+                            onEditValue = { viewModel.editNode(Focus.Value(it)) },
+                            onEditDirection = { viewModel.editNode(Focus.Direction(it)) },
                             onAddValue = { viewModel.openEditor(Editor.ValueNode(-1)) },
                             onAddDirection = { viewModel.openEditor(Editor.DirectionNode(-1)) },
                         )
@@ -132,6 +141,8 @@ private fun FlowMap(
     focus: Focus,
     onValue: (Int) -> Unit,
     onDirection: (Int) -> Unit,
+    onEditValue: (Int) -> Unit,
+    onEditDirection: (Int) -> Unit,
     onAddValue: () -> Unit,
     onAddDirection: () -> Unit,
     modifier: Modifier = Modifier,
@@ -188,9 +199,21 @@ private fun FlowMap(
                 )
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+        val headerHeights = remember { mutableStateMapOf<Int, Int>() }
+        val headerMin = headerHeights.values.maxOrNull() ?: 0
+        val headerMinDp = with(LocalDensity.current) { headerMin.toDp() }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Header("Ценности", onAddValue, "Добавить ценность")
+                Box(Modifier.fillMaxWidth().heightIn(min = headerMinDp)) {
+                    Header(
+                        "Ценности",
+                        onAddValue,
+                        "Добавить ценность",
+                        Modifier.onSizeChanged { size ->
+                            if (headerHeights[0] != size.height) headerHeights[0] = size.height
+                        },
+                    )
+                }
                 board.values.forEachIndexed { index, value ->
                     NodeFace(
                         name = value.name,
@@ -200,12 +223,22 @@ private fun FlowMap(
                         dimmed = BoardQueries.valueDimmed(board, index, week, weekOnly),
                         subtitle = null,
                         onClick = { onValue(index) },
+                        onLongClick = { onEditValue(index) },
                         modifier = Modifier.onGloballyPositioned { valueBounds[index] = it.boundsInRoot() },
                     )
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Header("Направления", onAddDirection, "Добавить направление")
+                Box(Modifier.fillMaxWidth().heightIn(min = headerMinDp)) {
+                    Header(
+                        "Направления",
+                        onAddDirection,
+                        "Добавить направление",
+                        Modifier.onSizeChanged { size ->
+                            if (headerHeights[1] != size.height) headerHeights[1] = size.height
+                        },
+                    )
+                }
                 board.directions.forEachIndexed { index, direction ->
                     val names = board.activities.filter { it.direction == index }.joinToString(" · ") { it.name }
                     NodeFace(
@@ -216,6 +249,7 @@ private fun FlowMap(
                         dimmed = BoardQueries.directionDimmed(board, index, week, weekOnly),
                         subtitle = names.ifBlank { "Нет активностей" },
                         onClick = { onDirection(index) },
+                        onLongClick = { onEditDirection(index) },
                         modifier = Modifier.onGloballyPositioned { directionBounds[index] = it.boundsInRoot() },
                     )
                 }
@@ -225,9 +259,15 @@ private fun FlowMap(
 }
 
 @Composable
-private fun Header(title: String, onAdd: () -> Unit, description: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+private fun Header(title: String, onAdd: () -> Unit, description: String, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            RuHyphen.mark(title),
+            style = MaterialTheme.typography.labelLarge.syllableWrap(),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
         androidx.compose.material3.IconButton(onClick = onAdd) {
             Icon(Icons.Filled.Add, contentDescription = description)
         }

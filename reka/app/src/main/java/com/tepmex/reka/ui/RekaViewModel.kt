@@ -99,6 +99,14 @@ class RekaViewModel(
 
     fun openEditor(editor: Editor) = updateUi { it.copy(editor = editor) }
 
+    fun editNode(focus: Focus) = updateUi {
+        val editor = when (focus) {
+            is Focus.Value -> Editor.ValueNode(focus.index)
+            is Focus.Direction -> Editor.DirectionNode(focus.index)
+        }
+        it.copy(focus = focus, editor = editor)
+    }
+
     fun dismissEditor() {
         pendingImport = null
         updateUi { it.copy(editor = null) }
