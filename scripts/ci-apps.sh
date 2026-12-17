@@ -62,6 +62,7 @@ ANDROID_APPS=(
   mifit-globalstat
   langswap-browser
   reka
+  kontur-dnya
 )
 
 # Repo-root files copied onto the site on every publish.

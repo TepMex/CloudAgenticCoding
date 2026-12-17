@@ -132,3 +132,8 @@ mifit-globalstat/local.properties
 langswap-browser/.gradle/
 langswap-browser/**/build/
 langswap-browser/local.properties
+
+# Android (kontur-dnya)
+kontur-dnya/.gradle/
+kontur-dnya/**/build/
+kontur-dnya/local.properties
