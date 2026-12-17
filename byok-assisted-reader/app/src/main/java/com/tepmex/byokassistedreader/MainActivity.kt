@@ -61,12 +61,13 @@ class MainActivity : ComponentActivity() {
                     model.openBook(uri)
                 }
             }
-            androidx.compose.runtime.LaunchedEffect(incoming) {
-                if (incoming?.action == Intent.ACTION_VIEW) {
-                    incoming.data?.let { uri ->
-                        grant(uri)
-                        model.openBook(uri)
-                    }
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                val viewed = incoming?.takeIf { it.action == Intent.ACTION_VIEW }?.data
+                if (viewed != null) {
+                    grant(viewed)
+                    model.openBook(viewed)
+                } else {
+                    model.restoreLastBook()
                 }
             }
 
@@ -76,7 +77,7 @@ class MainActivity : ComponentActivity() {
                         when (route) {
                             Route.SHELF -> ShelfScreen(
                                 status = status,
-                                canContinue = book != null,
+                                canContinue = book != null || settings.bookUri.isNotBlank(),
                                 onOpen = { openEpub.launch(arrayOf("application/epub+zip", "application/octet-stream")) },
                                 onContinue = model::continueReading,
                                 onSettings = model::openSettings,

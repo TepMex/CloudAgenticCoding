@@ -4,11 +4,14 @@ import com.tepmex.byokassistedreader.ui.KnownWordsFieldMaxFraction
 import com.tepmex.byokassistedreader.ui.OverlayAlpha
 import com.tepmex.byokassistedreader.ui.chengyuBackground
 import com.tepmex.byokassistedreader.ui.dictionaryBackground
+import com.tepmex.byokassistedreader.ui.glossInk
+import com.tepmex.byokassistedreader.ui.glossWash
 import com.tepmex.byokassistedreader.ui.literalBackground
 import com.tepmex.byokassistedreader.ui.pageBackground
 import com.tepmex.byokassistedreader.ui.referenceColor
 import com.tepmex.byokassistedreader.ui.referenceWindowBackground
 import com.tepmex.byokassistedreader.ui.retellingBackground
+import com.tepmex.byokassistedreader.ui.roleColor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -401,6 +404,114 @@ class ReaderLogicTest {
     @Test
     fun htmlEntity() {
         assertEquals(listOf("你"), htmlToParagraphs("<p>&#20320;</p>"))
+    }
+
+    @Test
+    fun glossMarksColorTheTextBetweenParenEquals() {
+        assertEquals("书", markedGlyphs("(=书)"))
+        assertEquals("书", markedGlyphs("( = 书 )"))
+        assertEquals("学校", markedGlyphs("(=学 校)"))
+        assertEquals("中间", markedGlyphs("前(= 中 间 )后"))
+        assertEquals("", markedGlyphs("(=未"))
+        assertEquals("", markedGlyphs("(hello)"))
+        assertEquals("汉", markedGlyphs("（＝汉）"))
+        assertEquals("一二", markedGlyphs("(=一)(=二)"))
+        assertEquals("学", markedGlyphs("(\n= 学 )"))
+        val text = "看( = 书 )了"
+        val marks = glossMarkStarts(text)
+        val shown = rubyRows(text, columns = 12) { "" }.flatten()
+        assertEquals(listOf("看", "(", "=", "书", ")", "了"), shown.map { it.glyph })
+        assertEquals(listOf("书"), shown.filter { it.index in marks }.map { it.glyph })
+    }
+
+    @Test
+    fun glossMarkColorStaysDistinct() {
+        for (dark in listOf(false, true)) {
+            val colors = listOf(
+                pageBackground(dark),
+                dictionaryBackground(dark),
+                chengyuBackground(dark),
+                referenceWindowBackground(dark),
+                referenceColor(ReferenceKind.NAME, dark),
+                referenceColor(ReferenceKind.PLACE, dark),
+                referenceColor(ReferenceKind.TERM, dark),
+                literalBackground(dark),
+                retellingBackground(dark),
+                roleColor(StpvoRole.SUBJECT, dark),
+                roleColor(StpvoRole.TIME, dark),
+                roleColor(StpvoRole.PLACE, dark),
+                roleColor(StpvoRole.VERB, dark),
+                roleColor(StpvoRole.OBJECT, dark),
+                glossWash(dark),
+                glossInk(dark),
+            )
+            assertEquals(colors.toSet().size, colors.size)
+            assertTrue(glossWash(dark) != glossInk(dark))
+        }
+    }
+
+    @Test
+    fun readingFontPrefersSimplifiedSerif() {
+        val serif = HanziFontCandidate("NotoSerifCJK-Regular.ttc", "zh-Hans", 400, false)
+        val sans = HanziFontCandidate("NotoSansCJK-Regular.ttc", "zh-Hans", 400, false)
+        val japanese = HanziFontCandidate("NotoSerifCJK-Regular.ttc", "ja", 400, false)
+        val bold = HanziFontCandidate("NotoSerifCJK-Bold.ttc", "zh-Hans", 700, false)
+        val italic = HanziFontCandidate("NotoSerifCJK-Italic.ttc", "zh-Hans", 400, true)
+        val droid = HanziFontCandidate("DroidSansFallback.ttf", "", 400, false)
+        val roboto = HanziFontCandidate("Roboto-Regular.ttf", "en", 400, false)
+        val simsun = HanziFontCandidate("SimSun.ttf", "zh-CN", 400, false)
+        assertTrue(hanziFontScore(serif) > hanziFontScore(sans))
+        assertTrue(hanziFontScore(sans) > hanziFontScore(japanese))
+        assertTrue(hanziFontScore(serif) > hanziFontScore(bold))
+        assertTrue(hanziFontScore(serif) > hanziFontScore(simsun))
+        assertTrue(hanziFontScore(droid) >= 0)
+        assertTrue(hanziFontScore(droid) < hanziFontScore(sans))
+        assertTrue(hanziFontScore(italic) < 0)
+        assertTrue(hanziFontScore(roboto) < 0)
+        assertEquals(
+            serif,
+            pickBestHanziFont(listOf(roboto, italic, droid, japanese, sans, bold, simsun, serif)),
+        )
+        assertNull(pickBestHanziFont(listOf(roboto, italic)))
+    }
+
+    @Test
+    fun readingPlaceFollowsTheSentenceAcrossLayouts() {
+        val sentences = listOf(
+            Sentence("一。", true),
+            Sentence("二。", true),
+            Sentence("三。", true),
+            Sentence("四。", true),
+        )
+        val wide = packPages(sentences, { 10 }, capacity = 25)
+        assertEquals(2, wide.size)
+        assertEquals(0, pageForSentence(wide, 0))
+        assertEquals(0, pageForSentence(wide, 1))
+        assertEquals(1, pageForSentence(wide, 2))
+        assertEquals(2, sentenceIndexOnPage(wide, 1))
+        val narrow = packPages(sentences, { 10 }, capacity = 15)
+        assertEquals(4, narrow.size)
+        assertEquals(2, pageForSentence(narrow, 2))
+        assertEquals(2, sentenceIndexOnPage(narrow, 2))
+        val repeated = listOf(Sentence("今天看书。", true), Sentence("今天看书。", true))
+        assertEquals(1, resolveSentence(repeated, index = 1, anchor = "今天看书。"))
+        assertEquals(0, resolveSentence(repeated, index = 0, anchor = "昨天没有"))
+        assertEquals(1, resolveSentence(repeated, index = 9, anchor = ""))
+        assertEquals(2, resolveSentence(sentences, index = 0, anchor = "三。"))
+        assertEquals(80, ReadingPlace.ANCHOR)
+        assertEquals(80, ReadingPlace.anchorOf("字".repeat(100)).length)
+        assertEquals("今天看书。", ReadingPlace.anchorOf("今天看书。"))
+    }
+
+    private fun markedGlyphs(text: String): String {
+        val marks = glossMarkStarts(text)
+        return buildString {
+            var i = 0
+            while (i < text.length) {
+                if (i in marks) appendCodePoint(text.codePointAt(i))
+                i += Character.charCount(text.codePointAt(i))
+            }
+        }
     }
 
     private fun epub(chapter1: String, chapter2: String): ByteArray {
