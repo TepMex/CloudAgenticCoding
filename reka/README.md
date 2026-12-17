@@ -7,6 +7,7 @@ The first launch opens an example. **Начать свой журнал** clears
 ## Features
 
 - Map of values and directions, with streams sized by how the links share each card
+- Long press a value or a direction on the map to edit it
 - Activity cards: minimal next action and **Где остановился**
 - Week lists with emoji, a seven-task star cap, and unplanned DONE rows
 - Retrospective of intentions against the week's facts

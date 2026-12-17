@@ -32,7 +32,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.tepmex.reka.domain.RuHyphen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tepmex.reka.ui.theme.RiverMark
@@ -110,7 +112,14 @@ fun RekaAppShell(factory: RekaViewModelFactory, modifier: Modifier = Modifier) {
                         selected = ui.page == page,
                         onClick = { viewModel.setPage(page) },
                         icon = { Icon(pageIcon(page), contentDescription = page.label) },
-                        label = { Text(page.label) },
+                        label = {
+                            Text(
+                                RuHyphen.mark(page.label),
+                                style = MaterialTheme.typography.labelMedium.syllableWrap(),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                     )
                 }
             }

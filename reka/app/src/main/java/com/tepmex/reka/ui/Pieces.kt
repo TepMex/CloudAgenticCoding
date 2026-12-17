@@ -2,8 +2,10 @@ package com.tepmex.reka.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,13 +64,18 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.tepmex.reka.domain.Board
 import com.tepmex.reka.domain.Palette
 import com.tepmex.reka.domain.RuDates
+import com.tepmex.reka.domain.RuHyphen
 import com.tepmex.reka.domain.Tone
 import java.time.LocalDate
 
@@ -99,6 +106,15 @@ fun pageIcon(page: Page): ImageVector = when (page) {
 fun Tone.ink(dark: Boolean): Color = if (dark) Color(wash) else Color(ink)
 
 fun Tone.wash(dark: Boolean): Color = if (dark) Color(ink).copy(alpha = 0.34f) else Color(wash)
+
+fun TextStyle.syllableWrap(): TextStyle = copy(
+    hyphens = Hyphens.None,
+    lineBreak = LineBreak(
+        strategy = LineBreak.Strategy.Balanced,
+        strictness = LineBreak.Strictness.Normal,
+        wordBreak = LineBreak.WordBreak.Default,
+    ),
+)
 
 @Composable
 fun WeekPager(week: LocalDate, onShift: (Long) -> Unit, onToday: () -> Unit) {
@@ -267,6 +283,7 @@ fun ActivityBlock(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun NodeFace(
     name: String,
@@ -276,11 +293,11 @@ fun NodeFace(
     dimmed: Boolean,
     subtitle: String?,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     Surface(
-        onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
@@ -290,19 +307,38 @@ fun NodeFace(
         border = BorderStroke(if (selected) 2.dp else 1.dp, tone.ink(dark)),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                    onLongClickLabel = "Изменить",
+                )
+                .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(iconFor(icon), contentDescription = null, tint = tone.ink(dark))
+            Icon(
+                iconFor(icon),
+                contentDescription = null,
+                tint = tone.ink(dark),
+                modifier = Modifier.size(20.dp),
+            )
             Column(Modifier.weight(1f)) {
-                Text(name, style = MaterialTheme.typography.titleSmall, color = tone.ink(dark))
+                Text(
+                    RuHyphen.mark(name),
+                    style = MaterialTheme.typography.titleSmall.syllableWrap(),
+                    color = tone.ink(dark),
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
-                        subtitle,
-                        style = MaterialTheme.typography.bodySmall,
+                        RuHyphen.mark(subtitle),
+                        style = MaterialTheme.typography.bodySmall.syllableWrap(),
                         color = tone.ink(dark).copy(alpha = 0.8f),
-                        maxLines = 2,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
