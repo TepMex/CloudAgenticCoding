@@ -41,6 +41,14 @@ fun literalBackground(dark: Boolean): Color =
 fun retellingBackground(dark: Boolean): Color =
     if (dark) Color(0xFF4A2E28) else Color(0xFFF3C7B8)
 
+/** Ink for characters between `(=` and `)`. */
+fun glossInk(dark: Boolean): Color =
+    if (dark) Color(0xFF8EE6DC) else Color(0xFF0E5E58)
+
+/** Wash behind those characters when no structure or reference tint covers the cell. */
+fun glossWash(dark: Boolean): Color =
+    if (dark) Color(0xFF1A4A46) else Color(0xFFC6EBE4)
+
 /** Floating windows are only slightly transparent, so the text behind them stays visible. */
 internal const val OverlayAlpha = 0.86f
 

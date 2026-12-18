@@ -22,8 +22,12 @@ import com.tepmex.byokassistedreader.domain.Sentence
 import com.tepmex.byokassistedreader.domain.alignParts
 import com.tepmex.byokassistedreader.domain.alignReference
 import com.tepmex.byokassistedreader.domain.overlaySwipe
+import com.tepmex.byokassistedreader.domain.ReadingPlace
 import com.tepmex.byokassistedreader.domain.packPages
+import com.tepmex.byokassistedreader.domain.pageForSentence
 import com.tepmex.byokassistedreader.domain.parseEpub
+import com.tepmex.byokassistedreader.domain.resolveSentence
+import com.tepmex.byokassistedreader.domain.sentenceIndexOnPage
 import com.tepmex.byokassistedreader.domain.parseGloss
 import com.tepmex.byokassistedreader.domain.parsePageReading
 import com.tepmex.byokassistedreader.domain.parseReference
@@ -42,7 +46,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 
@@ -99,6 +108,13 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
     private var readingPage = ""
     private var layoutKey = ""
     private var sentences: List<Sentence> = emptyList()
+    private var bookUri: String = ""
+    private var sentenceCursor: Int = 0
+    /** Page number from a save that predates the sentence anchor. Applied once, on the first layout. */
+    private var pendingPageHint: Int? = null
+    private var openGeneration = 0
+    private val progressMutex = Mutex()
+    private var progressTicket = 0
 
     val pageText: String
         get() = pages.value.getOrNull(pageIndex.value).orEmpty().joinToString("") { it.text }
@@ -131,7 +147,24 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Opens the EPUB remembered from the previous launch. Keeps the book already on screen. */
+    fun restoreLastBook() {
+        if (book.value != null) return
+        viewModelScope.launch {
+            val saved = store.settings.first().bookUri
+            if (saved.isBlank() || book.value != null) return@launch
+            openBook(Uri.parse(saved))
+        }
+    }
+
     fun openBook(uri: Uri) {
+        val uriText = uri.toString()
+        if (book.value != null && bookUri == uriText) {
+            status.value = null
+            if (route.value == Route.SHELF) route.value = Route.READER
+            return
+        }
+        val generation = ++openGeneration
         viewModelScope.launch {
             status.value = "Открываю…"
             try {
@@ -139,13 +172,27 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
                     getApplication<Application>().contentResolver.openInputStream(uri)?.use { it.readBytes() }
                         ?: throw IllegalArgumentException("Файл недоступен")
                 }
+                if (generation != openGeneration) return@launch
                 val parsed = withContext(Dispatchers.IO) { parseEpub(bytes) }
+                if (generation != openGeneration) return@launch
+                val saved = store.settings.first()
+                if (generation != openGeneration) return@launch
                 book.value = parsed
                 sentences = splitSentences(parsed.plainText)
-                pages.value = listOf(sentences)
-                val saved = settings.value
-                val index = if (saved.bookUri == uri.toString()) saved.pageIndex else 0
-                pageIndex.value = index.coerceAtLeast(0)
+                bookUri = uriText
+                val sameBook = saved.bookUri == uriText
+                if (sameBook && saved.hasSentence) {
+                    sentenceCursor = resolveSentence(sentences, saved.sentenceIndex, saved.anchor)
+                    pendingPageHint = null
+                } else if (sameBook && saved.pageIndex > 0) {
+                    sentenceCursor = 0
+                    pendingPageHint = saved.pageIndex
+                } else {
+                    sentenceCursor = 0
+                    pendingPageHint = null
+                }
+                pages.value = emptyList()
+                pageIndex.value = 0
                 layer.value = ReadingLayer.TEXT
                 assistCard.value = AssistCard.NONE
                 structureLegend.value = false
@@ -161,15 +208,26 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
                 assist.value = AssistState.Idle
                 status.value = null
                 route.value = Route.READER
-                store.saveBook(uri.toString(), pageIndex.value)
+                if (pendingPageHint == null) persistProgress()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                status.value = e.message ?: "Не удалось открыть EPUB"
+                if (generation == openGeneration) {
+                    status.value = e.message ?: "Не удалось открыть EPUB"
+                }
             }
         }
     }
 
     fun continueReading() {
-        if (book.value != null) route.value = Route.READER
+        if (book.value != null) {
+            route.value = Route.READER
+            return
+        }
+        viewModelScope.launch {
+            val saved = store.settings.first().bookUri
+            if (saved.isNotBlank()) openBook(Uri.parse(saved))
+        }
     }
 
     fun relayout(columns: Int, rowHeightPx: Int, viewportPx: Int) {
@@ -182,8 +240,17 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
             rows * rowHeightPx
         }, viewportPx)
         pages.value = packed
-        val index = pageIndex.value.coerceIn(0, (packed.size - 1).coerceAtLeast(0))
-        pageIndex.value = index
+        val hint = pendingPageHint
+        val page = if (hint != null) {
+            hint.coerceIn(0, (packed.size - 1).coerceAtLeast(0))
+        } else {
+            pageForSentence(packed, sentenceCursor)
+        }
+        val moved = page != pageIndex.value || hint != null
+        pageIndex.value = page
+        sentenceCursor = sentenceIndexOnPage(packed, page)
+        pendingPageHint = null
+        if (moved) persistProgress()
         refreshAssist()
     }
 
@@ -193,7 +260,9 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         val next = (pageIndex.value + if (forward) 1 else -1).coerceIn(0, count - 1)
         if (next == pageIndex.value) return
         pageIndex.value = next
-        viewModelScope.launch { store.saveBook(settings.value.bookUri, next) }
+        sentenceCursor = sentenceIndexOnPage(pages.value, next)
+        pendingPageHint = null
+        persistProgress()
         refreshAssist()
     }
 
@@ -358,6 +427,41 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
     private fun cancelReadings() {
         readingJobs.values.forEach { it.cancel() }
         readingJobs.clear()
+    }
+
+    private fun persistProgress() {
+        val uri = bookUri
+        if (uri.isBlank() || sentences.isEmpty()) return
+        val index = sentenceCursor.coerceIn(0, sentences.lastIndex)
+        val anchor = ReadingPlace.anchorOf(sentences[index].text)
+        val page = pageIndex.value.coerceAtLeast(0)
+        val ticket = ++progressTicket
+        viewModelScope.launch(NonCancellable) {
+            progressMutex.withLock {
+                if (ticket != progressTicket) return@withLock
+                store.saveProgress(uri, index, anchor, page)
+            }
+        }
+    }
+
+    override fun onCleared() {
+        val uri = bookUri
+        if (uri.isNotBlank() && sentences.isNotEmpty()) {
+            val index = sentenceCursor.coerceIn(0, sentences.lastIndex)
+            val anchor = ReadingPlace.anchorOf(sentences[index].text)
+            val page = pageIndex.value.coerceAtLeast(0)
+            try {
+                runBlocking(NonCancellable) {
+                    progressMutex.withLock {
+                        progressTicket++
+                        store.saveProgress(uri, index, anchor, page)
+                    }
+                }
+            } catch (_: Exception) {
+                // The last page turn already wrote the place. A failed flush must not crash teardown.
+            }
+        }
+        super.onCleared()
     }
 
     private fun cacheKey(layer: ReadingLayer, prefs: ReaderSettings, text: String): String =

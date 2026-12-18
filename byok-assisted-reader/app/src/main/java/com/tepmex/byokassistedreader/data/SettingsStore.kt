@@ -18,6 +18,12 @@ data class ReaderSettings(
     val volumeKeys: Boolean = true,
     val bookUri: String = "",
     val pageIndex: Int = 0,
+    /** First sentence of the saved page. Used when [hasSentence] is true. */
+    val sentenceIndex: Int = 0,
+    /** Prefix of that sentence, so the place survives a small edit of the index. */
+    val anchor: String = "",
+    /** False on a save that only stored [pageIndex]. */
+    val hasSentence: Boolean = false,
     /** Characters per line. Zero keeps the largest type that still fits. */
     val charsPerLine: Int = 0,
 ) {
@@ -47,10 +53,12 @@ class SettingsStore(private val context: Context) {
         }
     }
 
-    suspend fun saveBook(uri: String, pageIndex: Int) {
+    suspend fun saveProgress(uri: String, sentenceIndex: Int, anchor: String, pageIndex: Int) {
         context.dataStore.edit { prefs ->
             prefs[BOOK] = uri
-            prefs[PAGE] = pageIndex
+            prefs[SENTENCE] = sentenceIndex.coerceAtLeast(0)
+            prefs[ANCHOR] = anchor
+            prefs[PAGE] = pageIndex.coerceAtLeast(0)
         }
     }
 
@@ -62,6 +70,9 @@ class SettingsStore(private val context: Context) {
         volumeKeys = this[VOLUME] ?: true,
         bookUri = this[BOOK].orEmpty(),
         pageIndex = this[PAGE] ?: 0,
+        sentenceIndex = this[SENTENCE] ?: 0,
+        anchor = this[ANCHOR].orEmpty(),
+        hasSentence = contains(SENTENCE),
         charsPerLine = (this[CHARS] ?: 0).coerceAtLeast(0),
     )
 
@@ -73,6 +84,8 @@ class SettingsStore(private val context: Context) {
         val VOLUME = booleanPreferencesKey("volume_keys")
         val BOOK = stringPreferencesKey("book_uri")
         val PAGE = intPreferencesKey("page_index")
+        val SENTENCE = intPreferencesKey("sentence_index")
+        val ANCHOR = stringPreferencesKey("sentence_anchor")
         val CHARS = intPreferencesKey("chars_per_line")
     }
 }

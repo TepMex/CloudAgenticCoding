@@ -41,6 +41,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Typeface
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.tepmex.byokassistedreader.domain.AssistCard
 import com.tepmex.byokassistedreader.domain.ColoredSpan
 import com.tepmex.byokassistedreader.domain.GlossEntry
+import com.tepmex.byokassistedreader.domain.glossMarkStarts
 import com.tepmex.byokassistedreader.domain.KnownLexicon
 import com.tepmex.byokassistedreader.domain.PinyinScope
 import com.tepmex.byokassistedreader.domain.PinyinSyllable
@@ -66,8 +68,13 @@ import com.tepmex.byokassistedreader.domain.rubyRows
 
 internal val ReaderHorizontalPadding = 12.dp
 
-private val GridFont = FontFamily.SansSerif
 private val WindowShape = RoundedCornerShape(16.dp)
+
+@Composable
+private fun rememberHanziFontFamily(): FontFamily {
+    val typeface = remember { DeviceHanziTypeface.load() }
+    return remember(typeface) { FontFamily(Typeface(typeface)) }
+}
 
 @Composable
 fun ReaderScreen(
@@ -205,17 +212,18 @@ internal data class GridMetrics(
 internal fun gridMetrics(contentWidthPx: Int, preferredColumns: Int): GridMetrics {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val comfortPinyin = gridStyle(RubyFit.COMFORT_PINYIN_SP.sp)
-    val minPinyin = gridStyle(RubyFit.MIN_PINYIN_SP.sp)
+    val family = rememberHanziFontFamily()
+    val comfortPinyin = gridStyle(RubyFit.COMFORT_PINYIN_SP.sp, family)
+    val minPinyin = gridStyle(RubyFit.MIN_PINYIN_SP.sp, family)
     val comfortSamplePx = measurer.measure(RubyFit.SAMPLE, comfortPinyin).size.width.coerceAtLeast(1)
     val minSamplePx = measurer.measure(RubyFit.SAMPLE, minPinyin).size.width.coerceAtLeast(1)
     val hanziComfortPx = measurer.measure(
         "字",
-        gridStyle(with(density) { comfortSamplePx.toSp() }),
+        gridStyle(with(density) { comfortSamplePx.toSp() }, family),
     ).size.width.coerceAtLeast(1)
     val hanziMinPx = measurer.measure(
         "字",
-        gridStyle(with(density) { minSamplePx.toSp() }),
+        gridStyle(with(density) { minSamplePx.toSp() }, family),
     ).size.width.coerceAtLeast(1)
     val comfortCell = RubyFit.cellPx(comfortSamplePx, hanziComfortPx)
     val minCell = RubyFit.cellPx(minSamplePx, hanziMinPx)
@@ -228,11 +236,11 @@ internal fun gridMetrics(contentWidthPx: Int, preferredColumns: Int): GridMetric
         slot.toFloat(),
         RubyFit.MIN_PINYIN_SP,
     )
-    val probe = measurer.measure("字", gridStyle(100.sp))
+    val probe = measurer.measure("字", gridStyle(100.sp, family))
     val naturalSp = with(density) { comfortSamplePx.toSp().value }
     val hanziSp = RubyFit.hanziSp(naturalSp, slot.toFloat(), probe.size.width.toFloat(), 100f)
-    val hanziStyle = gridStyle(hanziSp.sp)
-    val pinyinStyle = gridStyle(pinyinSp.sp)
+    val hanziStyle = gridStyle(hanziSp.sp, family)
+    val pinyinStyle = gridStyle(pinyinSp.sp, family)
     val pinyinHeight = measurer.measure(RubyFit.SAMPLE, pinyinStyle).size.height.coerceAtLeast(1)
     val hanziHeight = measurer.measure("字", hanziStyle).size.height.coerceAtLeast(1)
     val gap = with(density) { 2.dp.roundToPx() }
@@ -248,9 +256,9 @@ internal fun gridMetrics(contentWidthPx: Int, preferredColumns: Int): GridMetric
     )
 }
 
-private fun gridStyle(size: TextUnit) = TextStyle(
+private fun gridStyle(size: TextUnit, family: FontFamily) = TextStyle(
     fontSize = size,
-    fontFamily = GridFont,
+    fontFamily = family,
 )
 
 @Composable
@@ -265,6 +273,7 @@ private fun GlyphGrid(
     modifier: Modifier,
 ) {
     val familiar = remember(knownWords) { KnownLexicon.familiarHanzi(knownWords) }
+    val gloss = remember(text) { glossMarkStarts(text) }
     val rows = rubyRows(text, metrics.columns) { glyph ->
         pinyinToShow(glyph, familiar, PinyinSyllable.of(glyph), pinyinScope)
     }
@@ -286,11 +295,14 @@ private fun GlyphGrid(
         for (row in rows) {
             Row {
                 for (cell in row) {
+                    val marked = cell.index in gloss
                     val tint = when (layer) {
                         ReadingLayer.STRUCTURE -> roleAt(structureSpans, cell.index)?.let { roleColor(it, dark) }
                         ReadingLayer.ASSIST -> kindAt(referenceSpans, cell.index)?.let { referenceColor(it, dark) }
                         else -> null
                     }
+                    val cellColor = tint ?: if (marked) glossWash(dark) else Color.Transparent
+                    val glyphColor = if (marked) glossInk(dark) else ink
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.width(slotDp).clipToBounds(),
@@ -307,7 +319,7 @@ private fun GlyphGrid(
                                     softWrap = false,
                                     overflow = TextOverflow.Clip,
                                     textAlign = TextAlign.Center,
-                                    color = ruby,
+                                    color = if (marked) glyphColor else ruby,
                                 )
                             }
                         }
@@ -317,7 +329,7 @@ private fun GlyphGrid(
                                 .width(slotDp)
                                 .height(hanziHeight)
                                 .clipToBounds()
-                                .background(tint ?: Color.Transparent),
+                                .background(cellColor),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -327,7 +339,7 @@ private fun GlyphGrid(
                                 softWrap = false,
                                 overflow = TextOverflow.Clip,
                                 textAlign = TextAlign.Center,
-                                color = ink,
+                                color = glyphColor,
                             )
                         }
                     }
