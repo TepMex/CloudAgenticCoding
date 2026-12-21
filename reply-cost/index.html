@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Цена быстрого ответа · Пинг!</title>
+    <meta
+      name="description"
+      content="Проживите один рабочий день дважды и проверьте, как частота ответов в чате меняет нагрузку."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff592e' d='M1 2H31V25H13L5 31V25H1Z'/%3E%3Cpath stroke='black' stroke-width='3' d='M11 9v8m10-8v8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14" /></symbol>
+      <symbol id="logo" viewBox="0 0 44 40">
+        <path
+          fill="#ff5b32"
+          d="M3 13Q3 3 14 3H30Q41 3 41 14V20Q41 30 30 30H20L9 37V29Q3 27 3 20Z"
+        />
+        <path d="M17 13v6m10-6v6" stroke-width="3.6" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#top"
+        ><svg><use href="#logo" /></svg>Пинг!</a
+      >
+      <nav>
+        <a href="#day">Эксперимент</a><a href="#why">Как это работает</a><a href="#lab">Модель</a>
+      </nav>
+      <button id="share">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M10 14l4-4m-4-2 3-3a4.3 4.3 0 0 1 6 6l-3 3m-2 2-3 3a4.3 4.3 0 0 1-6-6l3-3"
+          /></svg
+        ><span>Поделиться</span>
+      </button>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="kicker"><i></i> Интерактивная статья <b>·</b> 4 минуты</div>
+          <h1>Цена быстрого<br /><em>ответа</em></h1>
+          <p>
+            Вы отвечаете сразу, чтобы быстрее вернуться к работе. А что, если именно поэтому вам
+            пишут ещё чаще?
+          </p>
+          <a class="primary" id="start" href="#day"
+            ><svg><use href="#play" /></svg>Запустить день</a
+          >
+        </div>
+        <img
+          src="computer.svg"
+          alt="Встревоженный компьютер среди летящих конвертов"
+          width="620"
+          height="430"
+        />
+      </section>
+      <section class="board" id="day" aria-labelledby="dayTitle">
+        <div class="row">
+          <h2 id="dayTitle">Один день, два режима</h2>
+          <div class="actions">
+            <button id="run" aria-label="Воспроизвести день">
+              <svg><use href="#play" /></svg><span id="clock">09:00</span>
+            </button>
+            <button id="shuffle" title="Другой день" aria-label="Другой день">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-4-4 4 4-4 4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p><span id="starts"></span> Каждая черта — заход в чат с новыми сообщениями.</p>
+        <div class="track fast">
+          <div class="row"><strong>Каждую минуту</strong><span id="fastCount"></span></div>
+          <div class="rail" id="fast"></div>
+        </div>
+        <div class="track slow">
+          <div class="row"><strong id="strategy"></strong><span id="slowCount"></span></div>
+          <div class="rail" id="slow"></div>
+        </div>
+        <div class="times">
+          <span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span
+          ><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span>
+        </div>
+        <div class="controller">
+          <div>
+            <label for="pace">Проверять чат раз в <output for="pace" id="paceVal"></output></label>
+            <input id="pace" type="range" min="1" max="60" value="20" />
+            <div class="ends"><span>1 мин</span><span>60 мин</span></div>
+          </div>
+          <div class="outcome" aria-live="polite">
+            <strong id="difference"></strong><span id="diffText"></span>
+          </div>
+        </div>
+        <div class="footnote">
+          <span id="carry"></span>
+          <a href="#lab"
+            >Сравнить средние <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="why" class="chapter">
+        <div class="kicker"><i></i> Механика переписки</div>
+        <h2>Откуда берутся <em>лишние</em> сообщения?</h2>
+        <div class="split">
+          <div class="story">
+            <p>
+              Коллега ищет документацию. Вы знаете ответ и можете скинуть ссылку за минуту.
+              Попробуйте оба варианта.
+            </p>
+            <div class="choices">
+              <button id="now" aria-pressed="true">Ответить сразу</button>
+              <button id="later" aria-pressed="false">Через 20 мин</button>
+            </div>
+            <p id="explain" aria-live="polite"></p>
+          </div>
+          <div class="messenger">
+            <div class="person"><b>А</b>Аня <small>Командный чат</small></div>
+            <div id="dialog"></div>
+          </div>
+        </div>
+        <p class="bridge">
+          Возможно, у Ани всё равно осталось бы столько же вопросов. Тогда выигрыш даёт только
+          обработка нескольких сообщений за один заход. Проверим?
+        </p>
+      </section>
+      <section id="lab" class="chapter">
+        <div class="kicker"><i></i> Лаборатория</div>
+        <div class="row">
+          <h2>Сколько стоит <em>скорость?</em></h2>
+          <button id="restore">
+            <svg><use href="#reset" /></svg>Сбросить
+          </button>
+        </div>
+        <p>
+          Сравним много рабочих дней с учётом переходящих диалогов. За 100% возьмём нагрузку при
+          проверке каждую минуту.
+        </p>
+        <div class="lab">
+          <div class="options">
+            <label class="switch"
+              ><input type="checkbox" id="elastic" /><span
+                >Быстрый ответ побуждает писать ещё</span
+              ></label
+            >
+            <small id="assumption"></small>
+            <label for="cost">Цена переключения <output for="cost" id="costVal"></output></label>
+            <input id="cost" type="range" min="0" max="8" step=".5" />
+            <small>Сколько сообщений по усилиям стоит одно переключение?</small>
+            <label for="arrivals"
+              >Новых диалогов в день <output id="arrivalsVal" for="arrivals"></output
+            ></label>
+            <input id="arrivals" type="range" min="1" max="40" />
+          </div>
+          <div class="chart">
+            <div class="legend">
+              <span>Нагрузка <b id="load"></b></span><span>В срок <b id="service"></b></span>
+            </div>
+            <div id="plot"></div>
+            <label for="interval"
+              >Проверять раз в <output for="interval" id="intervalVal"></output
+            ></label>
+            <input type="range" id="interval" min="1" max="60" />
+          </div>
+        </div>
+        <div class="tablebox">
+          <table>
+            <caption>
+              Средние за 8 часов
+            </caption>
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>Каждую минуту</th>
+                <th id="second"></th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+          <p id="insight" aria-live="polite"></p>
+        </div>
+        <details>
+          <summary>Как устроена модель</summary>
+          <div class="method">
+            <h3>Что происходит в очереди</h3>
+            <p>
+              Новые диалоги возникают независимо, по пуассоновскому процессу. Рабочие минуты идут
+              непрерывно, ночь пропускаем. Через каждые D минут читаем и сразу обрабатываем всю
+              очередь. Пустые проверки бесплатны. За сообщение платим 1 единицу, за непустой заход
+              ещё k. Уведомления между проверками выключены.
+            </p>
+            <p>
+              Верхние ленты показывают один пример с одинаковыми первичными обращениями и общими
+              случайными числами в каждой паре диалогов. Момент черты — время обработки. Первому дню
+              предшествуют восемь дней разогрева. Кнопка со стрелками меняет случайный пример.
+              Положение ползунка и параметры лаборатории общие.
+            </p>
+            <h3>Какие числа взяты за основу</h3>
+            <p>
+              Желаемый срок T имеет нормальное распределение с параметрами 45 и 40 минут (среднее и
+              стандартное отклонение до отсечения). Для времени R до следующей реплики коллеги
+              параметры равны 8 и 6 минутам. Оба распределения ограничены положительными значениями.
+              «В срок» означает, что фактическое ожидание W ≤ T. Превышение срока само по себе не
+              доказывает недовольство.
+            </p>
+            <p>
+              Ориентиры для сценария — опросы
+              <a href="https://mobile-text-alerts.com/articles/workplace-messaging-trends"
+                >Mobile Text Alerts</a
+              >
+              об ожиданиях и
+              <a href="https://clickup.com/blog/team-communication-survey/">ClickUp</a> о скорости
+              ответа. Распределения, цена переключения и реакция коллег гипотетические. Опросы не
+              измеряют причинный эффект скорости.
+            </p>
+            <h3>Откуда берутся средние</h3>
+            <p>
+              Вероятность следующей реплики p(w) = 0,35 + 0,4 × exp(−w / 10) или постоянные 0,6.
+              Первое сообщение ждёт U, равномерное от 0 до D. Следующее ждёт V = D × ceil(R / D) −
+              R, потому что отсчёт R начинается с нашей проверки. Среднее ожидание поэтому может
+              превышать половину интервала.
+            </p>
+            <p>
+              Пусть A — среднее число новых диалогов за день. Тогда на каждый приходится в среднем q
+              = E[p(U)] / (1 − E[p(V)]) продолжений. Сообщений за день M = A × (1 + q). Долю ответов
+              в срок усредняем для U и V с весами 1 и q. Интегралы считаем численно с шагом 3
+              секунды.
+            </p>
+            <p>
+              В один заход от каждого диалога приходит максимум одна реплика. Независимый отбор из
+              пуассоновского потока даёт пуассоновский размер очереди со средним m = M × D / 480.
+              Непустых заходов за день S = 480 / D × (1 − exp(−m)). Полная нагрузка L = M + k × S.
+            </p>
+            <p>
+              Это модель личных затрат. Она не учитывает блокировку коллег, напоминания, время
+              набора, пользу синхронного обсуждения и изменение числа первичных запросов из-за
+              репутации. Проценты не измеряют продуктивность команды.
+            </p>
+          </div>
+        </details>
+      </section>
+      <section class="ending">
+        <div class="kicker"><i></i> Попробуйте на работе</div>
+        <h2>А если выключить звук?</h2>
+        <p>
+          Договоритесь с командой, как связаться по срочным вопросам. В один день отвечайте как
+          обычно, в другой открывайте чат между задачами. Посчитайте заходы, спросите, кому пришлось
+          ждать, и сравните, как вам работалось.
+        </p>
+        <a href="#day"
+          >Ещё раз прожить день <svg><use href="#arrow" /></svg
+        ></a>
+      </section>
+    </main>
+    <footer>
+      <span>Пинг! · Цена быстрого ответа</span
+      ><a href="https://github.com/TepMex/CloudAgenticCoding/tree/master/reply-cost"
+        >Исходный код ↗</a
+      >
+    </footer>
+    <dialog id="fallback">
+      <form method="dialog">
+        <label for="url">Ссылка на ваш сценарий</label><input id="url" readonly /><button>
+          Закрыть
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>
