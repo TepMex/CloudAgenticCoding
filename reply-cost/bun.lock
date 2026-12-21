@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "reply-cost",
+      "dependencies": {
+        "@fontsource-variable/lora": "5.3.1",
+        "@fontsource-variable/manrope": "5.3.2",
+      },
+    },
+  },
+  "packages": {
+    "@fontsource-variable/lora": ["@fontsource-variable/lora@5.3.1", "", {}, "sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ=="],
+
+    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.2", "", {}, "sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw=="],
+  }
+}

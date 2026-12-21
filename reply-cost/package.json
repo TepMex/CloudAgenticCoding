@@ -1,0 +1,13 @@
+{
+  "name": "reply-cost",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test model.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2"
+  }
+}

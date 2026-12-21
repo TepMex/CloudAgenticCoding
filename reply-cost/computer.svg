@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" fill="#fff8e8" stroke="#20211f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+<style>
+@media (prefers-reduced-motion:no-preference){
+  .flight {animation:float 4.7s ease-in-out infinite}
+  .other {animation-delay:-2.2s}
+  .eyes {transform-origin:112px 83px;animation:blink 5s infinite}
+  @keyframes float{50%{transform:translateY(7px)}}
+  @keyframes blink{0%,55%,59%,100%{transform:scaleY(1)}57%{transform:scaleY(.08)}}
+}
+</style>
+<defs>
+ <pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="#20211f" stroke="none"/></pattern>
+ <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><path d="M1 0V4" stroke-width="1.8"/></pattern>
+ <g id="mail"><rect x="2" y="4" width="80" height="53" rx="5" fill="#20211f"/><rect width="80" height="53" rx="5" fill="currentColor"/><path d="M2 49L34 23H46L78 49" fill="none" stroke-width="2.4"/><path d="M1 5L35 30Q40 34 45 30L79 5" fill="currentColor"/><path d="M8 5H66" stroke="white" opacity=".6" stroke-width="2"/></g>
+ <path id="spark" d="M0 -23Q2 -2 17 0Q2 2 0 23Q-2 2 -17 0Q-2 -2 0 -23" fill="#20211f" stroke-width="2"/>
+ <path id="key" stroke-width="1.8" d="M0 0h11l-3 6H-3z"/>
+ <g id="row"><use href="#key"/><use href="#key" x="15"/><use href="#key" x="30"/><use href="#key" x="45"/><use href="#key" x="60"/><use href="#key" x="75"/><use href="#key" x="90"/><use href="#key" x="105"/><use href="#key" x="120"/><use href="#key" x="135"/><use href="#key" x="150"/></g>
+</defs>
+<ellipse cx="311" cy="365" rx="223" ry="21" fill="url(#dot)" stroke="none"/>
+<path d="M107 367H50m-13 0H23m344-5h186m-34 5h-27" stroke-width="2"/>
+<!-- Cable and pedestal -->
+<path d="M388 305c135-46 78 25 122 25 54 0 48-44 18-37-39 9 4 73-108 66" fill="none" stroke-width="6"/>
+<path d="M199 303l230-11v33l-43 25-185-11z" fill="#20211f"/>
+<path d="M202 320l177 9v20l-177-9z" fill="url(#shade)"/>
+<!-- Case -->
+<path d="M177 96l52-16q6-2 15-1l188 12q17 1 18 19l2 189q0 10-10 15l-47 22z" fill="#f2e5cd"/>
+<path d="M393 119l52-22q5 4 5 13l2 189q0 10-10 15l-47 22z" fill="url(#dot)"/>
+<path d="M405 117l39-17m-33 17v207" fill="none" stroke-width="2"/>
+<path d="M417 139v32m6-35v31m6-34v31m6-34v31m6-34v31m-22 114v24m6-27v24m6-27v24m6-27v24m6-27v24" stroke-width="3.5"/>
+<g transform="matrix(1 .055 .015 1 161 95)">
+ <rect width="237" height="230" rx="17" stroke-width="4.5"/>
+ <rect x="16" y="16" width="205" height="146" rx="17" fill="url(#shade)"/>
+ <path d="M20 157l13-14h168l16 13q-4 6-15 6H36q-11 0-16-5" fill="#efddbd" stroke-width="2"/>
+ <path d="M37 32Q54 23 118 24T201 31Q212 36 212 86T201 145Q183 152 116 152T35 144Q25 138 25 89T37 32" fill="#20211f"/>
+ <path d="M39 65q1-20 9-22l24-4m-33 36v4" fill="none" stroke="#fff8e8" stroke-width="3"/>
+ <g fill="#fff8e8" stroke="none">
+ <g class="eyes"><ellipse cx="82" cy="83" rx="8" ry="17"/><ellipse cx="143" cy="83" rx="8" ry="17"/></g>
+ <path d="M64 60q17-4 22-16 7 15-22 16M163 60q-17-4-22-16-7 15 22 16"/>
+ <ellipse cx="112" cy="121" rx="12" ry="13"/>
+ <path d="M182 65q-19 31-1 31t1-31" fill="#ff6137"/>
+ </g>
+ <path d="M57 107l5-8m3 8 5-8m84 8 5-8m3 8 5-8" stroke="#ff6137" stroke-width="3"/>
+ <rect x="20" y="184" width="24" height="24" rx="5" fill="#ff6031"/>
+ <path d="M122 187h92" stroke-width="9"/><path d="M191 201h20" stroke-width="4"/>
+ <path d="M7 207q0 15 13 15h198" stroke-width="2" fill="none"/>
+</g>
+<!-- Keyboard and mouse -->
+<g transform="matrix(1 .065 0 1 153 342)">
+ <path d="M-29 41L0 2h197v12l-28 39H-29z" fill="#20211f"/>
+ <path d="M-29 39L0 0h197l-28 39z"/>
+ <path d="M-29 39h198v10H-29z" fill="#f2e5cd"/>
+ <g transform="translate(10 4)"><use href="#row"/><use href="#row" x="-6" y="8"/><use href="#row" x="-12" y="16"/>
+ <path d="M-18 24h24l-4 6h-24zm30 0h101l-4 6H8zm107 0h24l-4 6h-24z" stroke-width="2"/></g>
+</g>
+<path d="M376 383q-1-24 24-24t32 20c3 18-52 17-56 4z"/><path d="M379 375q29-8 47-4m-23-11-3 11" fill="none" stroke-width="2.5"/>
+<!-- Flying envelopes -->
+<g fill="none" stroke-width="2.7">
+ <path d="M28 119l35 5m-17 11 13 2M90 67l24 19M14 248l43-12m-31 20 16-4M277 21l-13 25m27-15-8 13M574 94l-29 15m44-6-30 16m47 109-33-4m18 15-15-3M500 18l-29 45"/>
+ <path d="M158 180Q58 158 71 79M423 72q48-57 121-34M475 268q80 16 108-14" stroke-dasharray="4 7" stroke-width="2"/>
+</g>
+<g class="flight"><use href="#mail" transform="translate(77 86) rotate(24) scale(1.02)" color="#ff6031"/></g>
+<g class="flight other"><use href="#mail" transform="translate(49 212) rotate(-16) scale(1.25)" color="#fff8e8"/></g>
+<g class="flight"><use href="#mail" transform="translate(181 37) rotate(-14) scale(.76)" color="#fff8e8"/></g>
+<g class="flight other"><use href="#mail" transform="translate(351 11) rotate(15) scale(.83)" color="#ff6031"/></g>
+<g class="flight"><use href="#mail" transform="translate(468 106) rotate(-22) scale(1.17)" color="#fff8e8"/></g>
+<g class="flight other"><use href="#mail" transform="translate(467 176) rotate(13) scale(1.3)" color="#ff6031"/></g>
+<use href="#spark" transform="translate(49 174) scale(.66)"/><use href="#spark" transform="translate(310 55) scale(.7)"/><use href="#spark" transform="translate(567 161) scale(.85)"/><use href="#spark" transform="translate(125 315) scale(.88)"/>
+<path d="M78 298l-8 5m18 6-10 11m399-38 8 10m2-17 13 9" fill="none"/>
+<g transform="translate(397 106) rotate(9)"><circle r="38" fill="#20211f"/><circle cy="-4" r="38" fill="#ff6031"/><path d="M4-14l9-7h5v32M5 11h22M-13-15V5M-23-5h20" stroke-width="6" stroke="#fff8e8" fill="none"/></g>
+</svg>

@@ -23,6 +23,7 @@ WEB_APPS=(
   ffmpeg-commands
   minilex-1
   minilex-2
+  reply-cost
 )
 
 ANDROID_APPS=(
