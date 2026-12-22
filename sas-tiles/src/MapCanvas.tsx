@@ -1,0 +1,230 @@
+import { useEffect, useRef } from "react";
+import { loadTile } from "./lib/fetch-tile";
+import type { TileSource } from "./lib/sources";
+import {
+  TILE_SIZE,
+  lonLatToTile,
+  lonLatToWorld,
+  neighborhood,
+  worldToLonLat,
+  wrapTileX,
+  type TileCoord,
+} from "./lib/tile-math";
+
+type Props = {
+  lat: number;
+  lon: number;
+  zoom: number;
+  saveZoom: number;
+  radius: number;
+  source: TileSource;
+  onViewChange: (lat: number, lon: number, zoom: number) => void;
+  onPick: (lat: number, lon: number) => void;
+};
+
+type BitmapEntry = { bitmap: ImageBitmap; expiresAt: number };
+
+export function MapCanvas({
+  lat,
+  lon,
+  zoom,
+  saveZoom,
+  radius,
+  source,
+  onViewChange,
+  onPick,
+}: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const viewRef = useRef({ lat, lon, zoom, saveZoom, radius });
+  const sourceRef = useRef(source);
+  const bitmaps = useRef(new Map<string, BitmapEntry>());
+  const inflight = useRef(new Set<string>());
+  const failed = useRef(new Set<string>());
+  const drag = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null);
+  const frame = useRef(0);
+  const scheduleRef = useRef<() => void>(() => undefined);
+
+  viewRef.current = { lat, lon, zoom, saveZoom, radius };
+  sourceRef.current = source;
+
+  useEffect(() => {
+    scheduleRef.current();
+  }, [lat, lon, zoom, saveZoom, radius, source]);
+
+  useEffect(() => {
+    bitmaps.current.forEach((entry) => entry.bitmap.close());
+    bitmaps.current.clear();
+    failed.current.clear();
+    scheduleRef.current();
+  }, [source.id]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const draw = () => {
+      const view = viewRef.current;
+      const current = sourceRef.current;
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width === 0 || height === 0) return;
+      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#121814";
+      ctx.fillRect(0, 0, width, height);
+
+      const center = lonLatToWorld(view.lon, view.lat, view.zoom);
+      const originX = center.x - width / 2;
+      const originY = center.y - height / 2;
+      const minTileX = Math.floor(originX / TILE_SIZE);
+      const maxTileX = Math.floor((originX + width) / TILE_SIZE);
+      const minTileY = Math.max(0, Math.floor(originY / TILE_SIZE));
+      const maxTileY = Math.min(2 ** view.zoom - 1, Math.floor((originY + height) / TILE_SIZE));
+
+      for (let ty = minTileY; ty <= maxTileY; ty += 1) {
+        for (let tx = minTileX; tx <= maxTileX; tx += 1) {
+          const tile: TileCoord = { z: view.zoom, x: wrapTileX(tx, view.zoom), y: ty };
+          const key = `${current.id}/${tile.z}/${tile.x}/${tile.y}`;
+          const entry = bitmaps.current.get(key);
+          const dx = tx * TILE_SIZE - originX;
+          const dy = ty * TILE_SIZE - originY;
+          if (entry && entry.expiresAt > Date.now()) {
+            ctx.drawImage(entry.bitmap, dx, dy, TILE_SIZE, TILE_SIZE);
+          } else {
+            ctx.fillStyle = "#1c2620";
+            ctx.fillRect(dx, dy, TILE_SIZE, TILE_SIZE);
+            ctx.strokeStyle = "#2b3830";
+            ctx.strokeRect(dx + 0.5, dy + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
+            requestTile(current, tile, key);
+          }
+        }
+      }
+
+      drawPlan(ctx, view, originX, originY);
+
+      ctx.fillStyle = "#d7b56d";
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#1b2420";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    };
+
+    const requestTile = (current: TileSource, tile: TileCoord, key: string) => {
+      if (inflight.current.has(key) || failed.current.has(key)) return;
+      inflight.current.add(key);
+      void loadTile(current, tile)
+        .then(async (result) => {
+          if (!result.ok) {
+            failed.current.add(key);
+            return;
+          }
+          const bitmap = await createImageBitmap(result.tile.blob);
+          bitmaps.current.get(key)?.bitmap.close();
+          bitmaps.current.set(key, { bitmap, expiresAt: result.tile.expiresAt });
+          scheduleRef.current();
+        })
+        .catch(() => {
+          failed.current.add(key);
+        })
+        .finally(() => inflight.current.delete(key));
+    };
+
+    scheduleRef.current = () => {
+      if (frame.current) return;
+      frame.current = requestAnimationFrame(() => {
+        frame.current = 0;
+        draw();
+      });
+    };
+
+    const resize = new ResizeObserver(() => scheduleRef.current());
+    resize.observe(canvas);
+    scheduleRef.current();
+
+    const onPointerDown = (event: PointerEvent) => {
+      canvas.setPointerCapture(event.pointerId);
+      drag.current = {
+        x: event.clientX,
+        y: event.clientY,
+        lat: viewRef.current.lat,
+        lon: viewRef.current.lon,
+      };
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (!drag.current) return;
+      const dx = event.clientX - drag.current.x;
+      const dy = event.clientY - drag.current.y;
+      if (Math.hypot(dx, dy) < 3) return;
+      const start = lonLatToWorld(drag.current.lon, drag.current.lat, viewRef.current.zoom);
+      const next = worldToLonLat(start.x - dx, start.y - dy, viewRef.current.zoom);
+      onViewChange(next.lat, next.lon, viewRef.current.zoom);
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (!drag.current) return;
+      const moved = Math.hypot(event.clientX - drag.current.x, event.clientY - drag.current.y);
+      drag.current = null;
+      if (moved < 4) {
+        const rect = canvas.getBoundingClientRect();
+        const view = viewRef.current;
+        const center = lonLatToWorld(view.lon, view.lat, view.zoom);
+        const worldX = center.x - rect.width / 2 + (event.clientX - rect.left);
+        const worldY = center.y - rect.height / 2 + (event.clientY - rect.top);
+        const picked = worldToLonLat(worldX, worldY, view.zoom);
+        onPick(picked.lat, picked.lon);
+      }
+    };
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const nextZoom = viewRef.current.zoom + (event.deltaY < 0 ? 1 : -1);
+      onViewChange(viewRef.current.lat, viewRef.current.lon, nextZoom);
+    };
+
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      resize.disconnect();
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("wheel", onWheel);
+      if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+  }, [onPick, onViewChange]);
+
+  return <canvas ref={canvasRef} className="map-canvas" aria-label="Карта местности" />;
+}
+
+function drawPlan(
+  ctx: CanvasRenderingContext2D,
+  view: { lat: number; lon: number; zoom: number; saveZoom: number; radius: number },
+  originX: number,
+  originY: number,
+) {
+  const center = lonLatToTile(view.lon, view.lat, view.saveZoom);
+  const plan = neighborhood(center, view.radius);
+  const scale = 2 ** (view.zoom - view.saveZoom);
+  ctx.strokeStyle = "rgba(215, 181, 109, 0.95)";
+  ctx.lineWidth = 2;
+  for (const tile of plan) {
+    let drawX = tile.x;
+    const viewCenterX = Math.floor(lonLatToWorld(view.lon, view.lat, view.saveZoom).x / TILE_SIZE);
+    if (drawX - viewCenterX > 2 ** (view.saveZoom - 1)) drawX -= 2 ** view.saveZoom;
+    if (viewCenterX - drawX > 2 ** (view.saveZoom - 1)) drawX += 2 ** view.saveZoom;
+    const x = drawX * TILE_SIZE * scale - originX;
+    const y = tile.y * TILE_SIZE * scale - originY;
+    const size = TILE_SIZE * scale;
+    ctx.strokeRect(x + 1, y + 1, size - 2, size - 2);
+  }
+}

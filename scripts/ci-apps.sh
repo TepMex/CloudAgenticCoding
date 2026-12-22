@@ -24,6 +24,7 @@ WEB_APPS=(
   minilex-1
   minilex-2
   reply-cost
+  sas-tiles
 )
 
 ANDROID_APPS=(
