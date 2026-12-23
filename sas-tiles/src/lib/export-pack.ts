@@ -9,6 +9,7 @@ import {
 } from "./georef";
 import { stitchMosaicRgba } from "./mosaic";
 import { blobToRgba, type RgbaImage } from "./raster";
+import { assertExportAllowed } from "./limits";
 import { geotiffTileBase, sasCachePath, xyzPath } from "./sas-path";
 import type { TileSource } from "./sources";
 import type { TileCoord } from "./tile-math";
@@ -35,6 +36,8 @@ export async function buildExportZip(options: {
   zoom: number;
   radius: number;
 }): Promise<Blob> {
+  const denied = assertExportAllowed(options.source);
+  if (denied) throw new Error(denied);
   const entries: ZipEntry[] = [];
   for (const item of options.tiles) {
     const data = await blobToBytes(item.blob);

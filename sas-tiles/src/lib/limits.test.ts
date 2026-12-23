@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { assertSavePlan, cacheTtlMs, clampRadius, parseRetryAfterMs, tilesLabel } from "./limits";
+import { assertExportAllowed, assertSavePlan, cacheTtlMs, clampRadius, parseRetryAfterMs, tilesLabel } from "./limits";
+import { sourceById } from "./sources";
 
 describe("limits", () => {
   test("radius stays within 0..2", () => {
@@ -14,9 +15,16 @@ describe("limits", () => {
     expect(assertSavePlan(26, true)).toContain("25");
   });
 
+  test("preview-only export is rejected in business logic", () => {
+    expect(assertExportAllowed(sourceById("esri-world-imagery"))).toContain("Экспорт");
+    expect(assertExportAllowed(sourceById("gibs-weld"))).toBeNull();
+    expect(sourceById("osm").capabilities.persistentCache).toBe(true);
+    expect(sourceById("usgs-imagery").capabilities.saveArea).toBe(true);
+  });
+
   test("cache ttl honours max-age and fallback", () => {
     expect(cacheTtlMs("max-age=60", 1000)).toBe(60_000);
-    expect(cacheTtlMs("no-store", 5000)).toBe(5000);
+    expect(cacheTtlMs("no-store", 5000)).toBe(0);
   });
 
   test("tile count uses Russian plural", () => {

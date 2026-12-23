@@ -1,17 +1,24 @@
 import { useCallback, useMemo, useState } from "react";
 import { MapCanvas, type OverlayTile } from "./MapCanvas";
+import { fetchArcGisMetadata, getCachedArcGisMetadata, type ArcGisMetadata } from "./lib/arcgis";
 import { remainingBudget } from "./lib/budget";
 import { downloadBlob, buildExportZip } from "./lib/export-pack";
-import { LimitError, loadTile } from "./lib/fetch-tile";
-import { assertSavePlan, clampRadius, MAX_RADIUS, tilesLabel } from "./lib/limits";
+import { AuthError, LimitError, loadTile } from "./lib/fetch-tile";
+import { assertExportAllowed, assertSavePlan, clampRadius, MAX_RADIUS, tilesLabel } from "./lib/limits";
 import { stitchMosaic } from "./lib/mosaic";
 import {
+  PREVIEW_SOURCES,
   SAVE_SOURCES,
   clampZoom,
+  hostBudgetRows,
   sourceById,
   type SourceId,
+  type TileSource,
 } from "./lib/sources";
+import { readHostStats } from "./lib/stats";
 import {
+  MAX_ZOOM,
+  MIN_ZOOM,
   clampLat,
   formatCoord,
   lonLatToTile,
@@ -23,8 +30,9 @@ import {
 
 const DEFAULT_LAT = 55.7558;
 const DEFAULT_LON = 37.6173;
-const OSM = sourceById("osm");
+const GRID_RANGE = { minZoom: MIN_ZOOM, maxZoom: 18 };
 
+type BasemapChoice = "none" | "osm" | "esri-world-imagery";
 type SavedTile = { z: number; x: number; y: number; blob: Blob };
 
 export function App() {
@@ -36,34 +44,52 @@ export function App() {
   const [zoom, setZoom] = useState(10);
   const [radius, setRadius] = useState(1);
   const [saveId, setSaveId] = useState<SourceId>("gibs-weld");
-  const [osmEnabled, setOsmEnabled] = useState(false);
+  const [basemapChoice, setBasemapChoice] = useState<BasemapChoice>("none");
+  const [mapShown, setMapShown] = useState(false);
   const [log, setLog] = useState<string[]>([
-    "До кнопок страница никуда не ходит. OSM нужен, чтобы выбрать точку. Тайлы слоя грузятся отдельно.",
+    "До кнопок страница никуда не ходит. Подложка нужна, чтобы выбрать точку. Тайлы слоя сохранения грузятся отдельно.",
   ]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [saved, setSaved] = useState<SavedTile[]>([]);
   const [savedZoom, setSavedZoom] = useState<number | null>(null);
+  const [savedSourceId, setSavedSourceId] = useState<SourceId | null>(null);
   const [mosaicUrl, setMosaicUrl] = useState<string | null>(null);
+  const [arcgisMeta, setArcgisMeta] = useState<Record<string, ArcGisMetadata>>({});
+  const [budgetTick, setBudgetTick] = useState(0);
 
   const saveSource = sourceById(saveId);
+  const selectedBasemap = basemapChoice === "none" ? null : sourceById(basemapChoice);
+  const activeBasemap = mapShown ? selectedBasemap : null;
+  const viewRange = zoomRange(activeBasemap ?? selectedBasemap, arcgisMeta);
+  const viewZoom = clampZoom(viewRange, zoom);
   const saveZoom = clampZoom(saveSource, zoom);
   const plan = useMemo(() => {
     const center = lonLatToTile(lon, lat, saveZoom);
     return neighborhood(center, radius);
   }, [lat, lon, radius, saveZoom]);
   const overlay: OverlayTile[] = useMemo(() => {
-    if (savedZoom === null) return [];
-    return saved.map((tile) => ({ ...tile, z: savedZoom }));
-  }, [saved, savedZoom]);
+    if (savedZoom === null || !savedSourceId) return [];
+    return saved.map((tile) => ({ ...tile, z: savedZoom, sourceId: savedSourceId }));
+  }, [saved, savedSourceId, savedZoom]);
+  const budgetRows = hostBudgetRows();
+  const diagnosticSource = selectedBasemap ?? saveSource;
+  const diagnosticMeta = diagnosticSource.baseUrl
+    ? arcgisMeta[diagnosticSource.id] ?? getCachedArcGisMetadata(diagnosticSource.baseUrl)
+    : null;
 
   const pushLog = useCallback((line: string) => {
     setLog((prev) => [line, ...prev].slice(0, 40));
   }, []);
 
+  const refreshBudget = useCallback(() => {
+    setBudgetTick((value) => value + 1);
+  }, []);
+
   const clearSaved = useCallback(() => {
     setSaved([]);
     setSavedZoom(null);
+    setSavedSourceId(null);
     setMosaicUrl((prev) => {
       if (prev) URL.revokeObjectURL(prev);
       return null;
@@ -82,10 +108,10 @@ export function App() {
   const onViewChange = useCallback(
     (nextLat: number, nextLon: number, nextZoom: number) => {
       applyPoint(nextLat, nextLon);
-      setZoom(clampZoom(OSM, nextZoom));
+      setZoom(clampZoom(viewRange, nextZoom));
       clearSaved();
     },
-    [applyPoint, clearSaved],
+    [applyPoint, clearSaved, viewRange],
   );
 
   const applyFormPoint = () => {
@@ -109,13 +135,71 @@ export function App() {
     clearSaved();
   };
 
-  const showOsm = () => {
-    setOsmEnabled(true);
-    pushLog("Подложка OSM включена. Тайлы слоя сохранения по-прежнему ждут своей кнопки.");
+  const ensureArcGisMetadata = async (source: TileSource): Promise<ArcGisMetadata | null> => {
+    if (source.serviceType !== "arcgis-mapserver" || !source.baseUrl) return null;
+    const cached = arcgisMeta[source.id] ?? getCachedArcGisMetadata(source.baseUrl);
+    if (cached) {
+      setArcgisMeta((prev) => (prev[source.id] ? prev : { ...prev, [source.id]: cached }));
+      return cached;
+    }
+    pushLog(`Загружаю метаданные ${source.shortTitle}…`);
+    const parsed = await fetchArcGisMetadata(source.baseUrl);
+    refreshBudget();
+    if (!parsed.ok) {
+      pushLog(parsed.reason);
+      return null;
+    }
+    setArcgisMeta((prev) => ({ ...prev, [source.id]: parsed.metadata }));
+    if (parsed.metadata.skippedLods.length > 0) {
+      pushLog(`В метаданных ${source.shortTitle} пропущены уровни LOD: ${parsed.metadata.skippedLods.join(", ")}.`);
+    }
+    pushLog(
+      `${source.shortTitle}: ${parsed.metadata.projectionLabel}, тайлы ${parsed.metadata.tileSize}×${parsed.metadata.tileSize}, масштабы ${parsed.metadata.minZoom}–${parsed.metadata.maxZoom}.`,
+    );
+    return parsed.metadata;
+  };
+
+  const showMap = async () => {
+    if (basemapChoice === "none" || !selectedBasemap) {
+      pushLog("Выберите подложку OpenStreetMap или Esri World Imagery.");
+      return;
+    }
+    if (selectedBasemap.serviceType === "arcgis-mapserver") {
+      const metadata = await ensureArcGisMetadata(selectedBasemap);
+      if (!metadata) return;
+      setZoom((current) => clampZoom({ minZoom: Math.max(1, metadata.minZoom), maxZoom: metadata.maxZoom }, current));
+    }
+    setMapShown(true);
+    pushLog(`Подложка ${selectedBasemap.shortTitle} включена. Тайлы слоя сохранения по-прежнему ждут своей кнопки.`);
+    refreshBudget();
+  };
+
+  const changeBasemap = async (next: BasemapChoice) => {
+    setBasemapChoice(next);
+    const nextSource = next === "none" ? null : sourceById(next);
+    if (nextSource?.serviceType === "arcgis-mapserver" && mapShown) {
+      const metadata = await ensureArcGisMetadata(nextSource);
+      if (!metadata) {
+        setMapShown(false);
+        return;
+      }
+      setZoom((current) =>
+        clampZoom({ minZoom: Math.max(1, metadata.minZoom), maxZoom: metadata.maxZoom }, current),
+      );
+    } else {
+      setZoom((current) => clampZoom(zoomRange(nextSource, arcgisMeta), current));
+    }
+    if (next === "none") {
+      setMapShown(false);
+      pushLog("Подложка выключена. Карта снова локальная сетка.");
+    } else if (mapShown && nextSource) {
+      pushLog(`Подложка переключена на ${nextSource.shortTitle}. Центр сохранён.`);
+    }
+    refreshBudget();
   };
 
   const saveTiles = async () => {
-    const problem = assertSavePlan(plan.length, saveSource.saveAllowed);
+    const problem = assertSavePlan(plan.length, saveSource.capabilities.saveArea);
     if (problem) {
       pushLog(problem);
       return;
@@ -126,8 +210,10 @@ export function App() {
     try {
       for (const tile of plan) {
         const result = await loadTile(saveSource, tile);
+        refreshBudget();
         if (!result.ok) {
           pushLog(result.reason);
+          if (result.stop) break;
           continue;
         }
         collected.push({ ...tile, blob: result.tile.blob });
@@ -138,6 +224,7 @@ export function App() {
       }
       setSaved(collected);
       setSavedZoom(saveZoom);
+      setSavedSourceId(saveSource.id);
       if (collected.length > 0) {
         const mosaic = await stitchMosaic(collected.map((item) => ({ tile: item, blob: item.blob })));
         setMosaicUrl((prev) => {
@@ -147,13 +234,21 @@ export function App() {
         pushLog(`Сохранено ${collected.length} из ${plan.length} тайлов.`);
       }
     } catch (error) {
-      pushLog(error instanceof LimitError ? error.message : "Сохранение прервано.");
+      pushLog(
+        error instanceof LimitError || error instanceof AuthError ? error.message : "Сохранение прервано.",
+      );
     } finally {
       setBusy(false);
+      refreshBudget();
     }
   };
 
   const exportZip = async () => {
+    const denied = assertExportAllowed(saveSource);
+    if (denied) {
+      pushLog(denied);
+      return;
+    }
     if (saved.length === 0 || savedZoom === null) return;
     try {
       const zip = await buildExportZip({
@@ -166,10 +261,13 @@ export function App() {
       });
       downloadBlob(zip, `sas-tiles-${saveSource.cacheName}-z${savedZoom}.zip`);
       pushLog("ZIP собран: GeoTIFF тайлов и склейки, файлы привязки .tfw и .prj.");
-    } catch {
-      pushLog("Не удалось собрать ZIP с GeoTIFF.");
+    } catch (error) {
+      pushLog(error instanceof Error ? error.message : "Не удалось собрать ZIP с GeoTIFF.");
     }
   };
+
+  const stats = diagnosticSource ? readHostStats(diagnosticSource.host) : null;
+  void budgetTick;
 
   return (
     <div className="shell">
@@ -178,13 +276,14 @@ export function App() {
           <p className="eyebrow">SAS.Planet · slippy tiles</p>
           <h1>Тайлы местности</h1>
           <p className="lead">
-            Сначала точка на сетке или на OSM. Тайлы выбранного слоя грузятся только после кнопки.
+            Сначала точка на сетке или на подложке. Тайлы выбранного слоя сохранения грузятся только после кнопки.
           </p>
         </div>
         <p className="budget">
-          Остаток на сегодня: OSM {remainingBudget("tile.openstreetmap.org", OSM.dailyBudget)} ·
-          GIBS {remainingBudget("gibs.earthdata.nasa.gov", sourceById("gibs-weld").dailyBudget)} · USGS{" "}
-          {remainingBudget("basemap.nationalmap.gov", sourceById("usgs-imagery").dailyBudget)}
+          Остаток на сегодня:{" "}
+          {budgetRows
+            .map((row) => `${row.label} ${remainingBudget(row.host, row.dailyBudget)}`)
+            .join(" · ")}
         </p>
       </header>
 
@@ -214,12 +313,12 @@ export function App() {
           </button>
 
           <label>
-            Масштаб {zoom}
+            Масштаб {viewZoom}
             <input
               type="range"
-              min={OSM.minZoom}
-              max={OSM.maxZoom}
-              value={Math.min(zoom, OSM.maxZoom)}
+              min={viewRange.minZoom}
+              max={viewRange.maxZoom}
+              value={viewZoom}
               onChange={(event) => {
                 setZoom(Number(event.target.value));
                 clearSaved();
@@ -240,10 +339,26 @@ export function App() {
             />
           </label>
 
-          <button type="button" onClick={showOsm} disabled={osmEnabled}>
-            {osmEnabled ? "OSM на карте" : "Показать OSM"}
+          <label>
+            Подложка
+            <select
+              value={basemapChoice}
+              onChange={(event) => {
+                void changeBasemap(event.target.value as BasemapChoice);
+              }}
+            >
+              <option value="none">Без подложки</option>
+              {PREVIEW_SOURCES.map((source) => (
+                <option key={source.id} value={source.id}>
+                  {source.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="button" onClick={() => void showMap()} disabled={mapShown || basemapChoice === "none"}>
+            {mapShown ? "Карта на экране" : "Показать карту"}
           </button>
-          <p className="note">{OSM.note}</p>
+          <p className="note">{selectedBasemap?.note ?? "Без подложки карта остаётся локальной сеткой и не ходит в сеть."}</p>
 
           <label>
             Слой сохранения
@@ -283,10 +398,19 @@ export function App() {
           </dl>
 
           <div className="actions">
-            <button type="button" className="primary" disabled={busy} onClick={() => void saveTiles()}>
+            <button
+              type="button"
+              className="primary"
+              disabled={busy || !saveSource.capabilities.saveArea}
+              onClick={() => void saveTiles()}
+            >
               {busy ? `Загружаю ${progress.done}/${progress.total}` : `Загрузить ${tilesLabel(plan.length)}`}
             </button>
-            <button type="button" disabled={saved.length === 0} onClick={() => void exportZip()}>
+            <button
+              type="button"
+              disabled={saved.length === 0 || !saveSource.capabilities.exportFiles}
+              onClick={() => void exportZip()}
+            >
               Скачать ZIP: SAS.Planet и GeoTIFF
             </button>
             <p className="note">
@@ -295,30 +419,98 @@ export function App() {
           </div>
           <p className="note">{saveSource.note}</p>
           {mosaicUrl ? <img className="mosaic" src={mosaicUrl} alt="Склейка сохранённых тайлов" /> : null}
+
+          <section className="diag" aria-label="Сведения об источнике">
+            <h2>Источник</h2>
+            <dl className="meta">
+              <div>
+                <dt>Название</dt>
+                <dd>{diagnosticSource.title}</dd>
+              </div>
+              <div>
+                <dt>Тип</dt>
+                <dd>{serviceTypeLabel(diagnosticSource)}</dd>
+              </div>
+              <div>
+                <dt>Хост</dt>
+                <dd>{diagnosticSource.host}</dd>
+              </div>
+              <div>
+                <dt>Формат</dt>
+                <dd>{diagnosticMeta?.tileFormat ?? diagnosticSource.ext.toUpperCase()}</dd>
+              </div>
+              <div>
+                <dt>Проекция</dt>
+                <dd>{diagnosticMeta?.projectionLabel ?? diagnosticSource.projection}</dd>
+              </div>
+              <div>
+                <dt>Тайл</dt>
+                <dd>
+                  {diagnosticMeta?.tileSize ?? diagnosticSource.tileSize}×
+                  {diagnosticMeta?.tileSize ?? diagnosticSource.tileSize}
+                </dd>
+              </div>
+              <div>
+                <dt>Масштабы</dt>
+                <dd>
+                  {diagnosticMeta
+                    ? `${Math.max(1, diagnosticMeta.minZoom)}–${diagnosticMeta.maxZoom}`
+                    : `${diagnosticSource.minZoom}–${diagnosticSource.maxZoom}`}
+                </dd>
+              </div>
+              <div>
+                <dt>Бюджет</dt>
+                <dd>{remainingBudget(diagnosticSource.host, diagnosticSource.dailyBudget)}</dd>
+              </div>
+              <div>
+                <dt>Сохранение</dt>
+                <dd>{diagnosticSource.capabilities.saveArea ? "доступно" : "выключено"}</dd>
+              </div>
+              <div>
+                <dt>Экспорт</dt>
+                <dd>{diagnosticSource.capabilities.exportFiles ? "доступен" : "выключен"}</dd>
+              </div>
+              <div>
+                <dt>Атрибуция</dt>
+                <dd>{diagnosticMeta?.copyrightText || diagnosticSource.attribution}</dd>
+              </div>
+            </dl>
+            {stats ? (
+              <p className="note">
+                Сессия {diagnosticSource.host}: сеть {stats.sent}, успех {stats.success}, кэш {stats.cacheHits}, ошибки{" "}
+                {stats.errors}, снято {stats.skipped}.
+              </p>
+            ) : null}
+          </section>
         </section>
 
         <section className="map-wrap">
           <MapCanvas
             lat={lat}
             lon={lon}
-            zoom={clampZoom(OSM, zoom)}
+            zoom={viewZoom}
             saveZoom={saveZoom}
             radius={radius}
-            osmEnabled={osmEnabled}
+            basemap={activeBasemap}
             overlay={overlay}
             onViewChange={onViewChange}
             onPick={(nextLat, nextLon) => {
               applyPoint(nextLat, nextLon);
               clearSaved();
             }}
+            onBasemapIssue={(message) => {
+              pushLog(message);
+              refreshBudget();
+            }}
+            onBasemapActivity={refreshBudget}
           />
           <p className="attrib">
-            {osmEnabled ? (
-              <a href={OSM.attributionUrl} target="_blank" rel="noreferrer">
-                {OSM.attribution}
+            {activeBasemap ? (
+              <a href={activeBasemap.attributionUrl} target="_blank" rel="noreferrer">
+                {diagnosticMeta?.copyrightText || activeBasemap.attribution}
               </a>
             ) : (
-              "OSM ещё не загружался"
+              "Подложка ещё не загружалась"
             )}
             {saved.length > 0 ? ` · сохранение: ${saveSource.attribution}` : ""}
           </p>
@@ -335,4 +527,25 @@ export function App() {
       </section>
     </div>
   );
+}
+
+function zoomRange(
+  source: TileSource | null,
+  metadata: Record<string, ArcGisMetadata>,
+): { minZoom: number; maxZoom: number } {
+  if (!source) return GRID_RANGE;
+  const meta = metadata[source.id];
+  if (meta) {
+    return {
+      minZoom: Math.max(MIN_ZOOM, meta.minZoom),
+      maxZoom: Math.min(MAX_ZOOM, meta.maxZoom),
+    };
+  }
+  return { minZoom: source.minZoom, maxZoom: source.maxZoom };
+}
+
+function serviceTypeLabel(source: TileSource): string {
+  if (source.serviceType === "arcgis-mapserver") return "ArcGIS MapServer";
+  if (source.serviceType === "wmts") return "WMTS";
+  return "XYZ";
 }
