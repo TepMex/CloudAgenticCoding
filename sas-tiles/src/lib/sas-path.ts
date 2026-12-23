@@ -13,6 +13,10 @@ export function xyzPath(tile: TileCoord, ext: string): string {
   return `xyz/${tile.z}/${tile.x}/${tile.y}${suffix}`;
 }
 
+export function geotiffTileBase(tile: TileCoord): string {
+  return `geotiff/${tile.z}/${tile.x}/${tile.y}`;
+}
+
 export function tileKey(sourceId: string, tile: TileCoord): string {
   return `${sourceId}/${tile.z}/${tile.x}/${tile.y}`;
 }
