@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { loadTile } from "./lib/fetch-tile";
-import { sourceById } from "./lib/sources";
+import { AuthError, LimitError, loadTile } from "./lib/fetch-tile";
+import type { TileSource } from "./lib/sources";
 import {
   TILE_SIZE,
   lonLatToTile,
@@ -10,8 +10,9 @@ import {
   wrapTileX,
   type TileCoord,
 } from "./lib/tile-math";
+import { tileViewKey } from "./lib/tile-view";
 
-export type OverlayTile = { z: number; x: number; y: number; blob: Blob };
+export type OverlayTile = { z: number; x: number; y: number; blob: Blob; sourceId: string };
 
 type Props = {
   lat: number;
@@ -19,15 +20,17 @@ type Props = {
   zoom: number;
   saveZoom: number;
   radius: number;
-  osmEnabled: boolean;
+  basemap: TileSource | null;
   overlay: OverlayTile[];
   onViewChange: (lat: number, lon: number, zoom: number) => void;
   onPick: (lat: number, lon: number) => void;
+  onBasemapIssue?: (message: string) => void;
+  onBasemapActivity?: () => void;
 };
 
-type BitmapEntry = { bitmap: ImageBitmap; expiresAt: number };
+type BitmapEntry = { bitmap: ImageBitmap; expiresAt: number; sourceId: string };
 
-const OSM = sourceById("osm");
+const MAX_BITMAPS = 192;
 
 export function MapCanvas({
   lat,
@@ -35,29 +38,63 @@ export function MapCanvas({
   zoom,
   saveZoom,
   radius,
-  osmEnabled,
+  basemap,
   overlay,
   onViewChange,
   onPick,
+  onBasemapIssue,
+  onBasemapActivity,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const viewRef = useRef({ lat, lon, zoom, saveZoom, radius, osmEnabled });
+  const viewRef = useRef({ lat, lon, zoom, saveZoom, radius, basemap });
   const overlayRef = useRef(overlay);
-  const osmBitmaps = useRef(new Map<string, BitmapEntry>());
+  const basemapBitmaps = useRef(new Map<string, BitmapEntry>());
   const overlayBitmaps = useRef(new Map<string, ImageBitmap>());
   const inflight = useRef(new Set<string>());
   const failed = useRef(new Set<string>());
-  const neededOsm = useRef(new Set<string>());
+  const neededTiles = useRef(new Set<string>());
+  const abortRef = useRef<AbortController | null>(null);
+  const blockedSource = useRef<string | null>(null);
   const drag = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null);
   const frame = useRef(0);
   const scheduleRef = useRef<() => void>(() => undefined);
+  const issueRef = useRef(onBasemapIssue);
+  const activityRef = useRef(onBasemapActivity);
+  const sourceIdRef = useRef<string | null>(basemap?.id ?? null);
+  const lastIssue = useRef<string>("");
+  const generationRef = useRef(0);
 
-  viewRef.current = { lat, lon, zoom, saveZoom, radius, osmEnabled };
+  viewRef.current = { lat, lon, zoom, saveZoom, radius, basemap };
   overlayRef.current = overlay;
+  issueRef.current = onBasemapIssue;
+  activityRef.current = onBasemapActivity;
 
   useEffect(() => {
     scheduleRef.current();
-  }, [lat, lon, zoom, saveZoom, radius, osmEnabled, overlay]);
+  }, [lat, lon, zoom, saveZoom, radius, basemap, overlay]);
+
+  useEffect(() => {
+    const nextId = basemap?.id ?? null;
+    if (sourceIdRef.current !== nextId) {
+      abortRef.current?.abort();
+      abortRef.current = new AbortController();
+      generationRef.current += 1;
+      neededTiles.current.clear();
+      failed.current.clear();
+      inflight.current.clear();
+      blockedSource.current = null;
+      lastIssue.current = "";
+      sourceIdRef.current = nextId;
+      for (const [key, entry] of basemapBitmaps.current) {
+        if (entry.sourceId !== nextId) {
+          entry.bitmap.close();
+          basemapBitmaps.current.delete(key);
+        }
+      }
+    }
+    if (!abortRef.current) abortRef.current = new AbortController();
+    scheduleRef.current();
+  }, [basemap]);
 
   useEffect(() => {
     let cancelled = false;
@@ -118,22 +155,23 @@ export function MapCanvas({
       const maxTileX = Math.floor((originX + width) / TILE_SIZE);
       const minTileY = Math.max(0, Math.floor(originY / TILE_SIZE));
       const maxTileY = Math.min(2 ** view.zoom - 1, Math.floor((originY + height) / TILE_SIZE));
-      neededOsm.current.clear();
+      neededTiles.current.clear();
+      const source = view.basemap;
 
       for (let ty = minTileY; ty <= maxTileY; ty += 1) {
         for (let tx = minTileX; tx <= maxTileX; tx += 1) {
           const tile: TileCoord = { z: view.zoom, x: wrapTileX(tx, view.zoom), y: ty };
-          const key = `${OSM.id}/${tile.z}/${tile.x}/${tile.y}`;
-          const entry = osmBitmaps.current.get(key);
+          const key = source ? tileViewKey(source.id, tile) : `grid/${tile.z}/${tile.x}/${tile.y}`;
+          const entry = source ? basemapBitmaps.current.get(key) : undefined;
           const dx = tx * TILE_SIZE - originX;
           const dy = ty * TILE_SIZE - originY;
-          if (view.osmEnabled) neededOsm.current.add(key);
-          if (view.osmEnabled && entry && entry.expiresAt > Date.now()) {
+          if (source) neededTiles.current.add(key);
+          if (source && entry && entry.sourceId === source.id && entry.expiresAt > Date.now()) {
             ctx.drawImage(entry.bitmap, dx, dy, TILE_SIZE, TILE_SIZE);
           } else {
-            const painted = view.osmEnabled
-              ? drawOsmAncestor(ctx, osmBitmaps.current, tx, ty, view.zoom, dx, dy) ||
-                drawOsmDescendants(ctx, osmBitmaps.current, tx, ty, view.zoom, dx, dy)
+            const painted = source
+              ? drawAncestor(ctx, basemapBitmaps.current, source, tx, ty, view.zoom, dx, dy) ||
+                drawDescendants(ctx, basemapBitmaps.current, source, tx, ty, view.zoom, dx, dy)
               : false;
             if (!painted) {
               ctx.fillStyle = "#1c2620";
@@ -141,11 +179,12 @@ export function MapCanvas({
               ctx.strokeStyle = "#2b3830";
               ctx.strokeRect(dx + 0.5, dy + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
             }
-            if (view.osmEnabled) requestOsmTile(tile, key);
+            if (source) requestBasemapTile(source, tile, key);
           }
         }
       }
 
+      evictBitmaps(basemapBitmaps.current, neededTiles.current);
       drawOverlay(ctx, view, originX, originY, overlayRef.current, overlayBitmaps.current);
       drawPlan(ctx, view, originX, originY);
 
@@ -157,35 +196,66 @@ export function MapCanvas({
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      if (!view.osmEnabled) {
+      if (!source) {
         ctx.fillStyle = "rgba(18, 24, 20, 0.72)";
-        ctx.fillRect(16, 16, Math.min(width - 32, 420), 52);
+        ctx.fillRect(16, 16, Math.min(width - 32, 460), 52);
         ctx.fillStyle = "#eef3ea";
         ctx.font = "14px Segoe UI, PT Sans, Noto Sans, sans-serif";
         ctx.fillText("Сеть пока не используется.", 28, 38);
         ctx.fillStyle = "#b7c2b4";
-        ctx.fillText("Нажмите «Показать OSM», чтобы выбрать точку на карте.", 28, 56);
+        ctx.fillText("Нажмите «Показать карту», чтобы выбрать точку на подложке.", 28, 56);
       }
     };
 
-    const requestOsmTile = (tile: TileCoord, key: string) => {
+    const requestBasemapTile = (source: TileSource, tile: TileCoord, key: string) => {
+      if (blockedSource.current === source.id) return;
       if (inflight.current.has(key) || failed.current.has(key)) return;
       inflight.current.add(key);
-      void loadTile(OSM, tile, { isCurrent: () => neededOsm.current.has(key) })
+      const signal = abortRef.current?.signal;
+      const generation = generationRef.current;
+      void loadTile(source, tile, {
+        signal,
+        isCurrent: () =>
+          generationRef.current === generation &&
+          neededTiles.current.has(key) &&
+          viewRef.current.basemap?.id === source.id,
+      })
         .then(async (result) => {
+          if (viewRef.current.basemap?.id !== source.id) return;
           if (!result.ok) {
             if (!result.skipped) failed.current.add(key);
+            if (!result.skipped && lastIssue.current !== result.reason) {
+              lastIssue.current = result.reason;
+              issueRef.current?.(result.reason);
+            }
             return;
           }
           const bitmap = await createImageBitmap(result.tile.blob);
-          osmBitmaps.current.get(key)?.bitmap.close();
-          osmBitmaps.current.set(key, { bitmap, expiresAt: result.tile.expiresAt });
+          if (viewRef.current.basemap?.id !== source.id) {
+            bitmap.close();
+            return;
+          }
+          basemapBitmaps.current.get(key)?.bitmap.close();
+          basemapBitmaps.current.set(key, {
+            bitmap,
+            expiresAt: result.tile.expiresAt,
+            sourceId: source.id,
+          });
           scheduleRef.current();
         })
-        .catch(() => {
+        .catch((error: unknown) => {
+          if (error instanceof AuthError || error instanceof LimitError) {
+            blockedSource.current = source.id;
+            lastIssue.current = error.message;
+            issueRef.current?.(error.message);
+            return;
+          }
           failed.current.add(key);
         })
-        .finally(() => inflight.current.delete(key));
+        .finally(() => {
+          inflight.current.delete(key);
+          activityRef.current?.();
+        });
     };
 
     scheduleRef.current = () => {
@@ -256,8 +326,9 @@ export function MapCanvas({
 
   useEffect(() => {
     return () => {
-      osmBitmaps.current.forEach((entry) => entry.bitmap.close());
-      osmBitmaps.current.clear();
+      abortRef.current?.abort();
+      basemapBitmaps.current.forEach((entry) => entry.bitmap.close());
+      basemapBitmaps.current.clear();
       overlayBitmaps.current.forEach((bitmap) => bitmap.close());
       overlayBitmaps.current.clear();
     };
@@ -267,25 +338,36 @@ export function MapCanvas({
 }
 
 function overlayKey(tile: OverlayTile): string {
-  return `${tile.z}/${tile.x}/${tile.y}`;
+  return `${tile.sourceId}/${tile.z}/${tile.x}/${tile.y}`;
 }
 
-function drawOsmAncestor(
+function evictBitmaps(bitmaps: Map<string, BitmapEntry>, needed: Set<string>): void {
+  if (bitmaps.size <= MAX_BITMAPS) return;
+  for (const [key, entry] of bitmaps) {
+    if (bitmaps.size <= MAX_BITMAPS) break;
+    if (needed.has(key)) continue;
+    entry.bitmap.close();
+    bitmaps.delete(key);
+  }
+}
+
+function drawAncestor(
   ctx: CanvasRenderingContext2D,
   bitmaps: Map<string, BitmapEntry>,
+  source: TileSource,
   tileX: number,
   tileY: number,
   zoom: number,
   dx: number,
   dy: number,
 ): boolean {
-  for (let parentZoom = zoom - 1; parentZoom >= OSM.minZoom; parentZoom -= 1) {
+  for (let parentZoom = zoom - 1; parentZoom >= source.minZoom; parentZoom -= 1) {
     const scale = 2 ** (zoom - parentZoom);
     const parentX = wrapTileX(Math.floor(tileX / scale), parentZoom);
     const parentY = Math.floor(tileY / scale);
     if (parentY < 0 || parentY >= 2 ** parentZoom) continue;
-    const entry = bitmaps.get(`${OSM.id}/${parentZoom}/${parentX}/${parentY}`);
-    if (!entry || entry.expiresAt <= Date.now()) continue;
+    const entry = bitmaps.get(tileViewKey(source.id, { z: parentZoom, x: parentX, y: parentY }));
+    if (!entry || entry.sourceId !== source.id || entry.expiresAt <= Date.now()) continue;
     const sub = TILE_SIZE / scale;
     const sx = (((tileX % scale) + scale) % scale) * sub;
     const sy = (((tileY % scale) + scale) % scale) * sub;
@@ -295,16 +377,17 @@ function drawOsmAncestor(
   return false;
 }
 
-function drawOsmDescendants(
+function drawDescendants(
   ctx: CanvasRenderingContext2D,
   bitmaps: Map<string, BitmapEntry>,
+  source: TileSource,
   tileX: number,
   tileY: number,
   zoom: number,
   dx: number,
   dy: number,
 ): boolean {
-  const maxDelta = Math.min(4, OSM.maxZoom - zoom);
+  const maxDelta = Math.min(4, source.maxZoom - zoom);
   for (let delta = 1; delta <= maxDelta; delta += 1) {
     const childZoom = zoom + delta;
     const scale = 2 ** delta;
@@ -315,8 +398,8 @@ function drawOsmDescendants(
         const childX = wrapTileX(tileX * scale + ox, childZoom);
         const childY = tileY * scale + oy;
         if (childY < 0 || childY >= 2 ** childZoom) continue;
-        const entry = bitmaps.get(`${OSM.id}/${childZoom}/${childX}/${childY}`);
-        if (!entry || entry.expiresAt <= Date.now()) continue;
+        const entry = bitmaps.get(tileViewKey(source.id, { z: childZoom, x: childX, y: childY }));
+        if (!entry || entry.sourceId !== source.id || entry.expiresAt <= Date.now()) continue;
         ctx.drawImage(entry.bitmap, dx + ox * size, dy + oy * size, size, size);
         painted = true;
       }

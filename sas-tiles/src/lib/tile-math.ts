@@ -1,7 +1,7 @@
 export const TILE_SIZE = 256;
 export const MAX_LAT = 85.05112878;
 export const MIN_ZOOM = 1;
-export const MAX_ZOOM = 18;
+export const MAX_ZOOM = 23;
 
 export type TileCoord = { z: number; x: number; y: number };
 

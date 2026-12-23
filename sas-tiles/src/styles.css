@@ -47,7 +47,7 @@ a { color: var(--gold); }
 h1, h2 { margin: 0 0 8px; }
 .lead, .note, .budget, .attrib { color: var(--muted); }
 .lead { margin: 0; max-width: 46rem; }
-.budget { margin: 0; max-width: 22rem; font-size: 13px; }
+.budget { margin: 0; max-width: 34rem; font-size: 13px; text-align: right; }
 
 .layout {
   display: grid;
@@ -132,6 +132,24 @@ button:disabled { opacity: 0.5; cursor: default; }
   width: 100%;
   border-radius: 8px;
   border: 1px solid var(--line);
+}
+
+.diag {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #17201b;
+}
+
+.diag h2 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.diag dd {
+  max-width: 58%;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .log {
