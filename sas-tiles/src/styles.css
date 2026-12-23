@@ -25,7 +25,7 @@ a { color: var(--gold); }
 }
 
 .top, .panel, .log {
-  padding: 16px 18px;
+  padding: 12px 16px;
 }
 
 .top {
@@ -58,10 +58,15 @@ h1, h2 { margin: 0 0 8px; }
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   border-right: 1px solid var(--line);
   background: var(--panel);
   overflow: auto;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
 }
 
 label {
@@ -131,7 +136,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 .log {
   border-top: 1px solid var(--line);
-  max-height: 180px;
+  height: 112px;
   overflow: auto;
 }
 .log ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }

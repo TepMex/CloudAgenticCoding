@@ -57,7 +57,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `running-log` | [running-log](https://tepmex.github.io/CloudAgenticCoding/running-log/) | running-log · Mi Band running journal (APK) |
 | `same-element` | [same-element](https://tepmex.github.io/CloudAgenticCoding/same-element/) | Общий элемент · draw the part that distinguishes characters sharing 氵, 扌, 讠… |
 | `same-element-android` | [same-element-android](https://tepmex.github.io/CloudAgenticCoding/same-element-android/) | Общий элемент · Android WebView wrapper (APK) |
-| `sas-tiles` | [sas-tiles](https://tepmex.github.io/CloudAgenticCoding/sas-tiles/) | Тайлы местности · точка и масштаб, modest save в SAS.Planet cache |
+| `sas-tiles` | [sas-tiles](https://tepmex.github.io/CloudAgenticCoding/sas-tiles/) | Тайлы местности · OSM для выбора точки, загрузка слоя по кнопке |
 | `sense-of-text` | [sense-of-text](https://tepmex.github.io/CloudAgenticCoding/sense-of-text/) | Sense of Text · highlight important words (WASM embeddings or LLM) |
 | `socratus` | [socratus](https://tepmex.github.io/CloudAgenticCoding/socratus/) | Socratus · Socratic Reading Agent |
 | `swimming-log` | [swimming-log](https://tepmex.github.io/CloudAgenticCoding/swimming-log/) | swimming-log · Mi Band swimming journal, pace per 100 m and SWOLF (APK) |
