@@ -2,6 +2,8 @@ type Job<T> = {
   run: () => Promise<T>;
   resolve: (value: T) => void;
   reject: (reason: unknown) => void;
+  shouldRun?: () => boolean;
+  skipValue?: T;
 };
 
 export class HostQueue {
@@ -15,13 +17,20 @@ export class HostQueue {
     this.pausedUntil.set(host, Math.max(this.pausedUntil.get(host) ?? 0, until));
   }
 
-  enqueue<T>(host: string, minIntervalMs: number, run: () => Promise<T>): Promise<T> {
+  enqueue<T>(
+    host: string,
+    minIntervalMs: number,
+    run: () => Promise<T>,
+    options?: { shouldRun?: () => boolean; skipValue?: T },
+  ): Promise<T> {
     return new Promise<T>((resolve, reject) => {
       const queue = this.queues.get(host) ?? [];
       queue.push({
         run: run as () => Promise<unknown>,
         resolve: resolve as (value: unknown) => void,
         reject,
+        shouldRun: options?.shouldRun,
+        skipValue: options?.skipValue,
       });
       this.queues.set(host, queue);
       void this.pump(host, minIntervalMs);
@@ -36,10 +45,18 @@ export class HostQueue {
         const queue = this.queues.get(host);
         const job = queue?.shift();
         if (!job) break;
+        if (job.shouldRun && !job.shouldRun()) {
+          job.resolve(job.skipValue);
+          continue;
+        }
         const pauseLeft = (this.pausedUntil.get(host) ?? 0) - Date.now();
         if (pauseLeft > 0) await sleep(pauseLeft);
         const elapsed = Date.now() - (this.lastStart.get(host) ?? 0);
         if (elapsed < minIntervalMs) await sleep(minIntervalMs - elapsed);
+        if (job.shouldRun && !job.shouldRun()) {
+          job.resolve(job.skipValue);
+          continue;
+        }
         this.lastStart.set(host, Date.now());
         try {
           job.resolve(await job.run());

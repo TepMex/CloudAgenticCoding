@@ -43,7 +43,7 @@ export const SOURCES: TileSource[] = [
     saveAllowed: false,
     coverage: "global",
     minIntervalMs: 220,
-    dailyBudget: 180,
+    dailyBudget: 2000,
     fallbackTtlMs: 7 * DAY,
     note: "Подложка для поиска места. Политика OSM запрещает сохранение области и prefetch.",
     tileUrl: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
