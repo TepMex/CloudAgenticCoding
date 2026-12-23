@@ -155,17 +155,20 @@ export function App() {
 
   const exportZip = async () => {
     if (saved.length === 0 || savedZoom === null) return;
-    const mosaic = mosaicUrl ? await fetch(mosaicUrl).then((response) => response.blob()) : null;
-    const zip = await buildExportZip({
-      source: saveSource,
-      tiles: saved.map((item) => ({ tile: item, blob: item.blob })),
-      mosaic,
-      lat,
-      lon,
-      zoom: savedZoom,
-      radius,
-    });
-    downloadBlob(zip, `sas-tiles-${saveSource.cacheName}-z${savedZoom}.zip`);
+    try {
+      const zip = await buildExportZip({
+        source: saveSource,
+        tiles: saved.map((item) => ({ tile: item, blob: item.blob })),
+        lat,
+        lon,
+        zoom: savedZoom,
+        radius,
+      });
+      downloadBlob(zip, `sas-tiles-${saveSource.cacheName}-z${savedZoom}.zip`);
+      pushLog("ZIP собран: GeoTIFF тайлов и склейки, файлы привязки .tfw и .prj.");
+    } catch {
+      pushLog("Не удалось собрать ZIP с GeoTIFF.");
+    }
   };
 
   return (
@@ -284,8 +287,11 @@ export function App() {
               {busy ? `Загружаю ${progress.done}/${progress.total}` : `Загрузить ${tilesLabel(plan.length)}`}
             </button>
             <button type="button" disabled={saved.length === 0} onClick={() => void exportZip()}>
-              Скачать ZIP для SAS.Planet
+              Скачать ZIP: SAS.Planet и GeoTIFF
             </button>
+            <p className="note">
+              В архиве тайлы GeoTIFF в EPSG:3857 и файлы привязки .tfw и .prj, плюс склеенный mosaic.tif.
+            </p>
           </div>
           <p className="note">{saveSource.note}</p>
           {mosaicUrl ? <img className="mosaic" src={mosaicUrl} alt="Склейка сохранённых тайлов" /> : null}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { sasCachePath, xyzPath } from "./sas-path";
+import { geotiffTileBase, sasCachePath, xyzPath } from "./sas-path";
 
 describe("SAS.Planet paths", () => {
   test("CacheType 2 uses z+1 and 1024 bands", () => {
@@ -13,5 +13,9 @@ describe("SAS.Planet paths", () => {
 
   test("XYZ path keeps slippy numbering", () => {
     expect(xyzPath({ z: 10, x: 720, y: 323 }, "jpg")).toBe("xyz/10/720/323.jpg");
+  });
+
+  test("GeoTIFF tiles keep slippy numbering", () => {
+    expect(geotiffTileBase({ z: 10, x: 720, y: 323 })).toBe("geotiff/10/720/323");
   });
 });
