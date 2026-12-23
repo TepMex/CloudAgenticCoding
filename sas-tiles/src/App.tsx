@@ -21,8 +21,8 @@ import {
   wrapLon,
 } from "./lib/tile-math";
 
-const DEFAULT_LAT = 54.9885;
-const DEFAULT_LON = 73.3242;
+const DEFAULT_LAT = 55.7558;
+const DEFAULT_LON = 37.6173;
 const OSM = sourceById("osm");
 
 type SavedTile = { z: number; x: number; y: number; blob: Blob };
@@ -102,7 +102,7 @@ export function App() {
   const applyPaste = () => {
     const parsed = parseCoordPair(paste);
     if (!parsed) {
-      pushLog("Не разобрал координаты. Пример: 54.9885, 73.3242");
+      pushLog("Не разобрал координаты. Пример: 55.7558, 37.6173");
       return;
     }
     applyPoint(parsed.lat, parsed.lon);
@@ -203,7 +203,7 @@ export function App() {
             <input
               value={paste}
               onChange={(event) => setPaste(event.target.value)}
-              placeholder="54.9885, 73.3242"
+              placeholder="55.7558, 37.6173"
             />
           </label>
           <button type="button" className="ghost" onClick={applyPaste}>

@@ -47,6 +47,7 @@ export function MapCanvas({
   const overlayBitmaps = useRef(new Map<string, ImageBitmap>());
   const inflight = useRef(new Set<string>());
   const failed = useRef(new Set<string>());
+  const neededOsm = useRef(new Set<string>());
   const drag = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null);
   const frame = useRef(0);
   const scheduleRef = useRef<() => void>(() => undefined);
@@ -117,6 +118,7 @@ export function MapCanvas({
       const maxTileX = Math.floor((originX + width) / TILE_SIZE);
       const minTileY = Math.max(0, Math.floor(originY / TILE_SIZE));
       const maxTileY = Math.min(2 ** view.zoom - 1, Math.floor((originY + height) / TILE_SIZE));
+      neededOsm.current.clear();
 
       for (let ty = minTileY; ty <= maxTileY; ty += 1) {
         for (let tx = minTileX; tx <= maxTileX; tx += 1) {
@@ -125,13 +127,20 @@ export function MapCanvas({
           const entry = osmBitmaps.current.get(key);
           const dx = tx * TILE_SIZE - originX;
           const dy = ty * TILE_SIZE - originY;
+          if (view.osmEnabled) neededOsm.current.add(key);
           if (view.osmEnabled && entry && entry.expiresAt > Date.now()) {
             ctx.drawImage(entry.bitmap, dx, dy, TILE_SIZE, TILE_SIZE);
           } else {
-            ctx.fillStyle = "#1c2620";
-            ctx.fillRect(dx, dy, TILE_SIZE, TILE_SIZE);
-            ctx.strokeStyle = "#2b3830";
-            ctx.strokeRect(dx + 0.5, dy + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
+            const painted = view.osmEnabled
+              ? drawOsmAncestor(ctx, osmBitmaps.current, tx, ty, view.zoom, dx, dy) ||
+                drawOsmDescendants(ctx, osmBitmaps.current, tx, ty, view.zoom, dx, dy)
+              : false;
+            if (!painted) {
+              ctx.fillStyle = "#1c2620";
+              ctx.fillRect(dx, dy, TILE_SIZE, TILE_SIZE);
+              ctx.strokeStyle = "#2b3830";
+              ctx.strokeRect(dx + 0.5, dy + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
+            }
             if (view.osmEnabled) requestOsmTile(tile, key);
           }
         }
@@ -162,10 +171,10 @@ export function MapCanvas({
     const requestOsmTile = (tile: TileCoord, key: string) => {
       if (inflight.current.has(key) || failed.current.has(key)) return;
       inflight.current.add(key);
-      void loadTile(OSM, tile)
+      void loadTile(OSM, tile, { isCurrent: () => neededOsm.current.has(key) })
         .then(async (result) => {
           if (!result.ok) {
-            failed.current.add(key);
+            if (!result.skipped) failed.current.add(key);
             return;
           }
           const bitmap = await createImageBitmap(result.tile.blob);
@@ -259,6 +268,62 @@ export function MapCanvas({
 
 function overlayKey(tile: OverlayTile): string {
   return `${tile.z}/${tile.x}/${tile.y}`;
+}
+
+function drawOsmAncestor(
+  ctx: CanvasRenderingContext2D,
+  bitmaps: Map<string, BitmapEntry>,
+  tileX: number,
+  tileY: number,
+  zoom: number,
+  dx: number,
+  dy: number,
+): boolean {
+  for (let parentZoom = zoom - 1; parentZoom >= OSM.minZoom; parentZoom -= 1) {
+    const scale = 2 ** (zoom - parentZoom);
+    const parentX = wrapTileX(Math.floor(tileX / scale), parentZoom);
+    const parentY = Math.floor(tileY / scale);
+    if (parentY < 0 || parentY >= 2 ** parentZoom) continue;
+    const entry = bitmaps.get(`${OSM.id}/${parentZoom}/${parentX}/${parentY}`);
+    if (!entry || entry.expiresAt <= Date.now()) continue;
+    const sub = TILE_SIZE / scale;
+    const sx = (((tileX % scale) + scale) % scale) * sub;
+    const sy = (((tileY % scale) + scale) % scale) * sub;
+    ctx.drawImage(entry.bitmap, sx, sy, sub, sub, dx, dy, TILE_SIZE, TILE_SIZE);
+    return true;
+  }
+  return false;
+}
+
+function drawOsmDescendants(
+  ctx: CanvasRenderingContext2D,
+  bitmaps: Map<string, BitmapEntry>,
+  tileX: number,
+  tileY: number,
+  zoom: number,
+  dx: number,
+  dy: number,
+): boolean {
+  const maxDelta = Math.min(4, OSM.maxZoom - zoom);
+  for (let delta = 1; delta <= maxDelta; delta += 1) {
+    const childZoom = zoom + delta;
+    const scale = 2 ** delta;
+    const size = TILE_SIZE / scale;
+    let painted = false;
+    for (let oy = 0; oy < scale; oy += 1) {
+      for (let ox = 0; ox < scale; ox += 1) {
+        const childX = wrapTileX(tileX * scale + ox, childZoom);
+        const childY = tileY * scale + oy;
+        if (childY < 0 || childY >= 2 ** childZoom) continue;
+        const entry = bitmaps.get(`${OSM.id}/${childZoom}/${childX}/${childY}`);
+        if (!entry || entry.expiresAt <= Date.now()) continue;
+        ctx.drawImage(entry.bitmap, dx + ox * size, dy + oy * size, size, size);
+        painted = true;
+      }
+    }
+    if (painted) return true;
+  }
+  return false;
 }
 
 function wrappedDrawX(tileX: number, viewLon: number, viewLat: number, tileZoom: number): number {
