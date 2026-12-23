@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { MapCanvas } from "./MapCanvas";
+import { MapCanvas, type OverlayTile } from "./MapCanvas";
 import { remainingBudget } from "./lib/budget";
 import { downloadBlob, buildExportZip } from "./lib/export-pack";
 import { LimitError, loadTile } from "./lib/fetch-tile";
@@ -7,7 +7,6 @@ import { assertSavePlan, clampRadius, MAX_RADIUS, tilesLabel } from "./lib/limit
 import { stitchMosaic } from "./lib/mosaic";
 import {
   SAVE_SOURCES,
-  SOURCES,
   clampZoom,
   sourceById,
   type SourceId,
@@ -24,6 +23,7 @@ import {
 
 const DEFAULT_LAT = 54.9885;
 const DEFAULT_LON = 73.3242;
+const OSM = sourceById("osm");
 
 type SavedTile = { z: number; x: number; y: number; blob: Blob };
 
@@ -35,26 +35,39 @@ export function App() {
   const [paste, setPaste] = useState("");
   const [zoom, setZoom] = useState(10);
   const [radius, setRadius] = useState(1);
-  const [viewId, setViewId] = useState<SourceId>("osm");
   const [saveId, setSaveId] = useState<SourceId>("gibs-weld");
+  const [osmEnabled, setOsmEnabled] = useState(false);
   const [log, setLog] = useState<string[]>([
-    "Карта OSM только показывает место. Сохранение идёт в выбранный открытый слой.",
+    "До кнопок страница никуда не ходит. OSM нужен, чтобы выбрать точку. Тайлы слоя грузятся отдельно.",
   ]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [saved, setSaved] = useState<SavedTile[]>([]);
+  const [savedZoom, setSavedZoom] = useState<number | null>(null);
   const [mosaicUrl, setMosaicUrl] = useState<string | null>(null);
 
-  const viewSource = sourceById(viewId);
   const saveSource = sourceById(saveId);
   const saveZoom = clampZoom(saveSource, zoom);
   const plan = useMemo(() => {
     const center = lonLatToTile(lon, lat, saveZoom);
     return neighborhood(center, radius);
   }, [lat, lon, radius, saveZoom]);
+  const overlay: OverlayTile[] = useMemo(() => {
+    if (savedZoom === null) return [];
+    return saved.map((tile) => ({ ...tile, z: savedZoom }));
+  }, [saved, savedZoom]);
 
   const pushLog = useCallback((line: string) => {
     setLog((prev) => [line, ...prev].slice(0, 40));
+  }, []);
+
+  const clearSaved = useCallback(() => {
+    setSaved([]);
+    setSavedZoom(null);
+    setMosaicUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
   }, []);
 
   const applyPoint = useCallback((nextLat: number, nextLon: number) => {
@@ -69,9 +82,10 @@ export function App() {
   const onViewChange = useCallback(
     (nextLat: number, nextLon: number, nextZoom: number) => {
       applyPoint(nextLat, nextLon);
-      setZoom(clampZoom(viewSource, nextZoom));
+      setZoom(clampZoom(OSM, nextZoom));
+      clearSaved();
     },
-    [applyPoint, viewSource],
+    [applyPoint, clearSaved],
   );
 
   const applyFormPoint = () => {
@@ -82,6 +96,7 @@ export function App() {
       return;
     }
     applyPoint(parsedLat, parsedLon);
+    clearSaved();
   };
 
   const applyPaste = () => {
@@ -91,6 +106,12 @@ export function App() {
       return;
     }
     applyPoint(parsed.lat, parsed.lon);
+    clearSaved();
+  };
+
+  const showOsm = () => {
+    setOsmEnabled(true);
+    pushLog("Подложка OSM включена. Тайлы слоя сохранения по-прежнему ждут своей кнопки.");
   };
 
   const saveTiles = async () => {
@@ -116,6 +137,7 @@ export function App() {
         setProgress({ done: collected.length, total: plan.length });
       }
       setSaved(collected);
+      setSavedZoom(saveZoom);
       if (collected.length > 0) {
         const mosaic = await stitchMosaic(collected.map((item) => ({ tile: item, blob: item.blob })));
         setMosaicUrl((prev) => {
@@ -132,7 +154,7 @@ export function App() {
   };
 
   const exportZip = async () => {
-    if (saved.length === 0) return;
+    if (saved.length === 0 || savedZoom === null) return;
     const mosaic = mosaicUrl ? await fetch(mosaicUrl).then((response) => response.blob()) : null;
     const zip = await buildExportZip({
       source: saveSource,
@@ -140,10 +162,10 @@ export function App() {
       mosaic,
       lat,
       lon,
-      zoom: saveZoom,
+      zoom: savedZoom,
       radius,
     });
-    downloadBlob(zip, `sas-tiles-${saveSource.cacheName}-z${saveZoom}.zip`);
+    downloadBlob(zip, `sas-tiles-${saveSource.cacheName}-z${savedZoom}.zip`);
   };
 
   return (
@@ -153,12 +175,11 @@ export function App() {
           <p className="eyebrow">SAS.Planet · slippy tiles</p>
           <h1>Тайлы местности</h1>
           <p className="lead">
-            Точка и масштаб задают маленький квадрат. Сохраняются только слои с открытыми правилами
-            загрузки.
+            Сначала точка на сетке или на OSM. Тайлы выбранного слоя грузятся только после кнопки.
           </p>
         </div>
         <p className="budget">
-          Остаток на сегодня: OSM {remainingBudget("tile.openstreetmap.org", sourceById("osm").dailyBudget)} ·
+          Остаток на сегодня: OSM {remainingBudget("tile.openstreetmap.org", OSM.dailyBudget)} ·
           GIBS {remainingBudget("gibs.earthdata.nasa.gov", sourceById("gibs-weld").dailyBudget)} · USGS{" "}
           {remainingBudget("basemap.nationalmap.gov", sourceById("usgs-imagery").dailyBudget)}
         </p>
@@ -193,10 +214,13 @@ export function App() {
             Масштаб {zoom}
             <input
               type="range"
-              min={viewSource.minZoom}
-              max={viewSource.maxZoom}
-              value={Math.min(zoom, viewSource.maxZoom)}
-              onChange={(event) => setZoom(Number(event.target.value))}
+              min={OSM.minZoom}
+              max={OSM.maxZoom}
+              value={Math.min(zoom, OSM.maxZoom)}
+              onChange={(event) => {
+                setZoom(Number(event.target.value));
+                clearSaved();
+              }}
             />
           </label>
           <label>
@@ -206,25 +230,27 @@ export function App() {
               min={0}
               max={MAX_RADIUS}
               value={radius}
-              onChange={(event) => setRadius(clampRadius(Number(event.target.value)))}
+              onChange={(event) => {
+                setRadius(clampRadius(Number(event.target.value)));
+                clearSaved();
+              }}
             />
           </label>
 
-          <label>
-            Слой карты
-            <select value={viewId} onChange={(event) => setViewId(event.target.value as SourceId)}>
-              {SOURCES.map((source) => (
-                <option key={source.id} value={source.id}>
-                  {source.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p className="note">{viewSource.note}</p>
+          <button type="button" onClick={showOsm} disabled={osmEnabled}>
+            {osmEnabled ? "OSM на карте" : "Показать OSM"}
+          </button>
+          <p className="note">{OSM.note}</p>
 
           <label>
             Слой сохранения
-            <select value={saveId} onChange={(event) => setSaveId(event.target.value as SourceId)}>
+            <select
+              value={saveId}
+              onChange={(event) => {
+                setSaveId(event.target.value as SourceId);
+                clearSaved();
+              }}
+            >
               {SAVE_SOURCES.map((source) => (
                 <option key={source.id} value={source.id}>
                   {source.title}
@@ -232,7 +258,6 @@ export function App() {
               ))}
             </select>
           </label>
-          {saveSource.id === viewSource.id ? null : <p className="note">{saveSource.note}</p>}
           {saveZoom !== zoom ? (
             <p className="note">Для сохранения масштаб слоя ограничен {saveZoom}.</p>
           ) : null}
@@ -254,12 +279,15 @@ export function App() {
             </div>
           </dl>
 
-          <button type="button" className="primary" disabled={busy} onClick={() => void saveTiles()}>
-            {busy ? `Сохраняю ${progress.done}/${progress.total}` : `Сохранить ${tilesLabel(plan.length)}`}
-          </button>
-          <button type="button" disabled={saved.length === 0} onClick={() => void exportZip()}>
-            Скачать ZIP для SAS.Planet
-          </button>
+          <div className="actions">
+            <button type="button" className="primary" disabled={busy} onClick={() => void saveTiles()}>
+              {busy ? `Загружаю ${progress.done}/${progress.total}` : `Загрузить ${tilesLabel(plan.length)}`}
+            </button>
+            <button type="button" disabled={saved.length === 0} onClick={() => void exportZip()}>
+              Скачать ZIP для SAS.Planet
+            </button>
+          </div>
+          <p className="note">{saveSource.note}</p>
           {mosaicUrl ? <img className="mosaic" src={mosaicUrl} alt="Склейка сохранённых тайлов" /> : null}
         </section>
 
@@ -267,18 +295,26 @@ export function App() {
           <MapCanvas
             lat={lat}
             lon={lon}
-            zoom={clampZoom(viewSource, zoom)}
+            zoom={clampZoom(OSM, zoom)}
             saveZoom={saveZoom}
             radius={radius}
-            source={viewSource}
+            osmEnabled={osmEnabled}
+            overlay={overlay}
             onViewChange={onViewChange}
-            onPick={applyPoint}
+            onPick={(nextLat, nextLon) => {
+              applyPoint(nextLat, nextLon);
+              clearSaved();
+            }}
           />
           <p className="attrib">
-            <a href={viewSource.attributionUrl} target="_blank" rel="noreferrer">
-              {viewSource.attribution}
-            </a>
-            {viewSource.id !== saveSource.id ? ` · сохранение: ${saveSource.attribution}` : ""}
+            {osmEnabled ? (
+              <a href={OSM.attributionUrl} target="_blank" rel="noreferrer">
+                {OSM.attribution}
+              </a>
+            ) : (
+              "OSM ещё не загружался"
+            )}
+            {saved.length > 0 ? ` · сохранение: ${saveSource.attribution}` : ""}
           </p>
         </section>
       </main>

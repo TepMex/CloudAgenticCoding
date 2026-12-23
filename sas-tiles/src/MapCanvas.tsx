@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { loadTile } from "./lib/fetch-tile";
-import type { TileSource } from "./lib/sources";
+import { sourceById } from "./lib/sources";
 import {
   TILE_SIZE,
   lonLatToTile,
@@ -11,18 +11,23 @@ import {
   type TileCoord,
 } from "./lib/tile-math";
 
+export type OverlayTile = { z: number; x: number; y: number; blob: Blob };
+
 type Props = {
   lat: number;
   lon: number;
   zoom: number;
   saveZoom: number;
   radius: number;
-  source: TileSource;
+  osmEnabled: boolean;
+  overlay: OverlayTile[];
   onViewChange: (lat: number, lon: number, zoom: number) => void;
   onPick: (lat: number, lon: number) => void;
 };
 
 type BitmapEntry = { bitmap: ImageBitmap; expiresAt: number };
+
+const OSM = sourceById("osm");
 
 export function MapCanvas({
   lat,
@@ -30,33 +35,60 @@ export function MapCanvas({
   zoom,
   saveZoom,
   radius,
-  source,
+  osmEnabled,
+  overlay,
   onViewChange,
   onPick,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const viewRef = useRef({ lat, lon, zoom, saveZoom, radius });
-  const sourceRef = useRef(source);
-  const bitmaps = useRef(new Map<string, BitmapEntry>());
+  const viewRef = useRef({ lat, lon, zoom, saveZoom, radius, osmEnabled });
+  const overlayRef = useRef(overlay);
+  const osmBitmaps = useRef(new Map<string, BitmapEntry>());
+  const overlayBitmaps = useRef(new Map<string, ImageBitmap>());
   const inflight = useRef(new Set<string>());
   const failed = useRef(new Set<string>());
   const drag = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null);
   const frame = useRef(0);
   const scheduleRef = useRef<() => void>(() => undefined);
 
-  viewRef.current = { lat, lon, zoom, saveZoom, radius };
-  sourceRef.current = source;
+  viewRef.current = { lat, lon, zoom, saveZoom, radius, osmEnabled };
+  overlayRef.current = overlay;
 
   useEffect(() => {
     scheduleRef.current();
-  }, [lat, lon, zoom, saveZoom, radius, source]);
+  }, [lat, lon, zoom, saveZoom, radius, osmEnabled, overlay]);
 
   useEffect(() => {
-    bitmaps.current.forEach((entry) => entry.bitmap.close());
-    bitmaps.current.clear();
-    failed.current.clear();
-    scheduleRef.current();
-  }, [source.id]);
+    let cancelled = false;
+    const nextKeys = new Set(overlay.map((tile) => overlayKey(tile)));
+
+    for (const [key, bitmap] of overlayBitmaps.current) {
+      if (!nextKeys.has(key)) {
+        bitmap.close();
+        overlayBitmaps.current.delete(key);
+      }
+    }
+
+    void Promise.all(
+      overlay.map(async (tile) => {
+        const key = overlayKey(tile);
+        if (overlayBitmaps.current.has(key)) return;
+        const bitmap = await createImageBitmap(tile.blob);
+        if (cancelled) {
+          bitmap.close();
+          return;
+        }
+        overlayBitmaps.current.get(key)?.close();
+        overlayBitmaps.current.set(key, bitmap);
+      }),
+    ).then(() => {
+      if (!cancelled) scheduleRef.current();
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [overlay]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -66,7 +98,6 @@ export function MapCanvas({
 
     const draw = () => {
       const view = viewRef.current;
-      const current = sourceRef.current;
       const dpr = window.devicePixelRatio || 1;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -90,22 +121,23 @@ export function MapCanvas({
       for (let ty = minTileY; ty <= maxTileY; ty += 1) {
         for (let tx = minTileX; tx <= maxTileX; tx += 1) {
           const tile: TileCoord = { z: view.zoom, x: wrapTileX(tx, view.zoom), y: ty };
-          const key = `${current.id}/${tile.z}/${tile.x}/${tile.y}`;
-          const entry = bitmaps.current.get(key);
+          const key = `${OSM.id}/${tile.z}/${tile.x}/${tile.y}`;
+          const entry = osmBitmaps.current.get(key);
           const dx = tx * TILE_SIZE - originX;
           const dy = ty * TILE_SIZE - originY;
-          if (entry && entry.expiresAt > Date.now()) {
+          if (view.osmEnabled && entry && entry.expiresAt > Date.now()) {
             ctx.drawImage(entry.bitmap, dx, dy, TILE_SIZE, TILE_SIZE);
           } else {
             ctx.fillStyle = "#1c2620";
             ctx.fillRect(dx, dy, TILE_SIZE, TILE_SIZE);
             ctx.strokeStyle = "#2b3830";
             ctx.strokeRect(dx + 0.5, dy + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
-            requestTile(current, tile, key);
+            if (view.osmEnabled) requestOsmTile(tile, key);
           }
         }
       }
 
+      drawOverlay(ctx, view, originX, originY, overlayRef.current, overlayBitmaps.current);
       drawPlan(ctx, view, originX, originY);
 
       ctx.fillStyle = "#d7b56d";
@@ -115,20 +147,30 @@ export function MapCanvas({
       ctx.strokeStyle = "#1b2420";
       ctx.lineWidth = 2;
       ctx.stroke();
+
+      if (!view.osmEnabled) {
+        ctx.fillStyle = "rgba(18, 24, 20, 0.72)";
+        ctx.fillRect(16, 16, Math.min(width - 32, 420), 52);
+        ctx.fillStyle = "#eef3ea";
+        ctx.font = "14px Segoe UI, PT Sans, Noto Sans, sans-serif";
+        ctx.fillText("Сеть пока не используется.", 28, 38);
+        ctx.fillStyle = "#b7c2b4";
+        ctx.fillText("Нажмите «Показать OSM», чтобы выбрать точку на карте.", 28, 56);
+      }
     };
 
-    const requestTile = (current: TileSource, tile: TileCoord, key: string) => {
+    const requestOsmTile = (tile: TileCoord, key: string) => {
       if (inflight.current.has(key) || failed.current.has(key)) return;
       inflight.current.add(key);
-      void loadTile(current, tile)
+      void loadTile(OSM, tile)
         .then(async (result) => {
           if (!result.ok) {
             failed.current.add(key);
             return;
           }
           const bitmap = await createImageBitmap(result.tile.blob);
-          bitmaps.current.get(key)?.bitmap.close();
-          bitmaps.current.set(key, { bitmap, expiresAt: result.tile.expiresAt });
+          osmBitmaps.current.get(key)?.bitmap.close();
+          osmBitmaps.current.set(key, { bitmap, expiresAt: result.tile.expiresAt });
           scheduleRef.current();
         })
         .catch(() => {
@@ -203,7 +245,51 @@ export function MapCanvas({
     };
   }, [onPick, onViewChange]);
 
+  useEffect(() => {
+    return () => {
+      osmBitmaps.current.forEach((entry) => entry.bitmap.close());
+      osmBitmaps.current.clear();
+      overlayBitmaps.current.forEach((bitmap) => bitmap.close());
+      overlayBitmaps.current.clear();
+    };
+  }, []);
+
   return <canvas ref={canvasRef} className="map-canvas" aria-label="Карта местности" />;
+}
+
+function overlayKey(tile: OverlayTile): string {
+  return `${tile.z}/${tile.x}/${tile.y}`;
+}
+
+function wrappedDrawX(tileX: number, viewLon: number, viewLat: number, tileZoom: number): number {
+  let drawX = tileX;
+  const viewCenterX = Math.floor(lonLatToWorld(viewLon, viewLat, tileZoom).x / TILE_SIZE);
+  if (drawX - viewCenterX > 2 ** (tileZoom - 1)) drawX -= 2 ** tileZoom;
+  if (viewCenterX - drawX > 2 ** (tileZoom - 1)) drawX += 2 ** tileZoom;
+  return drawX;
+}
+
+function drawOverlay(
+  ctx: CanvasRenderingContext2D,
+  view: { lat: number; lon: number; zoom: number },
+  originX: number,
+  originY: number,
+  overlay: OverlayTile[],
+  bitmaps: Map<string, ImageBitmap>,
+) {
+  if (overlay.length === 0) return;
+  const overlayZoom = overlay[0]?.z;
+  if (overlayZoom === undefined) return;
+  const scale = 2 ** (view.zoom - overlayZoom);
+  for (const tile of overlay) {
+    const bitmap = bitmaps.get(overlayKey(tile));
+    if (!bitmap) continue;
+    const drawX = wrappedDrawX(tile.x, view.lon, view.lat, overlayZoom);
+    const x = drawX * TILE_SIZE * scale - originX;
+    const y = tile.y * TILE_SIZE * scale - originY;
+    const size = TILE_SIZE * scale;
+    ctx.drawImage(bitmap, x, y, size, size);
+  }
 }
 
 function drawPlan(
@@ -218,10 +304,7 @@ function drawPlan(
   ctx.strokeStyle = "rgba(215, 181, 109, 0.95)";
   ctx.lineWidth = 2;
   for (const tile of plan) {
-    let drawX = tile.x;
-    const viewCenterX = Math.floor(lonLatToWorld(view.lon, view.lat, view.saveZoom).x / TILE_SIZE);
-    if (drawX - viewCenterX > 2 ** (view.saveZoom - 1)) drawX -= 2 ** view.saveZoom;
-    if (viewCenterX - drawX > 2 ** (view.saveZoom - 1)) drawX += 2 ** view.saveZoom;
+    const drawX = wrappedDrawX(tile.x, view.lon, view.lat, view.saveZoom);
     const x = drawX * TILE_SIZE * scale - originX;
     const y = tile.y * TILE_SIZE * scale - originY;
     const size = TILE_SIZE * scale;
