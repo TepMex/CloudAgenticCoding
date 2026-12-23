@@ -66,13 +66,6 @@ export type ArcGisSourceConfig = {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-const PREVIEW_ONLY: SourceCapabilities = {
-  preview: true,
-  persistentCache: false,
-  saveArea: false,
-  exportFiles: false,
-};
-
 const OSM_CAPABILITIES: SourceCapabilities = {
   preview: true,
   persistentCache: true,
@@ -82,6 +75,13 @@ const OSM_CAPABILITIES: SourceCapabilities = {
 
 const SAVE_CAPABILITIES: SourceCapabilities = {
   preview: false,
+  persistentCache: true,
+  saveArea: true,
+  exportFiles: true,
+};
+
+const PREVIEW_AND_SAVE: SourceCapabilities = {
+  preview: true,
   persistentCache: true,
   saveArea: true,
   exportFiles: true,
@@ -151,12 +151,12 @@ export const SOURCES: TileSource[] = [
     maxZoom: 19,
     ext: "jpg",
     cacheName: "Esri_World_Imagery",
-    capabilities: PREVIEW_ONLY,
+    capabilities: PREVIEW_AND_SAVE,
     coverage: "global",
     minIntervalMs: 280,
     dailyBudget: 500,
     fallbackTtlMs: DAY,
-    note: "Публичная спутниковая подложка Esri для просмотра. Долговременный кэш, сохранение области и экспорт выключены: права на архивирование не подтверждены. Локальные лимиты приложения — 1 запрос, 280 мс и 500 сетевых тайлов в сутки — не являются официальной квотой Esri.",
+    note: "Публичная спутниковая подложка Esri. Можно смотреть, сохранить небольшой квадрат и экспортировать GeoTIFF. Нужна атрибуция Esri и поставщиков снимков. Локальные лимиты приложения — 1 запрос, 280 мс и 500 сетевых тайлов в сутки — не являются официальной квотой Esri.",
   }),
   {
     id: "gibs-blue-marble",

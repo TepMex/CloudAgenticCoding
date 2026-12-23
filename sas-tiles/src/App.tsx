@@ -63,7 +63,7 @@ export function App() {
   const activeBasemap = mapShown ? selectedBasemap : null;
   const viewRange = zoomRange(activeBasemap ?? selectedBasemap, arcgisMeta);
   const viewZoom = clampZoom(viewRange, zoom);
-  const saveZoom = clampZoom(saveSource, zoom);
+  const saveZoom = clampZoom(zoomRange(saveSource, arcgisMeta), zoom);
   const plan = useMemo(() => {
     const center = lonLatToTile(lon, lat, saveZoom);
     return neighborhood(center, radius);
@@ -204,11 +204,27 @@ export function App() {
       pushLog(problem);
       return;
     }
+    let zoomForSave = saveZoom;
+    let tilesToSave = plan;
+    if (saveSource.serviceType === "arcgis-mapserver") {
+      const metadata = await ensureArcGisMetadata(saveSource);
+      if (!metadata) return;
+      zoomForSave = clampZoom(
+        { minZoom: Math.max(MIN_ZOOM, metadata.minZoom), maxZoom: metadata.maxZoom },
+        zoom,
+      );
+      tilesToSave = neighborhood(lonLatToTile(lon, lat, zoomForSave), radius);
+      const metadataProblem = assertSavePlan(tilesToSave.length, saveSource.capabilities.saveArea);
+      if (metadataProblem) {
+        pushLog(metadataProblem);
+        return;
+      }
+    }
     setBusy(true);
-    setProgress({ done: 0, total: plan.length });
+    setProgress({ done: 0, total: tilesToSave.length });
     const collected: SavedTile[] = [];
     try {
-      for (const tile of plan) {
+      for (const tile of tilesToSave) {
         const result = await loadTile(saveSource, tile);
         refreshBudget();
         if (!result.ok) {
@@ -220,10 +236,10 @@ export function App() {
         pushLog(
           `${result.fromCache ? "кэш" : "сеть"} ${saveSource.shortTitle} ${tile.z}/${tile.x}/${tile.y}`,
         );
-        setProgress({ done: collected.length, total: plan.length });
+        setProgress({ done: collected.length, total: tilesToSave.length });
       }
       setSaved(collected);
-      setSavedZoom(saveZoom);
+      setSavedZoom(zoomForSave);
       setSavedSourceId(saveSource.id);
       if (collected.length > 0) {
         const mosaic = await stitchMosaic(collected.map((item) => ({ tile: item, blob: item.blob })));
@@ -231,7 +247,7 @@ export function App() {
           if (prev) URL.revokeObjectURL(prev);
           return URL.createObjectURL(mosaic);
         });
-        pushLog(`Сохранено ${collected.length} из ${plan.length} тайлов.`);
+        pushLog(`Сохранено ${collected.length} из ${tilesToSave.length} тайлов.`);
       }
     } catch (error) {
       pushLog(

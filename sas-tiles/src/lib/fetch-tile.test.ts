@@ -208,9 +208,14 @@ describe("tile fetch validation and budgets", () => {
     expect(remainingBudget(source.host, source.dailyBudget)).toBe(10);
   });
 
-  test("preview-only source does not write IndexedDB", async () => {
+  test("source without persistent cache does not write IndexedDB", async () => {
     const source = sourceById("esri-world-imagery");
-    const fast = { ...source, minIntervalMs: 0, host: "esri-preview.example" };
+    const fast = {
+      ...source,
+      minIntervalMs: 0,
+      host: "esri-preview.example",
+      capabilities: { ...source.capabilities, persistentCache: false },
+    };
     globalThis.fetch = (async () =>
       new Response(jpeg256(), { status: 200, headers: { "Content-Type": "image/jpeg" } })) as typeof fetch;
     const result = await loadTile(fast, { z: 4, x: 8, y: 5 });
@@ -218,18 +223,35 @@ describe("tile fetch validation and budgets", () => {
     expect(disk.size).toBe(0);
   });
 
-  test("preview-only source cannot be exported", async () => {
+  test("Esri World Imagery writes IndexedDB when persistent cache is enabled", async () => {
     const source = sourceById("esri-world-imagery");
+    const fast = { ...source, minIntervalMs: 0, host: "esri-cache.example" };
+    globalThis.fetch = (async () =>
+      new Response(jpeg256(), { status: 200, headers: { "Content-Type": "image/jpeg" } })) as typeof fetch;
+    const result = await loadTile(fast, { z: 4, x: 8, y: 5 });
+    expect(result.ok).toBe(true);
+    expect(source.capabilities.persistentCache).toBe(true);
+    expect(disk.size).toBe(1);
+  });
+
+  test("OSM cannot be exported", async () => {
+    const source = sourceById("osm");
     await expect(
       buildExportZip({
         source,
-        tiles: [{ tile: { z: 1, x: 0, y: 0 }, blob: new Blob([jpeg256()]) }],
+        tiles: [{ tile: { z: 1, x: 0, y: 0 }, blob: new Blob([png256()]) }],
         lat: 0,
         lon: 0,
         zoom: 1,
         radius: 0,
       }),
     ).rejects.toThrow("Экспорт");
+  });
+
+  test("Esri World Imagery export is allowed by source capabilities", () => {
+    const source = sourceById("esri-world-imagery");
+    expect(source.capabilities.exportFiles).toBe(true);
+    expect(source.capabilities.saveArea).toBe(true);
   });
 
   test("cache keys stay independent across sources", async () => {
@@ -278,7 +300,7 @@ describe("tile fetch validation and budgets", () => {
       maxZoom: 19,
       ext: "jpg",
       cacheName: "Esri_World_Imagery",
-      capabilities: { preview: true, persistentCache: false, saveArea: false, exportFiles: false },
+      capabilities: { preview: true, persistentCache: true, saveArea: true, exportFiles: true },
       coverage: "global",
       minIntervalMs: 280,
       dailyBudget: 500,

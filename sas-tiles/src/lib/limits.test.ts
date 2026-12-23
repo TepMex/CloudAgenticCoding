@@ -15,10 +15,15 @@ describe("limits", () => {
     expect(assertSavePlan(26, true)).toContain("25");
   });
 
-  test("preview-only export is rejected in business logic", () => {
-    expect(assertExportAllowed(sourceById("esri-world-imagery"))).toContain("Экспорт");
+  test("OSM export is rejected and Esri export is allowed", () => {
+    expect(assertExportAllowed(sourceById("osm"))).toContain("Экспорт");
+    expect(assertExportAllowed(sourceById("esri-world-imagery"))).toBeNull();
     expect(assertExportAllowed(sourceById("gibs-weld"))).toBeNull();
     expect(sourceById("osm").capabilities.persistentCache).toBe(true);
+    expect(sourceById("osm").capabilities.saveArea).toBe(false);
+    expect(sourceById("esri-world-imagery").capabilities.saveArea).toBe(true);
+    expect(sourceById("esri-world-imagery").capabilities.persistentCache).toBe(true);
+    expect(sourceById("esri-world-imagery").capabilities.exportFiles).toBe(true);
     expect(sourceById("usgs-imagery").capabilities.saveArea).toBe(true);
   });
 
