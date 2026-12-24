@@ -1,7 +1,6 @@
 package com.tepmex.heilauncher.domain
 
 import java.time.LocalDate
-import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,16 +31,18 @@ class LifeSpanTest {
     }
 
     @Test
-    fun hoursUntil2063AreTruncatedCivilHours() {
-        assertEquals(317770L, LifeSpan.hoursUntilNearEnd(LocalDateTime.of(2026, 10, 21, 13, 2)))
-        assertEquals(2L, LifeSpan.hoursUntilNearEnd(LocalDateTime.of(2063, 1, 20, 22, 0)))
-        assertEquals(0L, LifeSpan.hoursUntilNearEnd(LocalDateTime.of(2063, 1, 20, 23, 30)))
-        assertEquals(0L, LifeSpan.hoursUntilNearEnd(LocalDateTime.of(2063, 1, 21, 0, 0)))
-        assertEquals(0L, LifeSpan.hoursUntilNearEnd(LocalDateTime.of(2083, 1, 21, 12, 0)))
+    fun weeksUntilJanuary2048AreTruncatedWholeWeeks() {
+        assertEquals(1106L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2026, 10, 21)))
+        assertEquals(1096L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2026, 12, 24)))
+        assertEquals(1L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2047, 12, 25)))
+        assertEquals(0L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2047, 12, 26)))
+        assertEquals(0L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2048, 1, 1)))
+        assertEquals(0L, LifeSpan.weeksUntilJanuary2048(LocalDate.of(2048, 1, 2)))
+        assertEquals(LocalDate.of(2048, 1, 1), LifeSpan.january2048)
     }
 
     @Test
-    fun gridFollowsWidthSoTheHourCountCanSitBesideIt() {
+    fun gridFollowsWidthSoTheWeekCountCanSitBesideIt() {
         assertEquals(100, LifeSpan.grid(100).columns)
         assertEquals(329, LifeSpan.grid(100).rows)
         assertEquals(LifeSpan.dayCount, LifeSpan.grid(1_000_000).columns)
