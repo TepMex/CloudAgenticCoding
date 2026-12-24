@@ -32,9 +32,9 @@ private val Far = Color(0xFF3A3A3A)
 
 @Composable
 fun LifeSpanRow(now: LocalDateTime, modifier: Modifier = Modifier) {
-    val hours = LifeSpan.hoursUntilNearEnd(now)
-    val hoursText = hours.toString()
-    val description = stringResource(R.string.life_span, hoursText)
+    val weeks = LifeSpan.weeksUntilJanuary2048(now.toLocalDate())
+    val weeksText = weeks.toString()
+    val description = stringResource(R.string.life_span, weeksText)
     Row(
         modifier = modifier.semantics { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
@@ -45,7 +45,7 @@ fun LifeSpanRow(now: LocalDateTime, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = hoursText,
+            text = weeksText,
             color = Color.White,
             fontSize = 12.sp,
             lineHeight = 12.sp,

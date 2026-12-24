@@ -1,7 +1,6 @@
 package com.tepmex.heilauncher.domain
 
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
 /**
@@ -13,6 +12,7 @@ object LifeSpan {
     val birth: LocalDate = LocalDate.of(1993, 1, 21)
     val nearEnd: LocalDate = LocalDate.of(2063, 1, 21)
     val farEnd: LocalDate = LocalDate.of(2083, 1, 21)
+    val january2048: LocalDate = LocalDate.of(2048, 1, 1)
 
     /** Inclusive day count from [birth] through [farEnd]. */
     val dayCount: Int = (ChronoUnit.DAYS.between(birth, farEnd) + 1).toInt()
@@ -42,15 +42,11 @@ object LifeSpan {
     }
 
     /**
-     * Whole local civil hours from [now] until 21.01.2063 00:00.
-     * A partial hour is dropped. Zero once that midnight has been reached.
-     * Daylight-saving shifts are ignored: every local day counts as 24 hours.
+     * Whole weeks from [today] until 01.01.2048.
+     * A partial week is dropped. Zero on and after that date.
      */
-    fun hoursUntilNearEnd(now: LocalDateTime): Long {
-        val seconds = ChronoUnit.DAYS.between(now.toLocalDate(), nearEnd) * 86_400L -
-            now.toLocalTime().toSecondOfDay()
-        return (seconds / 3_600L).coerceAtLeast(0L)
-    }
+    fun weeksUntilJanuary2048(today: LocalDate): Long =
+        ChronoUnit.WEEKS.between(today, january2048).coerceAtLeast(0L)
 
     data class Grid(val columns: Int, val rows: Int)
 
@@ -58,7 +54,7 @@ object LifeSpan {
 
     /**
      * Pack [dayCount] pixels into a strip [widthPx] wide.
-     * Column count follows the width so the hours label beside the bar can keep
+     * Column count follows the width so the weeks label beside the bar can keep
      * its own space; row count is whatever is left to place every day.
      */
     fun grid(widthPx: Int): Grid {
