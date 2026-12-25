@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --ink: #1d2430;
+  --muted: #5d6878;
+  --card: #fffdf8;
+  --line: #d9d0c1;
+  --accent: #1f4e79;
+  --known: #1f7a4d;
+  --partial: #b8860b;
+  --unknown: #b42318;
+  --protected: #1d4f91;
+  --explain: #6d28d9;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141820;
+  --ink: #e8edf5;
+  --muted: #9aa6b8;
+  --card: #1c2330;
+  --line: #314056;
+  --accent: #8cb4e0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 18px 80px; }
+.eyebrow { letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-size: 12px; }
+h1 { font-size: 36px; margin: 8px 0; }
+.lead { color: var(--muted); max-width: 78ch; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+button, select, input, textarea {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+button.active { background: var(--accent); color: #fff; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+article, table, textarea, pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+article { padding: 14px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.zh { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif; font-size: 1.15em; line-height: 1.7; }
+.tok { padding: 0 1px; border-radius: 3px; }
+.tok.known { color: var(--known); }
+.tok.partial { color: var(--partial); }
+.tok.unknown { color: var(--unknown); background: color-mix(in srgb, var(--unknown) 12%, transparent); }
+.tok.protected { color: var(--protected); }
+.tok.explain { color: var(--explain); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chart { width: 100%; height: 220px; }
+.muted { color: var(--muted); }
+.legend span { margin-right: 12px; }
+textarea { width: 100%; min-height: 110px; }
+.heat { display: grid; gap: 2px; }
+.heat div { min-width: 28px; min-height: 22px; font-size: 11px; text-align: center; }

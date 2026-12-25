@@ -33,6 +33,9 @@ case "$app" in
   polyglot-llm)
     bun ./build.ts
     ;;
+  lexical-llm)
+    bun ./build.ts
+    ;;
   *)
     bun install --frozen-lockfile
     bun run build

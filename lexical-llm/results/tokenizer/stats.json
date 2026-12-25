@@ -1,0 +1,115 @@
+{
+  "cache_version": 1,
+  "model_id": "Qwen/Qwen3-4B",
+  "n_tokens": 151669,
+  "categories": {
+    "HAN_ONE": 8890,
+    "HAN_MANY": 16406,
+    "HAN_PUNCT": 558,
+    "NUM": 28,
+    "LATIN": 27376,
+    "PUNCT": 8376,
+    "SPACE": 441,
+    "SPECIAL": 14,
+    "UTF8_INCOMPLETE": 1457,
+    "OTHER": 88123
+  },
+  "han_length_hist": {
+    "1": 9420,
+    "2": 11635,
+    "3": 3103,
+    "4": 1741,
+    "6": 1
+  },
+  "n_incomplete_utf8": 1457,
+  "n_representable_han": 8859,
+  "profiles": {
+    "V1000": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 137849,
+      "allowed_fraction": 0.908880522717233,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 10268,
+      "n_known_characters": 1000,
+      "n_known_words": 2000
+    },
+    "V1500": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 140498,
+      "allowed_fraction": 0.926346188080623,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 11592,
+      "n_known_characters": 1500,
+      "n_known_words": 3000
+    },
+    "V2000": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 142057,
+      "allowed_fraction": 0.9366251508218555,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 11836,
+      "n_known_characters": 2000,
+      "n_known_words": 4000
+    },
+    "V250": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 128479,
+      "allowed_fraction": 0.8471012533873106,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 3123,
+      "n_known_characters": 250,
+      "n_known_words": 500
+    },
+    "V3000": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 143854,
+      "allowed_fraction": 0.9484733201906784,
+      "missing_known_characters": [
+        "屌",
+        "诶"
+      ],
+      "n_missing_known_characters": 2,
+      "unknown_words_from_known_characters": 11086,
+      "n_known_characters": 3000,
+      "n_known_words": 6000
+    },
+    "V500": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 132519,
+      "allowed_fraction": 0.8737382062253988,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 6377,
+      "n_known_characters": 500,
+      "n_known_words": 1000
+    },
+    "V750": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 135688,
+      "allowed_fraction": 0.8946323902709189,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 8812,
+      "n_known_characters": 750,
+      "n_known_words": 1500
+    },
+    "VALL": {
+      "n_tokens": 151669,
+      "n_allowed_hard": 151669,
+      "allowed_fraction": 1.0,
+      "missing_known_characters": [],
+      "n_missing_known_characters": 0,
+      "unknown_words_from_known_characters": 0,
+      "n_known_characters": 0,
+      "n_known_words": 0
+    }
+  },
+  "notes": [
+    "Token content is recovered from byte-level BPE pieces, not from independent decode alone.",
+    "Hard-mask allowed counts use the UTF-8 guard with empty pending state."
+  ]
+}

@@ -26,6 +26,7 @@ WEB_APPS=(
   reply-cost
   sas-tiles
   polyglot-llm
+  lexical-llm
 )
 
 ANDROID_APPS=(
