@@ -1,0 +1,114 @@
+{
+  "experiment_id": "E00",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "pilot",
+  "conditions": [
+    "ru",
+    "zh",
+    "en"
+  ],
+  "metrics": {
+    "ru": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.625,
+        "ci": {
+          "mean": 0.625,
+          "low": 0.375,
+          "high": 0.875,
+          "n": 8
+        }
+      },
+      "mean_tokens": 36.875,
+      "tokens_per_second": 10.638989785591134,
+      "entropy": 0.5394030961451903,
+      "switches": 0.25,
+      "shares": {
+        "RU": 0.55,
+        "ZH": 0.0,
+        "EN": 0.0,
+        "NEUTRAL": 0.45,
+        "OTHER": 0.0
+      }
+    },
+    "zh": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.875,
+        "ci": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "mean_tokens": 27.375,
+      "tokens_per_second": 10.38866411205733,
+      "entropy": 0.5851124743432419,
+      "switches": 0.375,
+      "shares": {
+        "RU": 0.0,
+        "ZH": 0.08333333333333333,
+        "EN": 0.08333333333333333,
+        "NEUTRAL": 0.8333333333333334,
+        "OTHER": 0.0
+      }
+    },
+    "en": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.75,
+        "ci": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "mean_tokens": 22.5,
+      "tokens_per_second": 11.136191928144195,
+      "entropy": 0.3419922598226618,
+      "switches": 0.0,
+      "shares": {
+        "RU": 0.0,
+        "ZH": 0.0,
+        "EN": 0.2916666666666667,
+        "NEUTRAL": 0.7083333333333334,
+        "OTHER": 0.0
+      }
+    }
+  },
+  "hypothesis_status": "PARTIALLY_SUPPORTED",
+  "examples": [
+    {
+      "condition": "ru",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1 = 4.\n\nОтвет: "
+    },
+    {
+      "condition": "zh",
+      "sample_id": 1,
+      "text": "4 × 1 = 4\n\n答案：4"
+    },
+    {
+      "condition": "en",
+      "sample_id": 1,
+      "text": "The value of $ 4 \\times 1 $ is simply $ 4 $.  \n\n**Answer:** 4"
+    }
+  ],
+  "notes": "Baseline unconstrained generation. Language labels of outputs are script approximations. Pilot n=8: ZH-RU accuracy gap is 0.25, but paired bootstrap 95% CI is [0.0, 0.5] and includes 0, so the pre-registered SUPPORTED rule is not met.",
+  "baseline_accuracy": {
+    "ru": 0.625,
+    "zh": 0.875,
+    "en": 0.75
+  },
+  "peak_memory_bytes": 5007597568,
+  "paired_bootstrap": {
+    "zh_minus_ru": {
+      "mean": 0.25,
+      "low": 0.0,
+      "high": 0.5,
+      "n": 8
+    }
+  }
+}

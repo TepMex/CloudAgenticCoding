@@ -50,6 +50,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `pair-comp-elo` | [pair-comp-elo](https://tepmex.github.io/CloudAgenticCoding/pair-comp-elo/) | Pair Comp Elo · pairwise ranking with Elo + decay (APK) |
 | `paizhao-unknown-hanzi` | [paizhao-unknown-hanzi](https://tepmex.github.io/CloudAgenticCoding/paizhao-unknown-hanzi/) | 拍照未知汉字 · offline camera OCR for unknown hanzi (APK) |
 | `plan-schetov` | [plan-schetov](https://tepmex.github.io/CloudAgenticCoding/plan-schetov/) | План счетов · матрица 10×10 и проводки по дебету и кредиту для начинающих |
+| `polyglot-llm` | [polyglot-llm](https://tepmex.github.io/CloudAgenticCoding/polyglot-llm/) | polyglot-llm · мультиязычная генерация при ограничении словаря |
 | `reka` | [reka](https://tepmex.github.io/CloudAgenticCoding/reka/) | РЕКА · карта ценностей, активности и неделя (APK) |
 | `reply-cost` | [reply-cost](https://tepmex.github.io/CloudAgenticCoding/reply-cost/) | Пинг! · Цена быстрого ответа, интерактивная модель рабочей переписки |
 | `rth-agriculture` | [rth-agriculture](https://tepmex.github.io/CloudAgenticCoding/rth-agriculture/) | Memory Garden · meaning→write Hanzi garden (Сад памяти) |

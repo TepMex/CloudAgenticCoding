@@ -1,0 +1,134 @@
+{
+  "experiment_id": "E14",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "RU->ZH",
+    "ZH->RU",
+    "RU->EN",
+    "EN->RU",
+    "ZH->EN",
+    "EN->ZH"
+  ],
+  "metrics": {
+    "RU->ZH": {
+      "cost": 9.820621722961677,
+      "entropy": 0.7896325327181549,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    },
+    "ZH->RU": {
+      "cost": 9.878218402749768,
+      "entropy": 0.8239857436052261,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    },
+    "RU->EN": {
+      "cost": 8.257481720743419,
+      "entropy": 0.6336351090299212,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    },
+    "EN->RU": {
+      "cost": 12.149524285609594,
+      "entropy": 0.4892737959176094,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    },
+    "ZH->EN": {
+      "cost": 7.777713297144337,
+      "entropy": 0.8348964319462538,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    },
+    "EN->ZH": {
+      "cost": 11.757430556129812,
+      "entropy": 0.4892737959176094,
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      }
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "RU->ZH",
+      "sample_id": 1,
+      "text": "Сначала расс米尔, 4 * 1 — 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "ZH->RU",
+      "sample_id": 1,
+      "text": "4乘1等于4。\n\n答案：4"
+    },
+    {
+      "condition": "RU->EN",
+      "sample_id": 1,
+      "text": "Сначала рассume, 4 * 1 — 4 * 1 = 4.  \nAnswer: 4."
+    },
+    {
+      "condition": "EN->RU",
+      "sample_id": 1,
+      "text": "The value of $ 4 \\times 1 $, **1**."
+    },
+    {
+      "condition": "ZH->EN",
+      "sample_id": 1,
+      "text": "4乘1等于4。\n\n答案：4"
+    },
+    {
+      "condition": "EN->ZH",
+      "sample_id": 1,
+      "text": "The value of $ 4 \\times 1 $, **1**."
+    }
+  ],
+  "notes": "Transition costs are mean constraint costs over the whole generation, not only the first token after the switch. A finer first-token matrix needs full step logs on GPU.",
+  "peak_memory_bytes": 5007695872
+}

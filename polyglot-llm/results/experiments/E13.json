@@ -1,0 +1,36 @@
+{
+  "experiment_id": "E13",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "pilot",
+  "conditions": [
+    "50",
+    "100"
+  ],
+  "metrics": {
+    "50": {
+      "n_allowed_zh_tokens": 277,
+      "zh_share": 0.0,
+      "repetition": 0.03289473684210526
+    },
+    "100": {
+      "n_allowed_zh_tokens": 798,
+      "zh_share": 0.0,
+      "repetition": 0.03289473684210526
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "zh_lex=50",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1 = 4.\n\nОтвет: "
+    },
+    {
+      "condition": "zh_lex=100",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1 = 4.\n\nОтвет: "
+    }
+  ],
+  "notes": "Token-mask restriction was tested. Trie/FSA, soft preference, and prompt-only controls are implemented as follow-up modes for local GPU runs. Allowing characters from known words can create unknown words.",
+  "peak_memory_bytes": 5007597568
+}

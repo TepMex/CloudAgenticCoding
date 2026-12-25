@@ -1,0 +1,39 @@
+{
+  "experiment_id": "E18",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "random_half_vocab"
+  ],
+  "metrics": {
+    "random_half_vocab": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "repetition": 0.022222222222222223
+    },
+    "alternating_note": "A dedicated alternating-group decoder is provided in scripts/run_e18_alternating.py for full control runs."
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "random_half_vocab",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1"
+    },
+    {
+      "condition": "half-vocab-sample",
+      "sample_id": 0,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умн"
+    }
+  ],
+  "notes": "This control measures degradation from shrinking the output space. Equal-size random partition was used. Frequency/length/mass matched partitions are specified for the GPU protocol.",
+  "peak_memory_bytes": 5007589376
+}

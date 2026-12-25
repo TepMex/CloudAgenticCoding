@@ -1,0 +1,128 @@
+{
+  "experiment_id": "E04",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "RUZHEN-b1",
+    "RUZHEN-b4",
+    "RUENZH-b1",
+    "RUENZH-b4",
+    "ZHRUEN-b1",
+    "ZHRUEN-b4"
+  ],
+  "metrics": {
+    "RUZHEN-b1": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "RUZHEN-b4": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "RUENZH-b1": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "RUENZH-b4": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "ZHRUEN-b1": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "ZHRUEN-b4": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "RUZHEN-b1",
+      "sample_id": 1,
+      "text": "С第一步, 4 * 1 — 4 * 1 = 4.  \n**Answer:** 4."
+    },
+    {
+      "condition": "RUZHEN-b4",
+      "sample_id": 1,
+      "text": "Сначала расс米尔, 4 * 1 — 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "RUENZH-b1",
+      "sample_id": 1,
+      "text": "С First, 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "RUENZH-b4",
+      "sample_id": 1,
+      "text": "Сначала рассume, 4 * 1 — 4 * 1 = 4.  \nAnswer: 4."
+    },
+    {
+      "condition": "ZHRUEN-b1",
+      "sample_id": 1,
+      "text": "4乘1=4。\n\n**（1）**  \n**（2）**  \n**4**"
+    },
+    {
+      "condition": "ZHRUEN-b4",
+      "sample_id": 1,
+      "text": "4乘1等于4。\n\n答案：4"
+    }
+  ],
+  "notes": "Three-language permutations were measured. Formal support requires comparison with E02/E03 at matched switch rates and n>=8.",
+  "peak_memory_bytes": 5007831040
+}

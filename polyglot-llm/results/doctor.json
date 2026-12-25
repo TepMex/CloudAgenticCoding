@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+  "device": "cpu",
+  "cuda": false,
+  "gpu_name": "cpu",
+  "bf16": false,
+  "vram_gb": null,
+  "ram_gb": 15.628181457519531,
+  "target_model": "Qwen/Qwen3-4B",
+  "resolved_model": "Qwen/Qwen3-0.6B",
+  "notes": [
+    "bitsandbytes is not available",
+    "Target RTX 5050 / NF4 path is unavailable; CPU fallback will be used",
+    "Results from the fallback model are not Qwen3-4B 4-bit measurements",
+    "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+    "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+  ],
+  "bitsandbytes": false,
+  "model_id": "Qwen/Qwen3-0.6B",
+  "quantized": false,
+  "dtype": "float32",
+  "load_ok": true
+}

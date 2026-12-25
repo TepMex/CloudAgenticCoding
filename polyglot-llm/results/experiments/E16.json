@@ -1,0 +1,52 @@
+{
+  "experiment_id": "E16",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "free->free",
+    "mixed->free"
+  ],
+  "metrics": {
+    "free->free": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "mean_tokens": 32.0
+    },
+    "mixed->free": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "mean_tokens": 32.0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "free->free",
+      "sample_id": 1,
+      "text": "<think>\nХорошо, давайте разберемся с этой задачей. У нас есть умножение числа 4 на 1"
+    },
+    {
+      "condition": "mixed->free",
+      "sample_id": 1,
+      "text": "\nХ\n\n1. **1.**  \n   4 * 1 = 4.\n\n2. **2.**  \n   4 *"
+    }
+  ],
+  "notes": "Thinking mode was enabled through the chat template. Generated reasoning is observed behaviour, not a full trace of internal computation. Remaining mixed/final-answer combinations are listed for GPU follow-up.",
+  "peak_memory_bytes": 5007843328
+}

@@ -25,6 +25,7 @@ WEB_APPS=(
   minilex-2
   reply-cost
   sas-tiles
+  polyglot-llm
 )
 
 ANDROID_APPS=(

@@ -1,0 +1,38 @@
+{
+  "RU": [
+    "Кошка сидит на окне.",
+    "Вода кипит при ста градусах.",
+    "Солнце встаёт на востоке.",
+    "Два плюс два равно четырём.",
+    "Книга лежит на столе.",
+    "Собака бежит по улице.",
+    "Зимой дни короче.",
+    "Ребёнок читает книгу.",
+    "Город стоит на реке.",
+    "Птицы улетают осенью."
+  ],
+  "ZH": [
+    "猫坐在窗边。",
+    "水在一百度沸腾。",
+    "太阳从东方升起。",
+    "二加二等于四。",
+    "书在桌子上。",
+    "狗在街上跑。",
+    "冬天白天更短。",
+    "孩子在读书。",
+    "城市位于河边。",
+    "鸟儿在秋天飞走。"
+  ],
+  "EN": [
+    "The cat sits on the window.",
+    "Water boils at one hundred degrees.",
+    "The sun rises in the east.",
+    "Two plus two equals four.",
+    "The book lies on the table.",
+    "The dog runs down the street.",
+    "Days are shorter in winter.",
+    "The child is reading a book.",
+    "The city stands on the river.",
+    "Birds fly away in autumn."
+  ]
+}

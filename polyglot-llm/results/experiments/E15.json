@@ -1,0 +1,77 @@
+{
+  "experiment_id": "E15",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "full",
+    "ru",
+    "zh"
+  ],
+  "metrics": {
+    "n": 3,
+    "rows": [
+      {
+        "sample_id": 1,
+        "views": {
+          "full": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4.",
+          "ru": "С рассОт",
+          "zh": "第一步要考虑"
+        },
+        "recovered": {
+          "full": true,
+          "ru": false,
+          "zh": false
+        },
+        "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+      },
+      {
+        "sample_id": 101,
+        "views": {
+          "full": "С第一步: у我们 у \\* 7, 2, 1.  \n\\* 7 * 2 = 14.  \n\\",
+          "ru": "С у у",
+          "zh": "第一步我们"
+        },
+        "recovered": {
+          "full": false,
+          "ru": false,
+          "zh": false
+        },
+        "text": "С第一步: у我们 у \\* 7, 2, 1.  \n\\* 7 * 2 = 14.  \n\\"
+      },
+      {
+        "sample_id": 201,
+        "views": {
+          "full": "С 8-10, 10 — **«10»**, 10 — **«10»**.  \n10 —",
+          "ru": "С",
+          "zh": ""
+        },
+        "recovered": {
+          "full": false,
+          "ru": false,
+          "zh": false
+        },
+        "text": "С 8-10, 10 — **«10»**, 10 — **«10»**.  \n10 —"
+      }
+    ]
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "full",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "full",
+      "sample_id": 101,
+      "text": "С第一步: у我们 у \\* 7, 2, 1.  \n\\* 7 * 2 = 14.  \n\\"
+    },
+    {
+      "condition": "full",
+      "sample_id": 201,
+      "text": "С 8-10, 10 — **«10»**, 10 — **«10»**.  \n10 —"
+    }
+  ],
+  "notes": "Recovery used only the first stored steps preview, so this is a diagnostic slice rather than a full-text ablation. Random deletion control is reserved for the GPU protocol.",
+  "peak_memory_bytes": 5007777792
+}

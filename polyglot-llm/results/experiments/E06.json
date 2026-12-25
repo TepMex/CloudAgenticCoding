@@ -1,0 +1,71 @@
+{
+  "experiment_id": "E06",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "token",
+    "word",
+    "sentence"
+  ],
+  "metrics": {
+    "token": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "word": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "sentence": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "token",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "word",
+      "sample_id": 1,
+      "text": "Сначала расс米尔, 4 у 1 д. 4 * 1 = 4.\n\nОтвет: 4."
+    },
+    {
+      "condition": "sentence",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1"
+    }
+  ],
+  "notes": "Word/sentence boundaries are heuristic and were checked only through generated token categories.",
+  "peak_memory_bytes": 5007831040
+}

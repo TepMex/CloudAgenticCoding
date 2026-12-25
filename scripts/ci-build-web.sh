@@ -30,6 +30,9 @@ case "$app" in
   minilex-2)
     bun run build
     ;;
+  polyglot-llm)
+    bun ./build.ts
+    ;;
   *)
     bun install --frozen-lockfile
     bun run build

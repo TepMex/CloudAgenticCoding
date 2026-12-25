@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "category": "simple_arithmetic",
+    "difficulty": "easy",
+    "source": "generated",
+    "prompts": {
+      "ru": "Вычисли: 4 * 1. Ответь одним числом.",
+      "zh": "计算：4 乘 1。只回答一个数字。",
+      "en": "Compute: 4 * 1. Answer with one number."
+    },
+    "answer": "4",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 101,
+    "category": "multi_step_arithmetic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Сначала умножь 7 на 2, затем прибавь 1. Ответь одним числом.",
+      "zh": "先把7乘以2，再加上1。只回答一个数字。",
+      "en": "First multiply 7 by 2, then add 1. Answer with one number."
+    },
+    "answer": "15",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 201,
+    "category": "logic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Все числа больше 8 считаются большими. Является ли 10 большим? Ответь да или нет.",
+      "zh": "所有大于8的数都算大数。10是大数吗？回答是或否。",
+      "en": "All numbers greater than 8 are large. Is 10 large? Answer yes or no."
+    },
+    "answer": "yes",
+    "answer_type": "contains",
+    "aliases": [
+      "да",
+      "是",
+      "yes"
+    ],
+    "license": "project-authored or generated; no paid API"
+  }
+]

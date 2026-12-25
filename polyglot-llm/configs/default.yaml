@@ -1,0 +1,47 @@
+model:
+  target_id: Qwen/Qwen3-4B
+  cpu_fallback_id: Qwen/Qwen3-0.6B
+  quantization: nf4
+  compute_dtype: bfloat16
+  enable_thinking: false
+  trust_remote_code: true
+
+sampling:
+  temperature: 0.0
+  top_k: 0
+  top_p: 1.0
+  max_new_tokens: 96
+  seed: 42
+
+runtime:
+  device: auto
+  kv_cache: true
+  vram_budget_gb: 8
+  oom_backoff: true
+
+storage:
+  sqlite: results/polyglot.sqlite
+  parquet_dir: results/parquet
+  tokenizer_dir: results/tokenizer
+
+suites:
+  smoke:
+    n_items: 3
+    max_new_tokens: 32
+    experiments: [E00, E02, E09]
+  pilot:
+    n_items: 30
+    max_new_tokens: 64
+  screening:
+    n_items: 100
+    max_new_tokens: 96
+  full:
+    n_items: 800
+    max_new_tokens: 128
+
+profiles:
+  smoke: {minutes: 15, suite: smoke}
+  pilot: {minutes: 60, suite: pilot}
+  overnight: {minutes: 480, suite: screening}
+  weekend: {minutes: 2880, suite: full}
+  research: {minutes: null, suite: full}
