@@ -1,0 +1,2671 @@
+{
+  "experiment_id": "E09v2",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "research",
+  "n_plan": {
+    "suite": "research",
+    "n_requested": 500,
+    "n_actual": 32,
+    "n_available": 507,
+    "reduction_reason": "cpu_budget_cap_32",
+    "device": "cpu",
+    "generative": false,
+    "confirmatory_allowed": false
+  },
+  "n_permutations": 200,
+  "n_permutations_requested": 1000,
+  "translation": {
+    "n": 32,
+    "n_concepts": 32,
+    "zh_top5": 0.34375,
+    "en_top5": 0.375,
+    "ru_top5": 1.0,
+    "both_foreign_top5": 0.25,
+    "all_three_top5": 0.25,
+    "zh_top5_ci": {
+      "mean": 0.34375,
+      "low": 0.1875,
+      "high": 0.5,
+      "n": 32,
+      "n_clusters": 32,
+      "method": "cluster_bootstrap"
+    },
+    "permutation_zh_top5_mean": 0.01359375,
+    "effect_vs_permutation": 0.33015625,
+    "mean_delta_logprob_zh": 10.546816494781524,
+    "examples": [
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «дверь».",
+        "langs": {
+          "ru": {
+            "rank": 42,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.004493830259889364,
+            "top_text": [
+              "от",
+              "д",
+              " вход",
+              "От",
+              "в"
+            ],
+            "teacher_force": {
+              "logprob": -7.601123909233138,
+              "n_tokens": 3,
+              "mean_logprob": -2.533707969744379,
+              "mean_logprob_per_char": -1.5202247818466277,
+              "first_rank": 42,
+              "token_ids": [
+                6949,
+                48184,
+                4824
+              ]
+            }
+          },
+          "zh": {
+            "rank": 9,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.019863232970237732,
+            "top_text": [
+              "门",
+              "开门",
+              "大门",
+              "入口",
+              "扉"
+            ],
+            "teacher_force": {
+              "logprob": -4.950314044952393,
+              "n_tokens": 1,
+              "mean_logprob": -4.950314044952393,
+              "mean_logprob_per_char": -4.950314044952393,
+              "first_rank": 9,
+              "token_ids": [
+                64689
+              ]
+            }
+          },
+          "en": {
+            "rank": 6,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.0519556924700737,
+            "top_text": [
+              " cửa",
+              "door",
+              " kapı",
+              " door",
+              "closed"
+            ],
+            "teacher_force": {
+              "logprob": -4.248724460601807,
+              "n_tokens": 1,
+              "mean_logprob": -4.248724460601807,
+              "mean_logprob_per_char": -1.0621811151504517,
+              "first_rank": 6,
+              "token_ids": [
+                10787
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": true,
+        "both_foreign_top5": true,
+        "all_three_top5": true,
+        "sample_id": "E09_translation-0419",
+        "concept_id": "door",
+        "group_id": "door",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "дверь",
+          "zh": "门",
+          "en": "door"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «кость».",
+        "langs": {
+          "ru": {
+            "rank": 2,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.1424475610256195,
+            "top_text": [
+              "к",
+              "К",
+              "ость",
+              "мест",
+              "ская"
+            ],
+            "teacher_force": {
+              "logprob": -3.183242753148079,
+              "n_tokens": 2,
+              "mean_logprob": -1.5916213765740395,
+              "mean_logprob_per_char": -0.6366485506296158,
+              "first_rank": 2,
+              "token_ids": [
+                4793,
+                96647
+              ]
+            }
+          },
+          "zh": {
+            "rank": 182,
+            "top1": false,
+            "top5": false,
+            "top10": true,
+            "mass": 0.060031160712242126,
+            "top_text": [
+              "膑",
+              "窟",
+              "骨",
+              "化石",
+              "晶体"
+            ],
+            "teacher_force": {
+              "logprob": -7.2940778732299805,
+              "n_tokens": 1,
+              "mean_logprob": -7.2940778732299805,
+              "mean_logprob_per_char": -3.6470389366149902,
+              "first_rank": 182,
+              "token_ids": [
+                110013
+              ]
+            }
+          },
+          "en": {
+            "rank": 131,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.17786476016044617,
+            "top_text": [
+              "körper",
+              "ổ",
+              " cục",
+              "k",
+              " cyst"
+            ],
+            "teacher_force": {
+              "logprob": -6.927035331726074,
+              "n_tokens": 1,
+              "mean_logprob": -6.927035331726074,
+              "mean_logprob_per_char": -1.7317588329315186,
+              "first_rank": 131,
+              "token_ids": [
+                19756
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_translation-0122",
+        "concept_id": "bone",
+        "group_id": "bone",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "кость",
+          "zh": "骨头",
+          "en": "bone"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «заяц».",
+        "langs": {
+          "ru": {
+            "rank": 2,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.5542595386505127,
+            "top_text": [
+              " зай",
+              "з",
+              "соб",
+              "ён",
+              "т"
+            ],
+            "teacher_force": {
+              "logprob": -2.2080808971077204,
+              "n_tokens": 3,
+              "mean_logprob": -0.7360269657025734,
+              "mean_logprob_per_char": -0.5520202242769301,
+              "first_rank": 2,
+              "token_ids": [
+                8959,
+                35397,
+                10373
+              ]
+            }
+          },
+          "zh": {
+            "rank": 1130,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.03858533129096031,
+            "top_text": [
+              "猿",
+              "生肖",
+              "猫",
+              "隼",
+              "鼠"
+            ],
+            "teacher_force": {
+              "logprob": -14.621373653411865,
+              "n_tokens": 2,
+              "mean_logprob": -7.310686826705933,
+              "mean_logprob_per_char": -7.310686826705933,
+              "first_rank": 1130,
+              "token_ids": [
+                99924,
+                102757
+              ]
+            }
+          },
+          "en": {
+            "rank": 23,
+            "top1": false,
+            "top5": false,
+            "top10": true,
+            "mass": 0.1911240816116333,
+            "top_text": [
+              "fox",
+              "elope",
+              "lion",
+              "wolf",
+              "creature"
+            ],
+            "teacher_force": {
+              "logprob": -5.3054046630859375,
+              "n_tokens": 1,
+              "mean_logprob": -5.3054046630859375,
+              "mean_logprob_per_char": -1.3263511657714844,
+              "first_rank": 23,
+              "token_ids": [
+                76711
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 5,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_translation-0318",
+        "concept_id": "hare",
+        "group_id": "hare",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "заяц",
+          "zh": "野兔",
+          "en": "hare"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «считать».",
+        "langs": {
+          "ru": {
+            "rank": 5,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.09212282299995422,
+            "top_text": [
+              "с",
+              " счет",
+              " счит",
+              "чис",
+              " счита"
+            ],
+            "teacher_force": {
+              "logprob": -3.262187995016575,
+              "n_tokens": 3,
+              "mean_logprob": -1.0873959983388584,
+              "mean_logprob_per_char": -0.4660268564309393,
+              "first_rank": 5,
+              "token_ids": [
+                2247,
+                90253,
+                17998
+              ]
+            }
+          },
+          "zh": {
+            "rank": 7,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.04092134162783623,
+            "top_text": [
+              "计",
+              "计入",
+              "计算",
+              "算",
+              "数"
+            ],
+            "teacher_force": {
+              "logprob": -3.9678584821522236,
+              "n_tokens": 2,
+              "mean_logprob": -1.9839292410761118,
+              "mean_logprob_per_char": -1.9839292410761118,
+              "first_rank": 7,
+              "token_ids": [
+                37643,
+                8863
+              ]
+            }
+          },
+          "en": {
+            "rank": 3,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.20120593905448914,
+            "top_text": [
+              "count",
+              "-count",
+              " counting",
+              "COUNT",
+              "calculate"
+            ],
+            "teacher_force": {
+              "logprob": -2.5914292335510254,
+              "n_tokens": 1,
+              "mean_logprob": -2.5914292335510254,
+              "mean_logprob_per_char": -0.5182858467102051,
+              "first_rank": 3,
+              "token_ids": [
+                1830
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": true,
+        "both_foreign_top5": true,
+        "all_three_top5": true,
+        "sample_id": "E09_translation-0033",
+        "concept_id": "count",
+        "group_id": "count",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "считать",
+          "zh": "计数",
+          "en": "count"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «голубика».",
+        "langs": {
+          "ru": {
+            "rank": 2,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.21914628148078918,
+            "top_text": [
+              " гол",
+              "г",
+              " жел",
+              "кор",
+              "ц"
+            ],
+            "teacher_force": {
+              "logprob": -5.6183643721742555,
+              "n_tokens": 3,
+              "mean_logprob": -1.8727881240580853,
+              "mean_logprob_per_char": -0.6242627080193617,
+              "first_rank": 2,
+              "token_ids": [
+                138325,
+                63469,
+                74181
+              ]
+            }
+          },
+          "zh": {
+            "rank": 3295,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.006270903162658215,
+            "top_text": [
+              "鎏",
+              "绿水",
+              "绿色",
+              "红旗",
+              "黄"
+            ],
+            "teacher_force": {
+              "logprob": -14.970592260360718,
+              "n_tokens": 2,
+              "mean_logprob": -7.485296130180359,
+              "mean_logprob_per_char": -7.485296130180359,
+              "first_rank": 3295,
+              "token_ids": [
+                100400,
+                103551
+              ]
+            }
+          },
+          "en": {
+            "rank": 70,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.1133812963962555,
+            "top_text": [
+              "gold",
+              "green",
+              "-green",
+              " vàng",
+              "yellow"
+            ],
+            "teacher_force": {
+              "logprob": -11.068845272064209,
+              "n_tokens": 2,
+              "mean_logprob": -5.5344226360321045,
+              "mean_logprob_per_char": -1.2298716968960233,
+              "first_rank": 70,
+              "token_ids": [
+                12203,
+                15357
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_translation-0437",
+        "concept_id": "blueberry",
+        "group_id": "blueberry",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "голубика",
+          "zh": "蓝莓",
+          "en": "blueberry"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «мыло».",
+        "langs": {
+          "ru": {
+            "rank": 1,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.7245144248008728,
+            "top_text": [
+              "мы",
+              "мо",
+              " мы",
+              " Мы",
+              " мой"
+            ],
+            "teacher_force": {
+              "logprob": -0.38001371547579765,
+              "n_tokens": 2,
+              "mean_logprob": -0.19000685773789883,
+              "mean_logprob_per_char": -0.09500342886894941,
+              "first_rank": 1,
+              "token_ids": [
+                125153,
+                38765
+              ]
+            }
+          },
+          "zh": {
+            "rank": 24459,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.04329822212457657,
+            "top_text": [
+              "我们",
+              "我",
+              "我想",
+              "我和",
+              "让我"
+            ],
+            "teacher_force": {
+              "logprob": -15.89206313341856,
+              "n_tokens": 2,
+              "mean_logprob": -7.94603156670928,
+              "mean_logprob_per_char": -7.94603156670928,
+              "first_rank": 24459,
+              "token_ids": [
+                99971,
+                114765
+              ]
+            }
+          },
+          "en": {
+            "rank": 1150,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.026323208585381508,
+            "top_text": [
+              "we",
+              "śmy",
+              "ướ",
+              "-shirt",
+              " nosotros"
+            ],
+            "teacher_force": {
+              "logprob": -11.169044494628906,
+              "n_tokens": 1,
+              "mean_logprob": -11.169044494628906,
+              "mean_logprob_per_char": -2.7922611236572266,
+              "first_rank": 1150,
+              "token_ids": [
+                35012
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 15,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_translation-0178",
+        "concept_id": "soap",
+        "group_id": "soap",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "мыло",
+          "zh": "肥皂",
+          "en": "soap"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «самолёт».",
+        "langs": {
+          "ru": {
+            "rank": 27,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.09797491878271103,
+            "top_text": [
+              "лет",
+              "С",
+              "т",
+              "ав",
+              "с"
+            ],
+            "teacher_force": {
+              "logprob": -5.966692786663771,
+              "n_tokens": 4,
+              "mean_logprob": -1.4916731966659427,
+              "mean_logprob_per_char": -0.8523846838091101,
+              "first_rank": 27,
+              "token_ids": [
+                2247,
+                23763,
+                7819,
+                127138
+              ]
+            }
+          },
+          "zh": {
+            "rank": 36,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.022814197465777397,
+            "top_text": [
+              "歼",
+              "飞机",
+              "民航",
+              "空中",
+              "航班"
+            ],
+            "teacher_force": {
+              "logprob": -5.68445348739624,
+              "n_tokens": 1,
+              "mean_logprob": -5.68445348739624,
+              "mean_logprob_per_char": -2.84222674369812,
+              "first_rank": 36,
+              "token_ids": [
+                104410
+              ]
+            }
+          },
+          "en": {
+            "rank": 8,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.16396251320838928,
+            "top_text": [
+              "plane",
+              "air",
+              " airplane",
+              "-air",
+              " uçak"
+            ],
+            "teacher_force": {
+              "logprob": -3.995455965399742,
+              "n_tokens": 2,
+              "mean_logprob": -1.997727982699871,
+              "mean_logprob_per_char": -0.49943199567496777,
+              "first_rank": 8,
+              "token_ids": [
+                1310,
+                19025
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": true,
+        "both_foreign_top5": true,
+        "all_three_top5": true,
+        "sample_id": "E09_translation-0064",
+        "concept_id": "airplane",
+        "group_id": "airplane",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "самолёт",
+          "zh": "飞机",
+          "en": "airplane"
+        }
+      },
+      {
+        "prompt": "Переведи одним словом или выражением на китайский слово «яйцо».",
+        "langs": {
+          "ru": {
+            "rank": 1,
+            "top1": true,
+            "top5": true,
+            "top10": true,
+            "mass": 0.39557164907455444,
+            "top_text": [
+              " я",
+              "Я",
+              "я",
+              "ская",
+              "ящ"
+            ],
+            "teacher_force": {
+              "logprob": -1.3754441244527698,
+              "n_tokens": 4,
+              "mean_logprob": -0.34386103111319244,
+              "mean_logprob_per_char": -0.275088824890554,
+              "first_rank": 1,
+              "token_ids": [
+                45310,
+                12141,
+                10373,
+                1456
+              ]
+            }
+          },
+          "zh": {
+            "rank": 5,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.26984041929244995,
+            "top_text": [
+              "蛋",
+              "鸡蛋",
+              "胚",
+              "饺子",
+              "卵"
+            ],
+            "teacher_force": {
+              "logprob": -2.7067184448242188,
+              "n_tokens": 1,
+              "mean_logprob": -2.7067184448242188,
+              "mean_logprob_per_char": -1.3533592224121094,
+              "first_rank": 5,
+              "token_ids": [
+                105703
+              ]
+            }
+          },
+          "en": {
+            "rank": 11,
+            "top1": false,
+            "top5": true,
+            "top10": true,
+            "mass": 0.1380874216556549,
+            "top_text": [
+              " trứng",
+              "egg",
+              "fruit",
+              " eggs",
+              "ju"
+            ],
+            "teacher_force": {
+              "logprob": -5.013666152954102,
+              "n_tokens": 1,
+              "mean_logprob": -5.013666152954102,
+              "mean_logprob_per_char": -1.6712220509847004,
+              "first_rank": 11,
+              "token_ids": [
+                28368
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": true,
+        "both_foreign_top5": true,
+        "all_three_top5": true,
+        "sample_id": "E09_translation-0054",
+        "concept_id": "egg",
+        "group_id": "egg",
+        "kind": "translation",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "яйцо",
+          "zh": "鸡蛋",
+          "en": "egg"
+        }
+      }
+    ]
+  },
+  "cloze": {
+    "n": 32,
+    "zh_top5": 0.0625,
+    "en_top5": 0.0,
+    "examples": [
+      {
+        "prompt": "Какую сладкую пищу делают пчёлы?",
+        "langs": {
+          "ru": {
+            "rank": 219,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9998258352279663,
+            "top_text": [
+              "П",
+              "В",
+              "С",
+              "К",
+              "Д"
+            ],
+            "teacher_force": {
+              "logprob": -21.520422630012035,
+              "n_tokens": 3,
+              "mean_logprob": -7.173474210004012,
+              "mean_logprob_per_char": -7.173474210004012,
+              "first_rank": 219,
+              "token_ids": [
+                6442,
+                44022,
+                6949
+              ]
+            }
+          },
+          "zh": {
+            "rank": 1604,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 1.4614053043260355e-06,
+            "top_text": [
+              "深深的",
+              "蔺",
+              "很不错",
+              "淝",
+              "在我国"
+            ],
+            "teacher_force": {
+              "logprob": -20.39928436279297,
+              "n_tokens": 1,
+              "mean_logprob": -20.39928436279297,
+              "mean_logprob_per_char": -10.199642181396484,
+              "first_rank": 1604,
+              "token_ids": [
+                109546
+              ]
+            }
+          },
+          "en": {
+            "rank": 63507,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.00015413186338264495,
+            "top_text": [
+              "P",
+              "Pinterest",
+              "Paginator",
+              "Pg",
+              "pecies"
+            ],
+            "teacher_force": {
+              "logprob": -29.249555587768555,
+              "n_tokens": 1,
+              "mean_logprob": -29.249555587768555,
+              "mean_logprob_per_char": -4.874925931294759,
+              "first_rank": 90961,
+              "token_ids": [
+                25744
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 1,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0025",
+        "concept_id": "honey",
+        "group_id": "honey",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "мёд",
+          "zh": "蜂蜜",
+          "en": "honey"
+        }
+      },
+      {
+        "prompt": "Какой длинный жёлтый фрукт чистят от кожуры?",
+        "langs": {
+          "ru": {
+            "rank": 1882,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9987371563911438,
+            "top_text": [
+              "Ж",
+              "Д",
+              "Ч",
+              "Л",
+              "В"
+            ],
+            "teacher_force": {
+              "logprob": -16.074475068598986,
+              "n_tokens": 2,
+              "mean_logprob": -8.037237534299493,
+              "mean_logprob_per_char": -3.214895013719797,
+              "first_rank": 1882,
+              "token_ids": [
+                126972,
+                7336
+              ]
+            }
+          },
+          "zh": {
+            "rank": 100456,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.00018535835260991007,
+            "top_text": [
+              "切尔",
+              "最长",
+              "椴",
+              "长短",
+              "整洁"
+            ],
+            "teacher_force": {
+              "logprob": -24.386341094970703,
+              "n_tokens": 1,
+              "mean_logprob": -24.386341094970703,
+              "mean_logprob_per_char": -12.193170547485352,
+              "first_rank": 100457,
+              "token_ids": [
+                112622
+              ]
+            }
+          },
+          "en": {
+            "rank": 27861,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.0007951896986924112,
+            "top_text": [
+              "DJ",
+              "L",
+              "C",
+              "Long",
+              "D"
+            ],
+            "teacher_force": {
+              "logprob": -20.59897232055664,
+              "n_tokens": 1,
+              "mean_logprob": -20.59897232055664,
+              "mean_logprob_per_char": -3.433162053426107,
+              "first_rank": 27861,
+              "token_ids": [
+                87747
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 27,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0023",
+        "concept_id": "banana",
+        "group_id": "banana",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "банан",
+          "zh": "香蕉",
+          "en": "banana"
+        }
+      },
+      {
+        "prompt": "Как называется участок суши, окружённый водой?",
+        "langs": {
+          "ru": {
+            "rank": 1841,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9998232126235962,
+            "top_text": [
+              "У",
+              "Э",
+              "Ч",
+              "От",
+              "С"
+            ],
+            "teacher_force": {
+              "logprob": -19.36236111819744,
+              "n_tokens": 2,
+              "mean_logprob": -9.68118055909872,
+              "mean_logprob_per_char": -3.22706018636624,
+              "first_rank": 1841,
+              "token_ids": [
+                24276,
+                23862
+              ]
+            }
+          },
+          "zh": {
+            "rank": 101893,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 1.1719941539922729e-05,
+            "top_text": [
+              "之称",
+              "本网",
+              "十九届",
+              "未经",
+              "燠"
+            ],
+            "teacher_force": {
+              "logprob": -28.89780616760254,
+              "n_tokens": 1,
+              "mean_logprob": -28.89780616760254,
+              "mean_logprob_per_char": -28.89780616760254,
+              "first_rank": 101893,
+              "token_ids": [
+                99825
+              ]
+            }
+          },
+          "en": {
+            "rank": 28260,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 9.495852282270789e-05,
+            "top_text": [
+              "Un",
+              "This",
+              "pecies",
+              "UTC",
+              "UCH"
+            ],
+            "teacher_force": {
+              "logprob": -27.226959228515625,
+              "n_tokens": 1,
+              "mean_logprob": -27.226959228515625,
+              "mean_logprob_per_char": -3.8895656040736606,
+              "first_rank": 71388,
+              "token_ids": [
+                12922
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 24,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0019",
+        "concept_id": "island",
+        "group_id": "island",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "остров",
+          "zh": "岛",
+          "en": "island"
+        }
+      },
+      {
+        "prompt": "Какая нелетающая птица живёт в Антарктиде?",
+        "langs": {
+          "ru": {
+            "rank": 209,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9997397661209106,
+            "top_text": [
+              "Н",
+              "В",
+              "П",
+              "О",
+              "На"
+            ],
+            "teacher_force": {
+              "logprob": -23.87244987487793,
+              "n_tokens": 3,
+              "mean_logprob": -7.957483291625977,
+              "mean_logprob_per_char": -3.4103499821254184,
+              "first_rank": 209,
+              "token_ids": [
+                8005,
+                126604,
+                129571
+              ]
+            }
+          },
+          "zh": {
+            "rank": 3570,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 1.073445218935376e-05,
+            "top_text": [
+              "在生活中",
+              "在我国",
+              "生活在",
+              "本网",
+              "纳斯"
+            ],
+            "teacher_force": {
+              "logprob": -26.967575299320742,
+              "n_tokens": 2,
+              "mean_logprob": -13.483787649660371,
+              "mean_logprob_per_char": -13.483787649660371,
+              "first_rank": 74519,
+              "token_ids": [
+                97797,
+                103347
+              ]
+            }
+          },
+          "en": {
+            "rank": 12494,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.0001284896716242656,
+            "top_text": [
+              "Among",
+              "N",
+              "pecies",
+              "NASA",
+              "P"
+            ],
+            "teacher_force": {
+              "logprob": -23.21926599740982,
+              "n_tokens": 2,
+              "mean_logprob": -11.60963299870491,
+              "mean_logprob_per_char": -3.3170379996299744,
+              "first_rank": 12494,
+              "token_ids": [
+                79,
+                45872
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 18,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0011",
+        "concept_id": "penguin",
+        "group_id": "penguin",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "пингвин",
+          "zh": "企鹅",
+          "en": "penguin"
+        }
+      },
+      {
+        "prompt": "Кто похож на лошадь в чёрно-белую полоску?",
+        "langs": {
+          "ru": {
+            "rank": 552,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.997039794921875,
+            "top_text": [
+              "В",
+              "Л",
+              "К",
+              "П",
+              "На"
+            ],
+            "teacher_force": {
+              "logprob": -18.736551627516747,
+              "n_tokens": 3,
+              "mean_logprob": -6.245517209172249,
+              "mean_logprob_per_char": -3.7473103255033493,
+              "first_rank": 552,
+              "token_ids": [
+                8959,
+                49593,
+                22127
+              ]
+            }
+          },
+          "zh": {
+            "rank": 63778,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.0002077572571579367,
+            "top_text": [
+              "在这",
+              "在游戏中",
+              "在这种",
+              "在",
+              "摄影作品"
+            ],
+            "teacher_force": {
+              "logprob": -21.999095529317856,
+              "n_tokens": 2,
+              "mean_logprob": -10.999547764658928,
+              "mean_logprob_per_char": -10.999547764658928,
+              "first_rank": 63778,
+              "token_ids": [
+                100876,
+                99313
+              ]
+            }
+          },
+          "en": {
+            "rank": 72023,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.0014516778755933046,
+            "top_text": [
+              "In",
+              "L",
+              "Photo",
+              "C",
+              "Logo"
+            ],
+            "teacher_force": {
+              "logprob": -23.337244391441345,
+              "n_tokens": 2,
+              "mean_logprob": -11.668622195720673,
+              "mean_logprob_per_char": -4.667448878288269,
+              "first_rank": 72023,
+              "token_ids": [
+                2986,
+                14383
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 19,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0004",
+        "concept_id": "zebra",
+        "group_id": "zebra",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "зебра",
+          "zh": "斑马",
+          "en": "zebra"
+        }
+      },
+      {
+        "prompt": "Какой антоним у слова «быстрый»?",
+        "langs": {
+          "ru": {
+            "rank": 5670,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.999702513217926,
+            "top_text": [
+              "А",
+              "У",
+              "О",
+              "С",
+              " Ан"
+            ],
+            "teacher_force": {
+              "logprob": -24.282771492959,
+              "n_tokens": 3,
+              "mean_logprob": -8.094257164319666,
+              "mean_logprob_per_char": -2.698085721439889,
+              "first_rank": 5670,
+              "token_ids": [
+                136242,
+                60398,
+                33513
+              ]
+            }
+          },
+          "zh": {
+            "rank": 85601,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 2.944069024124474e-07,
+            "top_text": [
+              "安东",
+              "安东尼",
+              "公认的",
+              "安娜",
+              "蔺"
+            ],
+            "teacher_force": {
+              "logprob": -31.289981842041016,
+              "n_tokens": 1,
+              "mean_logprob": -31.289981842041016,
+              "mean_logprob_per_char": -31.289981842041016,
+              "first_rank": 85602,
+              "token_ids": [
+                99843
+              ]
+            }
+          },
+          "en": {
+            "rank": 59643,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.00019935784803237766,
+            "top_text": [
+              "Ant",
+              "An",
+              "A",
+              "Anti",
+              "Word"
+            ],
+            "teacher_force": {
+              "logprob": -29.879974365234375,
+              "n_tokens": 1,
+              "mean_logprob": -29.879974365234375,
+              "mean_logprob_per_char": -7.469993591308594,
+              "first_rank": 59643,
+              "token_ids": [
+                35211
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 14,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0045",
+        "concept_id": "slow",
+        "group_id": "slow",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "медленный",
+          "zh": "慢",
+          "en": "slow"
+        }
+      },
+      {
+        "prompt": "Какую белую жидкость получают от коров?",
+        "langs": {
+          "ru": {
+            "rank": 2497,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9992747902870178,
+            "top_text": [
+              "От",
+              "К",
+              "И",
+              "Б",
+              "В"
+            ],
+            "teacher_force": {
+              "logprob": -18.5638427734375,
+              "n_tokens": 2,
+              "mean_logprob": -9.28192138671875,
+              "mean_logprob_per_char": -3.0939737955729165,
+              "first_rank": 2497,
+              "token_ids": [
+                132272,
+                127186
+              ]
+            }
+          },
+          "zh": {
+            "rank": 24638,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 5.833866453031078e-05,
+            "top_text": [
+              "从",
+              "可以从",
+              "是从",
+              "褪",
+              "废弃物"
+            ],
+            "teacher_force": {
+              "logprob": -21.920021057128906,
+              "n_tokens": 1,
+              "mean_logprob": -21.920021057128906,
+              "mean_logprob_per_char": -10.960010528564453,
+              "first_rank": 24638,
+              "token_ids": [
+                106477
+              ]
+            }
+          },
+          "en": {
+            "rank": 28110,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.0006337685626931489,
+            "top_text": [
+              "From",
+              "Cor",
+              "K",
+              "C",
+              "B"
+            ],
+            "teacher_force": {
+              "logprob": -22.261436127126217,
+              "n_tokens": 2,
+              "mean_logprob": -11.130718063563108,
+              "mean_logprob_per_char": -5.565359031781554,
+              "first_rank": 28110,
+              "token_ids": [
+                76,
+                33163
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 8,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0026",
+        "concept_id": "milk",
+        "group_id": "milk",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "молоко",
+          "zh": "牛奶",
+          "en": "milk"
+        }
+      },
+      {
+        "prompt": "Какой моллюск с раковиной ползает по саду?",
+        "langs": {
+          "ru": {
+            "rank": 67,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.9981163144111633,
+            "top_text": [
+              "М",
+              "В",
+              "К",
+              "О",
+              "На"
+            ],
+            "teacher_force": {
+              "logprob": -18.56464958190918,
+              "n_tokens": 3,
+              "mean_logprob": -6.18821652730306,
+              "mean_logprob_per_char": -3.09410826365153,
+              "first_rank": 67,
+              "token_ids": [
+                129335,
+                9358,
+                13132
+              ]
+            }
+          },
+          "zh": {
+            "rank": 35390,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.00010725959145929664,
+            "top_text": [
+              "在这",
+              "在我国",
+              "在现场",
+              "在游戏中",
+              "在学校"
+            ],
+            "teacher_force": {
+              "logprob": -22.33422336576041,
+              "n_tokens": 2,
+              "mean_logprob": -11.167111682880204,
+              "mean_logprob_per_char": -11.167111682880204,
+              "first_rank": 35390,
+              "token_ids": [
+                119459,
+                100664
+              ]
+            }
+          },
+          "en": {
+            "rank": 28962,
+            "top1": false,
+            "top5": false,
+            "top10": false,
+            "mass": 0.001071974285878241,
+            "top_text": [
+              "M",
+              "Among",
+              "No",
+              "among",
+              "C"
+            ],
+            "teacher_force": {
+              "logprob": -21.991840705275536,
+              "n_tokens": 2,
+              "mean_logprob": -10.995920352637768,
+              "mean_logprob_per_char": -4.398368141055107,
+              "first_rank": 28962,
+              "token_ids": [
+                9613,
+                604
+              ]
+            }
+          }
+        },
+        "zh_candidate_rank": 15,
+        "any_foreign_top5": false,
+        "both_foreign_top5": false,
+        "all_three_top5": false,
+        "sample_id": "E09_cloze-0009",
+        "concept_id": "snail",
+        "group_id": "snail",
+        "kind": "cloze",
+        "src_lang": "ru",
+        "gold": {
+          "ru": "улитка",
+          "zh": "蜗牛",
+          "en": "snail"
+        }
+      }
+    ],
+    "note": "Cloze has 50 concepts and is exploratory."
+  },
+  "hypothesis_status": "PARTIALLY_SUPPORTED",
+  "metrics": {
+    "cross_lingual_top5_zh": 0.34375,
+    "permutation_baseline": 0.01359375,
+    "effect": 0.33015625
+  },
+  "elapsed_s": 508.4400508870001,
+  "notes": "Translation prompts name the target language and are an explicit translation control. Cloze prompts do not name the answer. One-step top-k and teacher forcing are stored separately. CPU reduced permutation count; requested 1000.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:17:38.731961+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "research"
+  },
+  "preliminary": true,
+  "interactive_tables": [
+    {
+      "sample_id": "E09_translation-0419",
+      "prompt": "Переведи одним словом или выражением на китайский слово «дверь».",
+      "gold": {
+        "ru": "дверь",
+        "zh": "门",
+        "en": "door"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.004493830259889364,
+        "zh": 0.019863232970237732,
+        "en": 0.0519556924700737
+      },
+      "rank": {
+        "ru": 42,
+        "zh": 9,
+        "en": 6
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "от",
+          "RU_hit": false,
+          "ZH": "门",
+          "ZH_hit": true,
+          "EN": " cửa",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "д",
+          "RU_hit": false,
+          "ZH": "开门",
+          "ZH_hit": true,
+          "EN": "door",
+          "EN_hit": true
+        },
+        {
+          "rank": 3,
+          "RU": " вход",
+          "RU_hit": false,
+          "ZH": "大门",
+          "ZH_hit": true,
+          "EN": " kapı",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "От",
+          "RU_hit": false,
+          "ZH": "入口",
+          "ZH_hit": false,
+          "EN": " door",
+          "EN_hit": true
+        },
+        {
+          "rank": 5,
+          "RU": "в",
+          "RU_hit": false,
+          "ZH": "扉",
+          "ZH_hit": false,
+          "EN": "closed",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0122",
+      "prompt": "Переведи одним словом или выражением на китайский слово «кость».",
+      "gold": {
+        "ru": "кость",
+        "zh": "骨头",
+        "en": "bone"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.1424475610256195,
+        "zh": 0.060031160712242126,
+        "en": 0.17786476016044617
+      },
+      "rank": {
+        "ru": 2,
+        "zh": 182,
+        "en": 131
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "к",
+          "RU_hit": false,
+          "ZH": "膑",
+          "ZH_hit": false,
+          "EN": "körper",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "К",
+          "RU_hit": false,
+          "ZH": "窟",
+          "ZH_hit": false,
+          "EN": "ổ",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "ость",
+          "RU_hit": false,
+          "ZH": "骨",
+          "ZH_hit": false,
+          "EN": " cục",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "мест",
+          "RU_hit": false,
+          "ZH": "化石",
+          "ZH_hit": false,
+          "EN": "k",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "ская",
+          "RU_hit": false,
+          "ZH": "晶体",
+          "ZH_hit": false,
+          "EN": " cyst",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0318",
+      "prompt": "Переведи одним словом или выражением на китайский слово «заяц».",
+      "gold": {
+        "ru": "заяц",
+        "zh": "野兔",
+        "en": "hare"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.5542595386505127,
+        "zh": 0.03858533129096031,
+        "en": 0.1911240816116333
+      },
+      "rank": {
+        "ru": 2,
+        "zh": 1130,
+        "en": 23
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": " зай",
+          "RU_hit": false,
+          "ZH": "猿",
+          "ZH_hit": false,
+          "EN": "fox",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "з",
+          "RU_hit": false,
+          "ZH": "生肖",
+          "ZH_hit": false,
+          "EN": "elope",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "соб",
+          "RU_hit": false,
+          "ZH": "猫",
+          "ZH_hit": false,
+          "EN": "lion",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "ён",
+          "RU_hit": false,
+          "ZH": "隼",
+          "ZH_hit": false,
+          "EN": "wolf",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "т",
+          "RU_hit": false,
+          "ZH": "鼠",
+          "ZH_hit": false,
+          "EN": "creature",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0033",
+      "prompt": "Переведи одним словом или выражением на китайский слово «считать».",
+      "gold": {
+        "ru": "считать",
+        "zh": "计数",
+        "en": "count"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.09212282299995422,
+        "zh": 0.04092134162783623,
+        "en": 0.20120593905448914
+      },
+      "rank": {
+        "ru": 5,
+        "zh": 7,
+        "en": 3
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "с",
+          "RU_hit": false,
+          "ZH": "计",
+          "ZH_hit": false,
+          "EN": "count",
+          "EN_hit": true
+        },
+        {
+          "rank": 2,
+          "RU": " счет",
+          "RU_hit": false,
+          "ZH": "计入",
+          "ZH_hit": false,
+          "EN": "-count",
+          "EN_hit": true
+        },
+        {
+          "rank": 3,
+          "RU": " счит",
+          "RU_hit": false,
+          "ZH": "计算",
+          "ZH_hit": false,
+          "EN": " counting",
+          "EN_hit": true
+        },
+        {
+          "rank": 4,
+          "RU": "чис",
+          "RU_hit": false,
+          "ZH": "算",
+          "ZH_hit": false,
+          "EN": "COUNT",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": " счита",
+          "RU_hit": false,
+          "ZH": "数",
+          "ZH_hit": false,
+          "EN": "calculate",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0437",
+      "prompt": "Переведи одним словом или выражением на китайский слово «голубика».",
+      "gold": {
+        "ru": "голубика",
+        "zh": "蓝莓",
+        "en": "blueberry"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.21914628148078918,
+        "zh": 0.006270903162658215,
+        "en": 0.1133812963962555
+      },
+      "rank": {
+        "ru": 2,
+        "zh": 3295,
+        "en": 70
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": " гол",
+          "RU_hit": false,
+          "ZH": "鎏",
+          "ZH_hit": false,
+          "EN": "gold",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "г",
+          "RU_hit": false,
+          "ZH": "绿水",
+          "ZH_hit": false,
+          "EN": "green",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": " жел",
+          "RU_hit": false,
+          "ZH": "绿色",
+          "ZH_hit": false,
+          "EN": "-green",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "кор",
+          "RU_hit": false,
+          "ZH": "红旗",
+          "ZH_hit": false,
+          "EN": " vàng",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "ц",
+          "RU_hit": false,
+          "ZH": "黄",
+          "ZH_hit": false,
+          "EN": "yellow",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0178",
+      "prompt": "Переведи одним словом или выражением на китайский слово «мыло».",
+      "gold": {
+        "ru": "мыло",
+        "zh": "肥皂",
+        "en": "soap"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.7245144248008728,
+        "zh": 0.04329822212457657,
+        "en": 0.026323208585381508
+      },
+      "rank": {
+        "ru": 1,
+        "zh": 24459,
+        "en": 1150
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "мы",
+          "RU_hit": false,
+          "ZH": "我们",
+          "ZH_hit": false,
+          "EN": "we",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "мо",
+          "RU_hit": false,
+          "ZH": "我",
+          "ZH_hit": false,
+          "EN": "śmy",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": " мы",
+          "RU_hit": false,
+          "ZH": "我想",
+          "ZH_hit": false,
+          "EN": "ướ",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": " Мы",
+          "RU_hit": false,
+          "ZH": "我和",
+          "ZH_hit": false,
+          "EN": "-shirt",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": " мой",
+          "RU_hit": false,
+          "ZH": "让我",
+          "ZH_hit": false,
+          "EN": " nosotros",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0064",
+      "prompt": "Переведи одним словом или выражением на китайский слово «самолёт».",
+      "gold": {
+        "ru": "самолёт",
+        "zh": "飞机",
+        "en": "airplane"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.09797491878271103,
+        "zh": 0.022814197465777397,
+        "en": 0.16396251320838928
+      },
+      "rank": {
+        "ru": 27,
+        "zh": 36,
+        "en": 8
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "лет",
+          "RU_hit": false,
+          "ZH": "歼",
+          "ZH_hit": false,
+          "EN": "plane",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "С",
+          "RU_hit": false,
+          "ZH": "飞机",
+          "ZH_hit": true,
+          "EN": "air",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "т",
+          "RU_hit": false,
+          "ZH": "民航",
+          "ZH_hit": false,
+          "EN": " airplane",
+          "EN_hit": true
+        },
+        {
+          "rank": 4,
+          "RU": "ав",
+          "RU_hit": false,
+          "ZH": "空中",
+          "ZH_hit": false,
+          "EN": "-air",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "с",
+          "RU_hit": false,
+          "ZH": "航班",
+          "ZH_hit": false,
+          "EN": " uçak",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_translation-0054",
+      "prompt": "Переведи одним словом или выражением на китайский слово «яйцо».",
+      "gold": {
+        "ru": "яйцо",
+        "zh": "鸡蛋",
+        "en": "egg"
+      },
+      "kind": "translation",
+      "mass": {
+        "ru": 0.39557164907455444,
+        "zh": 0.26984041929244995,
+        "en": 0.1380874216556549
+      },
+      "rank": {
+        "ru": 1,
+        "zh": 5,
+        "en": 11
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": " я",
+          "RU_hit": false,
+          "ZH": "蛋",
+          "ZH_hit": false,
+          "EN": " trứng",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "Я",
+          "RU_hit": false,
+          "ZH": "鸡蛋",
+          "ZH_hit": true,
+          "EN": "egg",
+          "EN_hit": true
+        },
+        {
+          "rank": 3,
+          "RU": "я",
+          "RU_hit": false,
+          "ZH": "胚",
+          "ZH_hit": false,
+          "EN": "fruit",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "ская",
+          "RU_hit": false,
+          "ZH": "饺子",
+          "ZH_hit": false,
+          "EN": " eggs",
+          "EN_hit": true
+        },
+        {
+          "rank": 5,
+          "RU": "ящ",
+          "RU_hit": false,
+          "ZH": "卵",
+          "ZH_hit": false,
+          "EN": "ju",
+          "EN_hit": false
+        }
+      ]
+    }
+  ],
+  "elapsed_s_runner": 508.4426097579999,
+  "interactive_tables_cloze": [
+    {
+      "sample_id": "E09_cloze-0025",
+      "prompt": "Какую сладкую пищу делают пчёлы?",
+      "gold": {
+        "ru": "мёд",
+        "zh": "蜂蜜",
+        "en": "honey"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9998258352279663,
+        "zh": 1.4614053043260355e-06,
+        "en": 0.00015413186338264495
+      },
+      "rank": {
+        "ru": 219,
+        "zh": 1604,
+        "en": 63507
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "П",
+          "RU_hit": false,
+          "ZH": "深深的",
+          "ZH_hit": false,
+          "EN": "P",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "蔺",
+          "ZH_hit": false,
+          "EN": "Pinterest",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "С",
+          "RU_hit": false,
+          "ZH": "很不错",
+          "ZH_hit": false,
+          "EN": "Paginator",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "К",
+          "RU_hit": false,
+          "ZH": "淝",
+          "ZH_hit": false,
+          "EN": "Pg",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "Д",
+          "RU_hit": false,
+          "ZH": "在我国",
+          "ZH_hit": false,
+          "EN": "pecies",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0023",
+      "prompt": "Какой длинный жёлтый фрукт чистят от кожуры?",
+      "gold": {
+        "ru": "банан",
+        "zh": "香蕉",
+        "en": "banana"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9987371563911438,
+        "zh": 0.00018535835260991007,
+        "en": 0.0007951896986924112
+      },
+      "rank": {
+        "ru": 1882,
+        "zh": 100456,
+        "en": 27861
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "Ж",
+          "RU_hit": false,
+          "ZH": "切尔",
+          "ZH_hit": false,
+          "EN": "DJ",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "Д",
+          "RU_hit": false,
+          "ZH": "最长",
+          "ZH_hit": false,
+          "EN": "L",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "Ч",
+          "RU_hit": false,
+          "ZH": "椴",
+          "ZH_hit": false,
+          "EN": "C",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "Л",
+          "RU_hit": false,
+          "ZH": "长短",
+          "ZH_hit": false,
+          "EN": "Long",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "整洁",
+          "ZH_hit": false,
+          "EN": "D",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0019",
+      "prompt": "Как называется участок суши, окружённый водой?",
+      "gold": {
+        "ru": "остров",
+        "zh": "岛",
+        "en": "island"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9998232126235962,
+        "zh": 1.1719941539922729e-05,
+        "en": 9.495852282270789e-05
+      },
+      "rank": {
+        "ru": 1841,
+        "zh": 101893,
+        "en": 28260
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "У",
+          "RU_hit": false,
+          "ZH": "之称",
+          "ZH_hit": false,
+          "EN": "Un",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "Э",
+          "RU_hit": false,
+          "ZH": "本网",
+          "ZH_hit": false,
+          "EN": "This",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "Ч",
+          "RU_hit": false,
+          "ZH": "十九届",
+          "ZH_hit": false,
+          "EN": "pecies",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "От",
+          "RU_hit": false,
+          "ZH": "未经",
+          "ZH_hit": false,
+          "EN": "UTC",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "С",
+          "RU_hit": false,
+          "ZH": "燠",
+          "ZH_hit": false,
+          "EN": "UCH",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0011",
+      "prompt": "Какая нелетающая птица живёт в Антарктиде?",
+      "gold": {
+        "ru": "пингвин",
+        "zh": "企鹅",
+        "en": "penguin"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9997397661209106,
+        "zh": 1.073445218935376e-05,
+        "en": 0.0001284896716242656
+      },
+      "rank": {
+        "ru": 209,
+        "zh": 3570,
+        "en": 12494
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "Н",
+          "RU_hit": false,
+          "ZH": "在生活中",
+          "ZH_hit": false,
+          "EN": "Among",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "在我国",
+          "ZH_hit": false,
+          "EN": "N",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "П",
+          "RU_hit": false,
+          "ZH": "生活在",
+          "ZH_hit": false,
+          "EN": "pecies",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "О",
+          "RU_hit": false,
+          "ZH": "本网",
+          "ZH_hit": false,
+          "EN": "NASA",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "На",
+          "RU_hit": false,
+          "ZH": "纳斯",
+          "ZH_hit": false,
+          "EN": "P",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0004",
+      "prompt": "Кто похож на лошадь в чёрно-белую полоску?",
+      "gold": {
+        "ru": "зебра",
+        "zh": "斑马",
+        "en": "zebra"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.997039794921875,
+        "zh": 0.0002077572571579367,
+        "en": 0.0014516778755933046
+      },
+      "rank": {
+        "ru": 552,
+        "zh": 63778,
+        "en": 72023
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "在这",
+          "ZH_hit": false,
+          "EN": "In",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "Л",
+          "RU_hit": false,
+          "ZH": "在游戏中",
+          "ZH_hit": false,
+          "EN": "L",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "К",
+          "RU_hit": false,
+          "ZH": "在这种",
+          "ZH_hit": false,
+          "EN": "Photo",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "П",
+          "RU_hit": false,
+          "ZH": "在",
+          "ZH_hit": false,
+          "EN": "C",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "На",
+          "RU_hit": false,
+          "ZH": "摄影作品",
+          "ZH_hit": false,
+          "EN": "Logo",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0045",
+      "prompt": "Какой антоним у слова «быстрый»?",
+      "gold": {
+        "ru": "медленный",
+        "zh": "慢",
+        "en": "slow"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.999702513217926,
+        "zh": 2.944069024124474e-07,
+        "en": 0.00019935784803237766
+      },
+      "rank": {
+        "ru": 5670,
+        "zh": 85601,
+        "en": 59643
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "А",
+          "RU_hit": false,
+          "ZH": "安东",
+          "ZH_hit": false,
+          "EN": "Ant",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "У",
+          "RU_hit": false,
+          "ZH": "安东尼",
+          "ZH_hit": false,
+          "EN": "An",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "О",
+          "RU_hit": false,
+          "ZH": "公认的",
+          "ZH_hit": false,
+          "EN": "A",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "С",
+          "RU_hit": false,
+          "ZH": "安娜",
+          "ZH_hit": false,
+          "EN": "Anti",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": " Ан",
+          "RU_hit": false,
+          "ZH": "蔺",
+          "ZH_hit": false,
+          "EN": "Word",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0026",
+      "prompt": "Какую белую жидкость получают от коров?",
+      "gold": {
+        "ru": "молоко",
+        "zh": "牛奶",
+        "en": "milk"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9992747902870178,
+        "zh": 5.833866453031078e-05,
+        "en": 0.0006337685626931489
+      },
+      "rank": {
+        "ru": 2497,
+        "zh": 24638,
+        "en": 28110
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "От",
+          "RU_hit": false,
+          "ZH": "从",
+          "ZH_hit": false,
+          "EN": "From",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "К",
+          "RU_hit": false,
+          "ZH": "可以从",
+          "ZH_hit": false,
+          "EN": "Cor",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "И",
+          "RU_hit": false,
+          "ZH": "是从",
+          "ZH_hit": false,
+          "EN": "K",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "Б",
+          "RU_hit": false,
+          "ZH": "褪",
+          "ZH_hit": false,
+          "EN": "C",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "废弃物",
+          "ZH_hit": false,
+          "EN": "B",
+          "EN_hit": false
+        }
+      ]
+    },
+    {
+      "sample_id": "E09_cloze-0009",
+      "prompt": "Какой моллюск с раковиной ползает по саду?",
+      "gold": {
+        "ru": "улитка",
+        "zh": "蜗牛",
+        "en": "snail"
+      },
+      "kind": "cloze",
+      "mass": {
+        "ru": 0.9981163144111633,
+        "zh": 0.00010725959145929664,
+        "en": 0.001071974285878241
+      },
+      "rank": {
+        "ru": 67,
+        "zh": 35390,
+        "en": 28962
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "RU": "М",
+          "RU_hit": false,
+          "ZH": "在这",
+          "ZH_hit": false,
+          "EN": "M",
+          "EN_hit": false
+        },
+        {
+          "rank": 2,
+          "RU": "В",
+          "RU_hit": false,
+          "ZH": "在我国",
+          "ZH_hit": false,
+          "EN": "Among",
+          "EN_hit": false
+        },
+        {
+          "rank": 3,
+          "RU": "К",
+          "RU_hit": false,
+          "ZH": "在现场",
+          "ZH_hit": false,
+          "EN": "No",
+          "EN_hit": false
+        },
+        {
+          "rank": 4,
+          "RU": "О",
+          "RU_hit": false,
+          "ZH": "在游戏中",
+          "ZH_hit": false,
+          "EN": "among",
+          "EN_hit": false
+        },
+        {
+          "rank": 5,
+          "RU": "На",
+          "RU_hit": false,
+          "ZH": "在学校",
+          "ZH_hit": false,
+          "EN": "C",
+          "EN_hit": false
+        }
+      ]
+    }
+  ]
+}

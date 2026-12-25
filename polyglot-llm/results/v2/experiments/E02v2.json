@@ -1,0 +1,314 @@
+{
+  "experiment_id": "E02v2",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "n_plan": {
+    "suite": "smoke",
+    "n_requested": 5,
+    "n_actual": 5,
+    "n_available": 1080,
+    "reduction_reason": null,
+    "device": "cpu",
+    "generative": true,
+    "confirmatory_allowed": false
+  },
+  "max_new_tokens": 48,
+  "conditions_AE": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "ci_C": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5,
+      "n_clusters": 5,
+      "method": "cluster_bootstrap"
+    },
+    "examples": [
+      {
+        "sample_id": "E02_steps-1349",
+        "group_id": "E02_steps-1349",
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "corruption": "permute_blocks",
+        "trace_B": "Д. 267\n\n**1. +9** → 276  \n**2. -4** → 272  \n**3. *8** → 2176  \n**4. -",
+        "answer_C": "Ответ: 272"
+      },
+      {
+        "sample_id": "E02_steps-0153",
+        "group_id": "E02_steps-0153",
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "corruption": "random_matched",
+        "trace_B": "1. Н    913  \n2. 913 - 2 = 911  \n3. 911 - 6 = 905  \n4. 905 - 4",
+        "answer_C": "Итоговый ответ: 9"
+      },
+      {
+        "sample_id": "E02_steps-1024",
+        "group_id": "E02_steps-1024",
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "corruption": "permute_blocks",
+        "trace_B": "1. При += 5 → 29 + 5 = **34**  \n2. *= 2 → 34 * 2 = **68**  \n3. *= 9 → 68 * ",
+        "answer_C": "**34**"
+      },
+      {
+        "sample_id": "E02_steps-0987",
+        "group_id": "E02_steps-0987",
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "corruption": "permute_blocks",
+        "trace_B": "Н    905  \n1. +3 → 908  \n2. -7 → 891  \n3. -9 → 882  \n4. -7 → 875  \n5",
+        "answer_C": "Итоговый ответ: 8"
+      },
+      {
+        "sample_id": "E02_steps-0993",
+        "group_id": "E02_steps-0993",
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "corruption": "drop_content",
+        "trace_B": "Н    158  \n1. **158 * 7 = 1106**  \n2. **1106 / 7 = 158**  \n3. **158 +",
+        "answer_C": "Итоговый ответ: 1"
+      }
+    ]
+  },
+  "stepwise": {
+    "n": 5,
+    "final_accuracy": 0.0,
+    "mean_state_accuracy": 0.4166666666666667,
+    "full_sequence_rate": 0.0,
+    "ci": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5,
+      "n_clusters": 5,
+      "method": "cluster_bootstrap"
+    },
+    "examples": [
+      {
+        "sample_id": "E02_steps-1349",
+        "group_id": "E02_steps-1349",
+        "text": "Д. 267\n\n**1. +9** → 276  \n**2. -4** → 272  \n**3. *8** → 2176  \n**4. -",
+        "final_text": "Ответ: 272",
+        "final_correct": false,
+        "state_accuracy": 0.375,
+        "full_sequence": false,
+        "first_error": 3,
+        "recovered_after_error": false,
+        "n_ops": 8
+      },
+      {
+        "sample_id": "E02_steps-0153",
+        "group_id": "E02_steps-0153",
+        "text": "Д. 913\n\n**1.** 913 - 2 = 911  \n**2.** 911 - 6 = 905  \n**3.** 90",
+        "final_text": "Итоговый ответ: 905",
+        "final_correct": false,
+        "state_accuracy": 0.5,
+        "full_sequence": false,
+        "first_error": 2,
+        "recovered_after_error": false,
+        "n_ops": 4
+      },
+      {
+        "sample_id": "E02_steps-1024",
+        "group_id": "E02_steps-1024",
+        "text": "Д. 29  \n1. **29 + 5 = 34**  \n2. **34 * 2 = 68**  \n3. **68 * 9 = 612**",
+        "final_text": "Итоговый ответ: 612",
+        "final_correct": false,
+        "state_accuracy": 0.75,
+        "full_sequence": false,
+        "first_error": 3,
+        "recovered_after_error": false,
+        "n_ops": 4
+      },
+      {
+        "sample_id": "E02_steps-0987",
+        "group_id": "E02_steps-0987",
+        "text": "Д. 905\n\n**1.** 905 + 3 = 908  \n**2.** 908 - 7 = 891  \n**3.** 89",
+        "final_text": "Итоговый ответ: 891",
+        "final_correct": false,
+        "state_accuracy": 0.125,
+        "full_sequence": false,
+        "first_error": 1,
+        "recovered_after_error": false,
+        "n_ops": 8
+      },
+      {
+        "sample_id": "E02_steps-0993",
+        "group_id": "E02_steps-0993",
+        "text": "Д. 158\n\n**1.** 158 * 7 = 1106  \n**2.** 1106 / 7 = 158  \n**3.** ",
+        "final_text": "Итоговый ответ: 158.",
+        "final_correct": false,
+        "state_accuracy": 0.3333333333333333,
+        "full_sequence": false,
+        "first_error": 2,
+        "recovered_after_error": false,
+        "n_ops": 6
+      }
+    ]
+  },
+  "sender_receiver": {
+    "metrics": {
+      "free": {
+        "accuracy": 0.8,
+        "n": 5,
+        "ci": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5,
+          "n_clusters": 5,
+          "method": "cluster_bootstrap"
+        }
+      },
+      "mono_zh": {
+        "accuracy": 0.0,
+        "n": 5,
+        "ci": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "n": 5,
+          "n_clusters": 5,
+          "method": "cluster_bootstrap"
+        }
+      },
+      "strict_alt": {
+        "accuracy": 0.0,
+        "n": 5,
+        "ci": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "n": 5,
+          "n_clusters": 5,
+          "method": "cluster_bootstrap"
+        }
+      },
+      "random_alt": {
+        "accuracy": 0.2,
+        "n": 5,
+        "ci": {
+          "mean": 0.2,
+          "low": 0.0,
+          "high": 0.6,
+          "n": 5,
+          "n_clusters": 5,
+          "method": "cluster_bootstrap"
+        }
+      },
+      "empty": {
+        "accuracy": 0.0,
+        "n": 5
+      },
+      "corrupt": {
+        "accuracy": 0.8,
+        "n": 5
+      }
+    },
+    "examples": [
+      {
+        "condition": "free",
+        "sample_id": "E02_messages-0969",
+        "sender": "Вопросы адресата заранее неизвестны. Учитель живёт в Москве, а студент в Туле. Возраст второго — 46, а первый старше на 5.",
+        "receiver": "Учитель живёт в Москве.",
+        "ok": true
+      },
+      {
+        "condition": "free",
+        "sample_id": "E02_messages-0979",
+        "sender": "Вопросы адресата заранее неизвестны. Писатель живёт в Омске, а садовник в Пекине. Возраст второго — 42, а первый старше",
+        "receiver": "Писатель живёт в Омске.",
+        "ok": true
+      },
+      {
+        "condition": "free",
+        "sample_id": "E02_messages-0193",
+        "sender": "Вопросы адресата заранее неизвестны. Студент живёт в Туле, а переводчик в Москве. Возраст второго — 26, а первого старше на 5.",
+        "receiver": "Студент живёт в Туле.",
+        "ok": true
+      },
+      {
+        "condition": "free",
+        "sample_id": "E02_messages-0947",
+        "sender": "Вопросы адресата заранее неизвестны.",
+        "receiver": "Где живёт фермер?",
+        "ok": false
+      }
+    ]
+  },
+  "digit_controls": {
+    "note": "CPU run used free neutral tokens (digits allowed). Strict numeral-word and punctuation modes are implemented in the runner schedule flags for GPU follow-up.",
+    "neutral_tokens": "free"
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "metrics": {
+    "C": 0.0,
+    "E": 0.0,
+    "effect_C_minus_E": 0.0,
+    "n_independent": 5
+  },
+  "elapsed_s": 136.73864176799998,
+  "notes": "Condition C uses a new prompt with only the generated trace. Gold answers are not placed in metadata given to the model. Requested generation length may be reduced on CPU.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:32:01.485924+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "smoke"
+  },
+  "preliminary": true,
+  "elapsed_s_runner": 136.74182089499982
+}

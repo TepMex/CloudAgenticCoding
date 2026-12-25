@@ -1,0 +1,150 @@
+{
+  "v1_experiments": {
+    "E00": {
+      "status": "PARTIALLY_SUPPORTED",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E01": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E02": {
+      "status": "SUPPORTED",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E03": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E04": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E05": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E06": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E07": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E08": {
+      "status": "INCONCLUSIVE",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E09": {
+      "status": "SUPPORTED",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E10": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E11": {
+      "status": "INCONCLUSIVE",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E12": {
+      "status": "INCONCLUSIVE",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E13": {
+      "status": "INCONCLUSIVE",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E14": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E15": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E16": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E17": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B"
+    },
+    "E18": {
+      "status": "INCONCLUSIVE",
+      "suite": "pilot",
+      "model_id": "Qwen/Qwen3-0.6B"
+    }
+  },
+  "v2_experiments": {
+    "E02v2": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E03v2": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E08v2": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E09v2": {
+      "status": "PARTIALLY_SUPPORTED",
+      "suite": "research",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E11v2": {
+      "status": "PARTIALLY_SUPPORTED",
+      "suite": "research",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E13v2": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E18v2": {
+      "status": "INCONCLUSIVE",
+      "suite": "smoke",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    },
+    "E19": {
+      "status": "PARTIALLY_SUPPORTED",
+      "suite": "research",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "preliminary": true
+    }
+  },
+  "note": "v1 and v2 are different protocols; numerical comparison is descriptive only."
+}

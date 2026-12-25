@@ -27,6 +27,13 @@ python3 -m polyglot run-all --suite smoke
 python3 -m polyglot resume
 python3 -m polyglot report
 python3 -m polyglot serve
+python3 -m polyglot audit
+python3 -m polyglot prepare-datasets --protocol v2
+python3 -m polyglot run E11 --protocol v2 --suite research
+python3 -m polyglot run-all --protocol v2 --budget-hours 8
+python3 -m polyglot resume --protocol v2
+python3 -m polyglot compare --protocols v1,v2
+python3 -m polyglot report --protocol v2
 ```
 
 Linux: `./scripts/run.sh doctor`  
@@ -39,6 +46,11 @@ Windows: `.\scripts\run.ps1 doctor`
 - [RESEARCH.md](RESEARCH.md)
 - [hypotheses.yaml](hypotheses.yaml)
 - [PROGRESS.md](PROGRESS.md)
+- [AUDIT.md](AUDIT.md)
+- [METHODOLOGY_V2.md](METHODOLOGY_V2.md)
+- [hypotheses_v2.yaml](hypotheses_v2.yaml)
+- [RESEARCH_V2.md](RESEARCH_V2.md)
+- [PROGRESS_V2.md](PROGRESS_V2.md)
 
 Статический отчёт:
 

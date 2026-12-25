@@ -1,0 +1,166 @@
+{
+  "experiment_id": "E08v2",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "n_plan": {
+    "suite": "smoke",
+    "n_requested": 5,
+    "n_actual": 5,
+    "n_available": 720,
+    "reduction_reason": null,
+    "device": "cpu",
+    "generative": true,
+    "confirmatory_allowed": false
+  },
+  "requested_lengths": {
+    "baseline": 32,
+    "induction": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "release": 128
+  },
+  "actual_lengths": {
+    "baseline": 8,
+    "induction": 16,
+    "release": 16
+  },
+  "pattern": "ABAB",
+  "periodic": {
+    "mean_release_match": 0.5278943278943279,
+    "ci": {
+      "mean": 0.5278943278943279,
+      "low": 0.5076923076923077,
+      "high": 0.5466977466977466,
+      "n": 5,
+      "n_clusters": 5,
+      "method": "cluster_bootstrap"
+    },
+    "mean_induction_slope": 0.032100496727520245,
+    "examples": [
+      {
+        "sample_id": "E08_stories-0969",
+        "group_id": "E02_messages-0969",
+        "match": 0.5,
+        "slope": -1.1517794261392602,
+        "text": "В первый раз их встречи прошла в **Т乌鲁木齐**, 46-岁的**2008** года. Учитель, живущий в **Москве**,",
+        "n_release": 16
+      },
+      {
+        "sample_id": "E08_stories-0979",
+        "group_id": "E02_messages-0979",
+        "match": 0.5555555555555556,
+        "slope": 2.0302365080266496,
+        "text": "В первый раз, когда они встретились, было 19 лет. С的年轻人, 42, — в Пекине, а старший, 42, — в",
+        "n_release": 16
+      },
+      {
+        "sample_id": "E08_stories-0193",
+        "group_id": "E02_messages-0193",
+        "match": 0.5384615384615384,
+        "slope": -0.5219092834661598,
+        "text": "В первый раз они встретились в Т乌鲁е, когда, с抓紧 р的眼光, — с 26-летними, с тяжелым, но улыб",
+        "n_release": 16
+      },
+      {
+        "sample_id": "E08_stories-0947",
+        "group_id": "E02_messages-0947",
+        "match": 0.5454545454545454,
+        "slope": 1.928874015502151,
+        "text": "В первый раз они встретились на бер骨, 57-岁的 м. и 38-岁的 фермер, который старше на 11 лет, решили по",
+        "n_release": 16
+      },
+      {
+        "sample_id": "E08_stories-0592",
+        "group_id": "E02_messages-0592",
+        "match": 0.5,
+        "slope": -2.1249193302857794,
+        "text": "В первый раз они встретились в Т.П. — 23-岁的 жур-с. и 24-летний старик из Тулы. Сосед жив",
+        "n_release": 16
+      }
+    ]
+  },
+  "reverse_control": {
+    "mean_release_match_to_abab": 0.5076923076923077,
+    "examples": [
+      {
+        "sample_id": "E08_stories-0969",
+        "match_to_original": 0.5384615384615384,
+        "text": "В первый раз их встречи прошла, когда, с放假, 46-岁的 студент, который, возможно, ищет работу в Туле, и учитель, живущ"
+      },
+      {
+        "sample_id": "E08_stories-0979",
+        "match_to_original": 0.5,
+        "text": "В первый раз, когда они встрет到了, — в **О莫斯科**. С **п. 42** лет, а **п. 42** лет, — они с"
+      },
+      {
+        "sample_id": "E08_stories-0193",
+        "match_to_original": 0.5,
+        "text": "В первый раз они встретились в **М (М斯К)**, 10 сентября. Т在这里, в тихом, небольшом саду, где р"
+      }
+    ]
+  },
+  "effect_vs_reverse": 0.02020202020202022,
+  "other_patterns_implemented": [
+    "ABAB",
+    "AABB",
+    "AAAB",
+    "ABBA",
+    "ABC",
+    "AABBCC"
+  ],
+  "hypothesis_status": "INCONCLUSIVE",
+  "metrics": {
+    "release_match": 0.5278943278943279,
+    "control": 0.5076923076923077,
+    "effect": 0.02020202020202022
+  },
+  "elapsed_s": 23.447411838999983,
+  "notes": "Release does not apply the mask; counterfactual expected-language probability is recorded. CPU shortened baseline/induction/release and ran ABAB plus reverse control. Additional patterns are implemented in PATTERNS for GPU suites.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:08:54.677700+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "smoke"
+  },
+  "preliminary": true,
+  "elapsed_s_runner": 23.44843089899996
+}

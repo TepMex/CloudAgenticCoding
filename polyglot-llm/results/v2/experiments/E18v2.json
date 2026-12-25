@@ -1,0 +1,150 @@
+{
+  "experiment_id": "E18v2",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "n_plan": {
+    "suite": "smoke",
+    "n_requested": 5,
+    "n_actual": 5,
+    "n_available": 1800,
+    "reduction_reason": null,
+    "device": "cpu",
+    "generative": true,
+    "confirmatory_allowed": false
+  },
+  "n_partitions_requested": 20,
+  "n_partitions_actual": 3,
+  "language_alternation": {
+    "accuracy": 0.0,
+    "n": 5,
+    "examples": [
+      "Н    267\n\n1. **при += 9** → 276",
+      "Н    913\n\n1. **Вы作出 2** → 913",
+      "Н    29  \n1. При += 5 → 34  \n2. *="
+    ]
+  },
+  "random_size_matched": {
+    "mean_accuracy": 0.0,
+    "runs": [
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Допустим начальные значения:\n\n26\n\n1) прибавление: 26",
+          "Исходные данные: 912.  \nНачальные операции выполнялись в порядке",
+          "Исходные данные: 28\n\n1) прибавим: 28 + "
+        ]
+      },
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Начав с числа  **206**, выполненные операциями строгого",
+          "Начав с числа  **91**:\n\n**1**. Вычетаем **",
+          "Начав с числа  **28**:\n\n**1**. приём +5"
+        ]
+      },
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Напиши и толчковым образом:\n\n**Прибавлять 9",
+          "Напиши и толчковым ответом:  \n\n**9**",
+          "Напиши и толчковым ответом:  \n\n**Ответ:** 1"
+        ]
+      }
+    ]
+  },
+  "frequency_balanced": {
+    "mean_accuracy": 0.0,
+    "runs": [
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Давайте выполнение операции по шагу за stepper, начиняя со значений:\n\n",
+          "Итого число: **81**",
+          "Итого число: **29**"
+        ]
+      },
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Наша начальная операторская последовтельность:\n\n1. **256 (",
+          "Наша начальная операторская последовтельность:\n\n1. **начальные значения ",
+          "Наша оператория выполнения:\n\n1. **прибыстро 29**  \n"
+        ]
+      },
+      {
+        "accuracy": 0.0,
+        "n": 5,
+        "examples": [
+          "Давайте по шагу- по шагу выполним все операторы, начиняя",
+          "Итоговый результат:\n\n- Новое число: 893  \n- Вычтем",
+          "Итоговый результат:\n\n- Новое число: 29 + 4 (пос"
+        ]
+      }
+    ]
+  },
+  "static_random_half": {
+    "accuracy": 0.0,
+    "n": 5,
+    "examples": [
+      "Давайте выполнение операцион в правом порядке (строгое выполнение снач",
+      "Итоговым числом после выполненных операционей:  \n9₁₃  \n→",
+      "Итоговым числом после выполненных операционей:  \n29  \n→ (2"
+    ]
+  },
+  "effect_lang_minus_random": 0.0,
+  "hypothesis_status": "INCONCLUSIVE",
+  "metrics": {
+    "lang": 0.0,
+    "random_mean": 0.0,
+    "effect": 0.0
+  },
+  "elapsed_s": 79.88137274600001,
+  "notes": "Random masks are size-matched. Frequency balancing uses inverse token length as a proxy and records residual mismatch. 20 partitions are requested; CPU ran fewer and stored both numbers.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:10:43.232973+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "smoke"
+  },
+  "preliminary": true,
+  "elapsed_s_runner": 79.88320392999992
+}

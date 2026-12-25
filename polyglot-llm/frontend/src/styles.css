@@ -17,7 +17,7 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
-.page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
+.page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; overflow-x: hidden; }
 .eyebrow { letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-size: 12px; }
 h1 { font-size: 40px; margin: 8px 0; }
 .lead { color: var(--muted); max-width: 70ch; }
@@ -36,9 +36,16 @@ article, .hovercard, pre, table, textarea { background: var(--card); border: 1px
 article { padding: 14px; }
 pre { padding: 12px; overflow: auto; }
 table { width: 100%; border-collapse: collapse; }
+main { overflow-x: auto; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0; }
-label { display: flex; flex-direction: column; gap: 6px; }
+label { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+select, input { max-width: 100%; }
+@media (max-width: 640px) {
+  h1 { font-size: 28px; }
+  .page { padding: 20px 12px 60px; }
+  .row { align-items: stretch; }
+}
 textarea { width: 100%; }
 .tokens { display: flex; flex-wrap: wrap; gap: 4px; min-height: 40px; margin: 12px 0; }
 .tok { padding: 2px 4px; border-radius: 4px; color: white; font-family: ui-monospace, monospace; }
@@ -48,3 +55,11 @@ textarea { width: 100%; }
 .tok.neu { background: var(--neu); }
 .note { color: var(--muted); }
 .hovercard { padding: 10px; margin-bottom: 12px; }
+.chart { width: 100%; height: 240px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.heat { display: grid; gap: 4px; margin: 12px 0; }
+.heat span { display: block; padding: 8px; border-radius: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.hit { background: #d9f2e3; font-weight: 700; }
+.zh-known { color: #1f7a4d; }
+.zh-unknown { color: #b42318; background: #f8d7d3; }
+.pca { width: 100%; height: 280px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #efe7d8; margin-right: 6px; }

@@ -1,0 +1,311 @@
+{
+  "experiment_id": "E03v2",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "n_plan": {
+    "suite": "smoke",
+    "n_requested": 5,
+    "n_actual": 5,
+    "n_available": 1800,
+    "reduction_reason": null,
+    "device": "cpu",
+    "generative": true,
+    "confirmatory_allowed": false
+  },
+  "requested_schedules": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      16,
+      8
+    ]
+  ],
+  "actual_schedules": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "density": {
+    "synthetic_ru_zh": {
+      "mean_tokens": {
+        "ru": 11.0,
+        "zh": 5.90625
+      },
+      "ratio_a_over_b": 1.8624338624338623,
+      "n": 64
+    },
+    "synthetic_ru_en": {
+      "mean_tokens": {
+        "ru": 11.0,
+        "en": 7.5625
+      },
+      "ratio_a_over_b": 1.4545454545454546,
+      "n": 64
+    },
+    "synthetic_en_zh": {
+      "mean_tokens": {
+        "en": 7.5625,
+        "zh": 5.90625
+      },
+      "ratio_a_over_b": 1.2804232804232805,
+      "n": 64
+    },
+    "xnli_ru_zh": {
+      "mean_tokens": {
+        "ru": 32.234375,
+        "zh": 17.515625
+      },
+      "ratio_a_over_b": 1.840321141837645,
+      "n": 64
+    }
+  },
+  "heatmap_ru_zh": [
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 1,
+      "block_b": 1,
+      "ratio": 1.0,
+      "switch_period": 2,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 2,
+      "block_b": 1,
+      "ratio": 2.0,
+      "switch_period": 3,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 4,
+      "block_b": 1,
+      "ratio": 4.0,
+      "switch_period": 5,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 1,
+      "block_b": 2,
+      "ratio": 0.5,
+      "switch_period": 3,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 4,
+      "block_b": 2,
+      "ratio": 2.0,
+      "switch_period": 6,
+      "accuracy": 0.0,
+      "n": 5
+    }
+  ],
+  "heatmap_ru_en": [
+    {
+      "lang_a": "RU",
+      "lang_b": "EN",
+      "block_a": 1,
+      "block_b": 1,
+      "ratio": 1.0,
+      "switch_period": 2,
+      "accuracy": 0.0,
+      "n": 2
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "EN",
+      "block_a": 2,
+      "block_b": 1,
+      "ratio": 2.0,
+      "switch_period": 3,
+      "accuracy": 0.0,
+      "n": 2
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "EN",
+      "block_a": 4,
+      "block_b": 1,
+      "ratio": 4.0,
+      "switch_period": 5,
+      "accuracy": 0.0,
+      "n": 2
+    }
+  ],
+  "adaptive": {
+    "schedule": [
+      2,
+      1
+    ],
+    "result": [
+      {
+        "lang_a": "RU",
+        "lang_b": "ZH",
+        "block_a": 2,
+        "block_b": 1,
+        "ratio": 2.0,
+        "switch_period": 3,
+        "accuracy": 0.0,
+        "n": 5
+      }
+    ]
+  },
+  "same_ratio_different_block": [
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 2,
+      "block_b": 1,
+      "ratio": 2.0,
+      "switch_period": 3,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 4,
+      "block_b": 2,
+      "ratio": 2.0,
+      "switch_period": 6,
+      "accuracy": 0.0,
+      "n": 5
+    }
+  ],
+  "hypothesis_status": "INCONCLUSIVE",
+  "metrics": {
+    "best": {
+      "lang_a": "RU",
+      "lang_b": "ZH",
+      "block_a": 1,
+      "block_b": 1,
+      "ratio": 1.0,
+      "switch_period": 2,
+      "accuracy": 0.0,
+      "n": 5
+    },
+    "density_ratio_ru_zh": 1.8624338624338623
+  },
+  "elapsed_s": 73.28933611499997,
+  "notes": "Token ratio and switch frequency are recorded separately. CPU used a reduced schedule grid. Density is measured on parallel train sentences, not on the 10-sentence v1 sample.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:09:24.127317+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "smoke"
+  },
+  "preliminary": true,
+  "elapsed_s_runner": 73.29397108499995
+}

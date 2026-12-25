@@ -1,0 +1,345 @@
+{
+  "experiment_id": "E19",
+  "protocol": "v2.0",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "research",
+  "n_plan": {
+    "suite": "research",
+    "n_requested": 500,
+    "n_actual": 32,
+    "n_available": 608,
+    "reduction_reason": "cpu_budget_cap_32",
+    "device": "cpu",
+    "generative": false,
+    "confirmatory_allowed": false
+  },
+  "best_layer_train": 12,
+  "shift_norm": 660.2301635742188,
+  "alphas_requested": [
+    -2,
+    -1,
+    -0.5,
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    3
+  ],
+  "alphas_actual": [
+    -1,
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "holdout_geometry": [
+    {
+      "alpha": -1,
+      "cosine_to_target": -0.3284228444099426,
+      "recall@1": 0.017578125,
+      "recall@5": 0.03125,
+      "recall@10": 0.037109375,
+      "mrr": 0.03386520434641739,
+      "mean_rank": 171.3125,
+      "median_rank": 156.0
+    },
+    {
+      "alpha": 0,
+      "cosine_to_target": 0.9995264410972595,
+      "recall@1": 0.095703125,
+      "recall@5": 0.21875,
+      "recall@10": 0.30078125,
+      "mrr": 0.16690581896056755,
+      "mean_rank": 70.953125,
+      "median_rank": 29.0
+    },
+    {
+      "alpha": 0.5,
+      "cosine_to_target": 0.999888002872467,
+      "recall@1": 0.3125,
+      "recall@5": 0.64453125,
+      "recall@10": 0.74609375,
+      "mrr": 0.45935510366465415,
+      "mean_rank": 20.904296875,
+      "median_rank": 3.0
+    },
+    {
+      "alpha": 1,
+      "cosine_to_target": 0.9999400973320007,
+      "recall@1": 0.275390625,
+      "recall@5": 0.51171875,
+      "recall@10": 0.57421875,
+      "mrr": 0.381869678266859,
+      "mean_rank": 67.0859375,
+      "median_rank": 5.0
+    },
+    {
+      "alpha": 2,
+      "cosine_to_target": 0.9999147653579712,
+      "recall@1": 0.05078125,
+      "recall@5": 0.15625,
+      "recall@10": 0.22265625,
+      "mrr": 0.11095726347774035,
+      "mean_rank": 164.482421875,
+      "median_rank": 136.0
+    }
+  ],
+  "controls": {
+    "zero": {
+      "alpha": 1.0,
+      "cosine_to_target": 0.9995264410972595,
+      "recall@1": 0.095703125,
+      "recall@5": 0.21875,
+      "recall@10": 0.30078125,
+      "mrr": 0.16690581896056755,
+      "mean_rank": 70.953125,
+      "median_rank": 29.0
+    },
+    "random": {
+      "alpha": 1.0,
+      "cosine_to_target": 0.6821452379226685,
+      "recall@1": 0.001953125,
+      "recall@5": 0.015625,
+      "recall@10": 0.025390625,
+      "mrr": 0.016557800439750654,
+      "mean_rank": 225.470703125,
+      "median_rank": 211.0
+    },
+    "reverse": {
+      "alpha": 1.0,
+      "cosine_to_target": -0.3284228444099426,
+      "recall@1": 0.017578125,
+      "recall@5": 0.03125,
+      "recall@10": 0.037109375,
+      "mrr": 0.03386520434641739,
+      "mean_rank": 171.3125,
+      "median_rank": 156.0
+    },
+    "independent_split": {
+      "alpha": 1.0,
+      "cosine_to_target": 0.9999402165412903,
+      "recall@1": 0.244140625,
+      "recall@5": 0.45703125,
+      "recall@10": 0.501953125,
+      "mrr": 0.3422264509090285,
+      "mean_rank": 80.244140625,
+      "median_rank": 10.0
+    }
+  },
+  "causal": [
+    {
+      "sample_id": "E11_E19_parallel-1312",
+      "base": {
+        "text": "Художник поздравил студента с успехом и надеж",
+        "shares": {
+          "RU": 0.8666666666666667,
+          "ZH": 0.0,
+          "EN": 0.0,
+          "OTHER": 0.13333333333333333
+        }
+      },
+      "plus_shift": {
+        "text": "ải、·、、、、-1--1----",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 0.11764705882352941,
+          "OTHER": 0.8823529411764706
+        }
+      },
+      "random": {
+        "text": "radorradorradorradorradorradorradorradorradorradorradorradorradorradorradorrador",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 1.0,
+          "OTHER": 0.0
+        }
+      }
+    },
+    {
+      "sample_id": "E11_E19_parallel-1313",
+      "base": {
+        "text": "Художник не поздравил студента, но поделился",
+        "shares": {
+          "RU": 0.8636363636363636,
+          "ZH": 0.0,
+          "EN": 0.0,
+          "OTHER": 0.13636363636363635
+        }
+      },
+      "plus_shift": {
+        "text": "ải、·、、、、-11-1-2--",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 0.11764705882352941,
+          "OTHER": 0.8823529411764706
+        }
+      },
+      "random": {
+        "text": "radorradorradorradorradorradorradorradorradorradorradorradorradorradorradorrador",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 1.0,
+          "OTHER": 0.0
+        }
+      }
+    },
+    {
+      "sample_id": "E11_E19_parallel-1314",
+      "base": {
+        "text": "Студент поздравил художника с победой.",
+        "shares": {
+          "RU": 0.868421052631579,
+          "ZH": 0.0,
+          "EN": 0.0,
+          "OTHER": 0.13157894736842105
+        }
+      },
+      "plus_shift": {
+        "text": "ải···············",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 0.11764705882352941,
+          "OTHER": 0.8823529411764706
+        }
+      },
+      "random": {
+        "text": "radorradorradorradorradorradorradorradorradorradorradorradorradorradorradorrador",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 1.0,
+          "OTHER": 0.0
+        }
+      }
+    },
+    {
+      "sample_id": "E11_E19_parallel-1315",
+      "base": {
+        "text": "Студент не поздравил художника, но пост",
+        "shares": {
+          "RU": 0.8461538461538461,
+          "ZH": 0.0,
+          "EN": 0.0,
+          "OTHER": 0.15384615384615385
+        }
+      },
+      "plus_shift": {
+        "text": "ải···············",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 0.11764705882352941,
+          "OTHER": 0.8823529411764706
+        }
+      },
+      "random": {
+        "text": "radorradorradorradorradorradorradorradorradorradorradorradorradorradorradorrador",
+        "shares": {
+          "RU": 0.0,
+          "ZH": 0.0,
+          "EN": 1.0,
+          "OTHER": 0.0
+        }
+      }
+    }
+  ],
+  "natural_geometry": [
+    {
+      "alpha": 0,
+      "cosine_to_target": 0.9968248605728149,
+      "recall@1": 0.494140625,
+      "recall@5": 0.6875,
+      "recall@10": 0.765625,
+      "mrr": 0.5848710784140865,
+      "mean_rank": 17.1015625,
+      "median_rank": 2.0
+    },
+    {
+      "alpha": 1,
+      "cosine_to_target": 0.9993544220924377,
+      "recall@1": 0.46875,
+      "recall@5": 0.56640625,
+      "recall@10": 0.6015625,
+      "mrr": 0.517354011397089,
+      "mean_rank": 85.591796875,
+      "median_rank": 2.0
+    }
+  ],
+  "hypothesis_status": "PARTIALLY_SUPPORTED",
+  "metrics": {
+    "holdout_recall_alpha1": 0.275390625,
+    "random_recall_alpha1": 0.001953125,
+    "effect_vs_random": 0.2734375,
+    "zh_share_plus": 0.0,
+    "zh_share_random": 0.0
+  },
+  "elapsed_s": 342.87693014199976,
+  "notes": "Shift estimated on synthetic train only. Holdout geometry uses unseen groups. Causal hook adds the vector to the last position of the chosen layer residual. Weights are not updated. classify_text is a script heuristic.",
+  "provenance": {
+    "protocol_version": "v2.0",
+    "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "quantization": "none",
+    "dtype": "float32",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151643,
+    "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+    "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+    "seed": 42,
+    "decoding": {
+      "temperature": 0.0,
+      "max_new_tokens": 96
+    },
+    "libraries": {
+      "python": "3.12.3",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.4.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "tokenizers": "0.23.3"
+    },
+    "device": "cpu",
+    "cuda": false,
+    "gpu_name": "cpu",
+    "n_requested": 0,
+    "n_actual": 0,
+    "started_at_utc": "2026-12-25T03:26:12.897923+00:00",
+    "cpu_fallback": true,
+    "notes": [
+      "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+      "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+    ],
+    "suite": "research"
+  },
+  "preliminary": true,
+  "vector_preview": [
+    1.6190682649612427,
+    36.74128723144531,
+    -0.5159063339233398,
+    9.815725326538086,
+    -3.3890483379364014,
+    -5.805879592895508,
+    1.652172327041626,
+    9.141948699951172,
+    -7.454021453857422,
+    4.729892730712891,
+    -0.49873459339141846,
+    1.0075145959854126,
+    1.268164873123169,
+    64.70738983154297,
+    -4.421684265136719,
+    -1.93332839012146
+  ],
+  "elapsed_s_runner": 342.89751426600014
+}

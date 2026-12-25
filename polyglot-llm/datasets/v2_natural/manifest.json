@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "xnli_parallel": {
+      "n": 1200,
+      "license": "XNLI, research use; original MNLI premises"
+    },
+    "opus_en_ru": {
+      "n": 800
+    },
+    "opus_en_zh": {
+      "n": 800
+    },
+    "wiki_zh": {
+      "n": 40,
+      "license": "CC BY-SA Wikipedia extracts"
+    }
+  },
+  "errors": [],
+  "flores200": "unavailable_gated_in_this_environment",
+  "hashes": {
+    "opus_en_zh.jsonl": "d7c5fba9ee38680f00bc98cb7e07b9bce0b195ee36f8c8ec8c1b856d923cb469",
+    "opus_en_ru.jsonl": "505b99393ffb99b77ef410222ef6dbbdc0763ebc635e317434993c5e6d1120d2",
+    "xnli_parallel.jsonl": "b09d9b52a29cfe8fb823440d749b9e32c2fd83a77e81ee64693a78b412cb550a",
+    "wiki_zh.jsonl": "75de7f16c627a4a2844ea676e71747d62038c9bb62e426a55b32b73e2bcf68e6"
+  }
+}
