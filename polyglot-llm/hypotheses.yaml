@@ -1,0 +1,198 @@
+# Pre-registered evaluation criteria. Do not change after inspecting main results.
+# Status values: SUPPORTED | PARTIALLY_SUPPORTED | NOT_SUPPORTED | INCONCLUSIVE | NOT_TESTED
+
+meta:
+  registered_before_main_runs: true
+  language_labels_are_script_approximations: true
+  primary_metric: accuracy
+  alpha: 0.05
+  multiple_comparison: holm
+  min_n_for_supported: 8
+  notes:
+    - "A hypothesis stays NOT_TESTED if the corresponding experiment did not run on a real model."
+    - "INCONCLUSIVE if n is below min_n_for_supported or confidence intervals overlap the decision boundary."
+    - "Script labels RU/ZH/EN approximate language by writing system, not by linguistic identity."
+
+hypotheses:
+  E00:
+    statement: "Модель демонстрирует различное исходное качество в зависимости от языка промпта."
+    support_if:
+      - "max(acc_ru, acc_zh, acc_en) - min(...) >= 0.10 on the same item ids"
+      - "paired bootstrap 95% CI of the largest pairwise difference excludes 0"
+    partial_if:
+      - "point difference >= 0.05 but CI includes 0 or n is small"
+    not_supported_if:
+      - "all pairwise |delta| < 0.05 and CIs include 0"
+
+  E01:
+    statement: "Запрет токенов других письменностей сам по себе влияет на качество; язык промпта и язык генерации взаимодействуют."
+    support_if:
+      - "mean accuracy of matched pairs (prompt lang == generation lang) exceeds mismatched pairs by >= 0.10"
+      - "hard monolingual mask on the prompt language changes accuracy vs unconstrained by >= 0.05 or McNemar p < 0.05"
+    partial_if:
+      - "one of the two effects is present"
+    not_supported_if:
+      - "neither matched-vs-mismatched nor mask-vs-unconstrained effect is detected"
+
+  E02:
+    statement: "При смене языка после каждого токена модель сохраняет часть смысловой связности и способность решать задачи."
+    support_if:
+      - "relative accuracy vs E00 same-language baseline >= 0.50"
+      - "language compliance >= 0.90 under the active schedule"
+    partial_if:
+      - "relative accuracy >= 0.25 or answers remain recoverable in phase-2 unconstrained decoding"
+    not_supported_if:
+      - "relative accuracy < 0.25 and phase-2 recovery does not restore >= 0.50 of baseline"
+
+  E03:
+    statement: "Существует критическая длина языкового блока, после которой модель восстанавливает основную часть исходного качества."
+    support_if:
+      - "some block length L in {1,2,3,4,6,8,12,16,24,32,48,64,128} reaches >= 0.90 of baseline accuracy"
+      - "accuracy is non-decreasing in L for a majority of successive steps, allowing one inversion"
+    partial_if:
+      - "some L reaches >= 0.75 of baseline, or 0.90 is reached only after character/word normalization"
+    not_supported_if:
+      - "no tested L reaches 0.75 of baseline"
+    report_thresholds: [0.50, 0.75, 0.90, 0.95]
+
+  E04:
+    statement: "Одновременное использование трёх языков даёт дополнительную деградацию относительно двуязычных условий при сопоставимой частоте переключений."
+    support_if:
+      - "mean 3-language accuracy is lower than mean 2-language accuracy at the same block length by >= 0.05"
+    partial_if:
+      - "degradation is present for block length 1 but not for longer blocks, or vice versa"
+    not_supported_if:
+      - "3-language accuracy is not lower than 2-language accuracy"
+
+  E05:
+    statement: "Предсказуемость языкового расписания помогает модели по сравнению со случайным переключением той же частоты."
+    support_if:
+      - "strict cyclic accuracy exceeds matched random-switch accuracy by >= 0.05"
+    partial_if:
+      - "cyclic is better on constraint cost or compliance even if accuracy difference < 0.05"
+    not_supported_if:
+      - "cyclic is not better than matched random control on accuracy, cost, or compliance"
+
+  E06:
+    statement: "Переключение языка на естественных границах меньше нарушает рассуждение, чем переключение после каждого токена."
+    support_if:
+      - "word-level or sentence-level switching accuracy exceeds token-level switching by >= 0.05 at comparable switch counts"
+    partial_if:
+      - "boundary switching improves compliance or repetition without a clear accuracy gain"
+    not_supported_if:
+      - "boundary conditions are not better than token-level switching"
+
+  E07:
+    statement: "Существует диапазон мягких бонусов, при котором растёт доля иностранного языка при небольшой потере качества."
+    support_if:
+      - "some lambda yields zh_share >= 0.20 and accuracy >= 0.90 of lambda=0 accuracy"
+    partial_if:
+      - "zh_share increases with lambda, but the quality-preserving range is narrow or accuracy drop is 0.10-0.25"
+    not_supported_if:
+      - "any material increase in zh_share (>= 0.10) costs more than 0.25 accuracy relative to lambda=0"
+
+  E08:
+    statement: "Модель способна распознать навязанный паттерн чередования языков внутри контекста."
+    support_if:
+      - "after mask removal, schedule match on the next 32 tokens exceeds the shuffled-order control by >= 0.10"
+      - "the same contrast holds without an explicit prompt description of the rule"
+      - "constraint cost decline alone is not treated as sufficient evidence"
+    partial_if:
+      - "match exceeds shuffled control only when the rule is stated in the prompt, or persistence length is short"
+    not_supported_if:
+      - "after mask removal the model returns to one language and does not beat shuffled control"
+
+  E09:
+    statement: "Одно скрытое состояние содержит информацию, достаточную для предсказания семантически эквивалентных продолжений на разных языках."
+    support_if:
+      - "top-5 cross-lingual agreement exceeds shuffled-concept baseline by >= 0.15"
+      - "mean reciprocal rank of the gold translation exceeds shuffled baseline"
+    partial_if:
+      - "agreement exceeds shuffled baseline on single-token concepts but not on multi-token concepts"
+    not_supported_if:
+      - "agreement is not above shuffled baseline"
+
+  E10:
+    statement: "Выбор семантически эквивалентных токенов разных языков приводит к более близким последующим траекториям, чем контрольные далёкие или случайные токены."
+    support_if:
+      - "hidden-state cosine of equivalent-token branches exceeds distant-concept and random-token controls at horizons 8 and 16"
+    partial_if:
+      - "equivalence holds on hidden states or next-token KL, but not both"
+    not_supported_if:
+      - "equivalent-token branches are not closer than controls"
+
+  E11:
+    statement: "Межъязыковая семантическая согласованность меняется по глубине трансформера; средние слои могут быть согласованнее начальных и конечных."
+    support_if:
+      - "cross-lingual retrieval accuracy or CKA of parallel sentences peaks in the middle third of layers"
+      - "peak exceeds first-layer and last-layer values"
+    partial_if:
+      - "consistency changes with depth, but the peak is not in the middle third"
+    not_supported_if:
+      - "consistency is flat across depth within measurement noise"
+    caution: "Cosine similarity or Logit Lens alone is not evidence of a universal internal language."
+
+  E12:
+    statement: "Принудительное чередование приводит к устойчивому функциональному разделению между языками."
+    support_if:
+      - "I(Language; POS) on mixed text exceeds the unconstrained baseline by a practically visible margin"
+      - "the same qualitative split appears across at least two seeds or two topics"
+    partial_if:
+      - "some lexical specialization is visible in examples, but mutual information is weak or unstable"
+    not_supported_if:
+      - "no stable language-POS association beyond chance and morphological noise"
+
+  E13:
+    statement: "Модель способна создавать содержательные двуязычные тексты при ограничении китайской лексики."
+    support_if:
+      - "with a Chinese lexicon of size 500 or 1000, known-Chinese share >= 0.50 and a human-readable mixed answer is produced on a majority of free-generation items"
+    partial_if:
+      - "known-Chinese share is high only because generation avoids Chinese, or texts are grammatical but semantically thin"
+    not_supported_if:
+      - "restricted Chinese decoding collapses into repetition or unknown-character noise"
+
+  E14:
+    statement: "Переключение из одного языка в другой вычислительно и семантически асимметрично."
+    support_if:
+      - "mean first-token constraint cost differs by >= 0.30 nats between a language pair and its reverse"
+    partial_if:
+      - "asymmetry appears in entropy or recovery length but not in first-token cost"
+    not_supported_if:
+      - "forward and reverse transitions have similar cost, entropy, and recovery"
+
+  E15:
+    statement: "В смешанном тексте один язык может содержать большую часть смысловой информации."
+    support_if:
+      - "answer recovery from one language-filtered view exceeds recovery from another language-filtered view by >= 0.15, and exceeds random token deletion of comparable size"
+    partial_if:
+      - "one language helps more than random deletion, but the gap between languages is < 0.15"
+    not_supported_if:
+      - "language-filtered views are not more informative than random deletion"
+
+  E16:
+    statement: "Языковые ограничения по-разному влияют на скрытое/текстовое рассуждение и на формулирование финального ответа."
+    support_if:
+      - "thinking-mode accuracy under mixed reasoning + free answer differs from free reasoning + mixed answer by >= 0.10"
+    partial_if:
+      - "token budget or unfinished-rate differs even if accuracy does not"
+    not_supported_if:
+      - "the four thinking/answer constraint combinations have similar accuracy and completion"
+
+  E17:
+    statement: "Небольшая стохастичность помогает выходить из локальных циклов при жёстком ограничении словаря."
+    support_if:
+      - "some temperature in {0.2, 0.4, 0.6} reduces repetition vs temperature 0.0 without lowering accuracy by more than 0.05"
+    partial_if:
+      - "repetition falls but accuracy also falls, or the effect appears only at high switch frequency"
+    not_supported_if:
+      - "temperature 0.0 is best or equal on both repetition and accuracy"
+
+  E18:
+    statement: "Часть деградации объясняется самим сокращением пространства доступных токенов, а не только языковой природой ограничения."
+    support_if:
+      - "random vocabulary partitions with comparable size/frequency produce accuracy degradation of the same order as language masks (difference < 0.10 absolute) under analogous alternation"
+    partial_if:
+      - "random partitions degrade quality, but language masks degrade it substantially more"
+    not_supported_if:
+      - "random partitions preserve accuracy while language masks do not"
+    required_control: true

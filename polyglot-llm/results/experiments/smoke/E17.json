@@ -1,0 +1,71 @@
+{
+  "experiment_id": "E17",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "0.0",
+    "0.4",
+    "0.8"
+  ],
+  "metrics": {
+    "0.0": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "repetition": 0.18357487922705315
+    },
+    "0.4": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.3333333333333333,
+        "ci": {
+          "mean": 0.3333333333333333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "repetition": 0.2638888888888889
+    },
+    "0.8": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "repetition": 0.13333333333333333
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "T=0.0",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "T=0.4",
+      "sample_id": 1,
+      "text": "С第一步 расс说了, что 4 * 1 = 4.  \n**4*1 = 4.**"
+    },
+    {
+      "condition": "T=0.8",
+      "sample_id": 1,
+      "text": "1. **С第一步:**\n   - Вы肥胖 два 4, 1.  \n   - 4 * 1 = 4.\n\n2."
+    }
+  ],
+  "notes": "Stochastic temperatures used the configured seed. Five-seed replication is part of the GPU pilot protocol.",
+  "peak_memory_bytes": 5007355904
+}

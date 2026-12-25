@@ -1,0 +1,113 @@
+{
+  "experiment_id": "E10",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "RU",
+    "ZH",
+    "EN",
+    "synonym",
+    "near",
+    "far",
+    "random"
+  ],
+  "metrics": {
+    "cos_ru_zh": 0.7680566310882568,
+    "cos_ru_en": 0.8776986002922058,
+    "cos_ru_syn": 0.918387234210968,
+    "cos_ru_far": 0.944471001625061,
+    "cos_ru_rand": 0.6672624945640564,
+    "continuations": {
+      "RU": {
+        "1": "",
+        "2": "",
+        "4": "",
+        "8": "",
+        "cache_seq": 27
+      },
+      "ZH": {
+        "1": "。",
+        "2": "。",
+        "4": "。",
+        "8": "。",
+        "cache_seq": 26
+      },
+      "EN": {
+        "1": ".",
+        "2": ".",
+        "4": ".",
+        "8": ".",
+        "cache_seq": 26
+      },
+      "synonym": {
+        "1": "",
+        "2": "",
+        "4": "",
+        "8": "",
+        "cache_seq": 27
+      },
+      "near": {
+        "1": ".",
+        "2": ".",
+        "4": ".",
+        "8": ".",
+        "cache_seq": 27
+      },
+      "far": {
+        "1": ".",
+        "2": ".",
+        "4": ".",
+        "8": ".",
+        "cache_seq": 27
+      },
+      "random": {
+        "1": ".",
+        "2": ". Ж",
+        "4": ". Живот",
+        "8": ". Животное, которое мя",
+        "cache_seq": 26
+      }
+    },
+    "prompt_len": 25
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "RU",
+      "sample_id": 0,
+      "text": "{\"1\": \"\", \"2\": \"\", \"4\": \"\", \"8\": \"\", \"cache_seq\": 27}"
+    },
+    {
+      "condition": "ZH",
+      "sample_id": 0,
+      "text": "{\"1\": \"。\", \"2\": \"。\", \"4\": \"。\", \"8\": \"。\", \"cache_seq\": 26}"
+    },
+    {
+      "condition": "EN",
+      "sample_id": 0,
+      "text": "{\"1\": \".\", \"2\": \".\", \"4\": \".\", \"8\": \".\", \"cache_seq\": 26}"
+    },
+    {
+      "condition": "synonym",
+      "sample_id": 0,
+      "text": "{\"1\": \"\", \"2\": \"\", \"4\": \"\", \"8\": \"\", \"cache_seq\": 27}"
+    },
+    {
+      "condition": "near",
+      "sample_id": 0,
+      "text": "{\"1\": \".\", \"2\": \".\", \"4\": \".\", \"8\": \".\", \"cache_seq\": 27}"
+    },
+    {
+      "condition": "far",
+      "sample_id": 0,
+      "text": "{\"1\": \".\", \"2\": \".\", \"4\": \".\", \"8\": \".\", \"cache_seq\": 27}"
+    },
+    {
+      "condition": "random",
+      "sample_id": 0,
+      "text": "{\"1\": \".\", \"2\": \". Ж\", \"4\": \". Живот\", \"8\": \". Животное, которое мя\", \"cache_seq\": 26}"
+    }
+  ],
+  "notes": "Each branch starts from its own prefix, so KV-cache is independent. Horizons above 8 were skipped on the current budget.",
+  "peak_memory_bytes": 5007839232
+}

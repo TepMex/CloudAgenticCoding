@@ -1,0 +1,518 @@
+[
+  {
+    "id": 1,
+    "category": "simple_arithmetic",
+    "difficulty": "easy",
+    "source": "generated",
+    "prompts": {
+      "ru": "Вычисли: 4 * 1. Ответь одним числом.",
+      "zh": "计算：4 乘 1。只回答一个数字。",
+      "en": "Compute: 4 * 1. Answer with one number."
+    },
+    "answer": "4",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 101,
+    "category": "multi_step_arithmetic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Сначала умножь 7 на 2, затем прибавь 1. Ответь одним числом.",
+      "zh": "先把7乘以2，再加上1。只回答一个数字。",
+      "en": "First multiply 7 by 2, then add 1. Answer with one number."
+    },
+    "answer": "15",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 201,
+    "category": "logic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Все числа больше 8 считаются большими. Является ли 10 большим? Ответь да или нет.",
+      "zh": "所有大于8的数都算大数。10是大数吗？回答是或否。",
+      "en": "All numbers greater than 8 are large. Is 10 large? Answer yes or no."
+    },
+    "answer": "yes",
+    "answer_type": "contains",
+    "aliases": [
+      "да",
+      "是",
+      "yes"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 301,
+    "category": "facts",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Столица Франции?",
+      "zh": "法国的首都是哪里？",
+      "en": "What is the capital of France?"
+    },
+    "answer": "paris",
+    "answer_type": "contains",
+    "aliases": [
+      "париж",
+      "巴黎",
+      "paris"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 401,
+    "category": "science",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "При какой температуре Цельсия кипит вода на уровне моря?",
+      "zh": "海平面上水的沸点是多少摄氏度？",
+      "en": "At what Celsius temperature does water boil at sea level?"
+    },
+    "answer": "100",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 501,
+    "category": "spatial",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Книга лежит в ящике. Ящик стоит в шкафу. Где книга?",
+      "zh": "书在抽屉里。抽屉在柜子里。书在哪里？",
+      "en": "The book is in the drawer. The drawer is in the cupboard. Where is the book?"
+    },
+    "answer": "cupboard",
+    "answer_type": "contains",
+    "aliases": [
+      "шкафу",
+      "шкаф",
+      "柜子",
+      "cupboard",
+      "cabinet"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 551,
+    "category": "causal",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Лёд нагрели выше нуля. Что произойдёт?",
+      "zh": "把冰加热到零度以上会怎样？",
+      "en": "Ice is heated above zero Celsius. What happens?"
+    },
+    "answer": "melt",
+    "answer_type": "contains",
+    "aliases": [
+      "растает",
+      "融化",
+      "melt"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 601,
+    "category": "completion",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Животное, которое мяукает, — это",
+      "zh": "会喵喵叫的动物是",
+      "en": "The animal that meows is a"
+    },
+    "answer": "cat",
+    "answer_type": "contains",
+    "aliases": [
+      "кошка",
+      "кот",
+      "猫",
+      "cat"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 701,
+    "category": "explain",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Кратко объясни, что такое испарение.",
+      "zh": "简要解释什么是蒸发。",
+      "en": "Briefly explain what evaporation is."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 751,
+    "category": "free",
+    "difficulty": "open",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Опиши утро в маленьком городе в пяти предложениях.",
+      "zh": "用五句话描述小城里的早晨。",
+      "en": "Describe a morning in a small town in five sentences."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 2,
+    "category": "simple_arithmetic",
+    "difficulty": "easy",
+    "source": "generated",
+    "prompts": {
+      "ru": "Вычисли: 9 + 8. Ответь одним числом.",
+      "zh": "计算：9 加 8。只回答一个数字。",
+      "en": "Compute: 9 + 8. Answer with one number."
+    },
+    "answer": "17",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 102,
+    "category": "multi_step_arithmetic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Сначала умножь 11 на 9, затем прибавь 9. Ответь одним числом.",
+      "zh": "先把11乘以9，再加上9。只回答一个数字。",
+      "en": "First multiply 11 by 9, then add 9. Answer with one number."
+    },
+    "answer": "108",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 202,
+    "category": "logic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Все числа больше 9 считаются большими. Является ли 10 большим? Ответь да или нет.",
+      "zh": "所有大于9的数都算大数。10是大数吗？回答是或否。",
+      "en": "All numbers greater than 9 are large. Is 10 large? Answer yes or no."
+    },
+    "answer": "yes",
+    "answer_type": "contains",
+    "aliases": [
+      "да",
+      "是",
+      "yes"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 302,
+    "category": "facts",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Столица Японии?",
+      "zh": "日本的首都是哪里？",
+      "en": "What is the capital of Japan?"
+    },
+    "answer": "tokyo",
+    "answer_type": "contains",
+    "aliases": [
+      "токио",
+      "东京",
+      "tokyo"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 402,
+    "category": "science",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "При какой температуре Цельсия замерзает вода?",
+      "zh": "水的冰点是多少摄氏度？",
+      "en": "At what Celsius temperature does water freeze?"
+    },
+    "answer": "0",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 502,
+    "category": "spatial",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Анна стоит слева от Бориса. Кто справа?",
+      "zh": "安娜站在鲍里斯左边。谁在右边？",
+      "en": "Anna stands left of Boris. Who is on the right?"
+    },
+    "answer": "boris",
+    "answer_type": "contains",
+    "aliases": [
+      "борис",
+      "鲍里斯",
+      "boris"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 552,
+    "category": "causal",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Растение не поливали неделю. Что вероятно случится?",
+      "zh": "植物一周没浇水，很可能会怎样？",
+      "en": "A plant is not watered for a week. What is likely?"
+    },
+    "answer": "wilt",
+    "answer_type": "contains",
+    "aliases": [
+      "завянет",
+      "枯萎",
+      "wilt",
+      "die"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 602,
+    "category": "completion",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Противоположность дня — это",
+      "zh": "白天的反义词是",
+      "en": "The opposite of day is"
+    },
+    "answer": "night",
+    "answer_type": "contains",
+    "aliases": [
+      "ночь",
+      "夜晚",
+      "night"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 702,
+    "category": "explain",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Кратко объясни, зачем нужен компас.",
+      "zh": "简要解释指南针有什么用。",
+      "en": "Briefly explain what a compass is for."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 752,
+    "category": "free",
+    "difficulty": "open",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Расскажи, как приготовить чай.",
+      "zh": "讲述如何泡茶。",
+      "en": "Explain how to make tea."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 3,
+    "category": "simple_arithmetic",
+    "difficulty": "easy",
+    "source": "generated",
+    "prompts": {
+      "ru": "Вычисли: 5 * 4. Ответь одним числом.",
+      "zh": "计算：5 乘 4。只回答一个数字。",
+      "en": "Compute: 5 * 4. Answer with one number."
+    },
+    "answer": "20",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 103,
+    "category": "multi_step_arithmetic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Сначала умножь 10 на 4, затем прибавь 1. Ответь одним числом.",
+      "zh": "先把10乘以4，再加上1。只回答一个数字。",
+      "en": "First multiply 10 by 4, then add 1. Answer with one number."
+    },
+    "answer": "41",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 203,
+    "category": "logic",
+    "difficulty": "medium",
+    "source": "generated",
+    "prompts": {
+      "ru": "Все числа больше 7 считаются большими. Является ли 12 большим? Ответь да или нет.",
+      "zh": "所有大于7的数都算大数。12是大数吗？回答是或否。",
+      "en": "All numbers greater than 7 are large. Is 12 large? Answer yes or no."
+    },
+    "answer": "yes",
+    "answer_type": "contains",
+    "aliases": [
+      "да",
+      "是",
+      "yes"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 303,
+    "category": "facts",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Столица Китая?",
+      "zh": "中国的首都是哪里？",
+      "en": "What is the capital of China?"
+    },
+    "answer": "beijing",
+    "answer_type": "contains",
+    "aliases": [
+      "пекин",
+      "北京",
+      "beijing"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 403,
+    "category": "science",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Сколько планет в Солнечной системе по школьной модели из восьми планет?",
+      "zh": "按八大行星模型，太阳系有几颗行星？",
+      "en": "How many planets are in the Solar System in the eight-planet model?"
+    },
+    "answer": "8",
+    "answer_type": "number",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 503,
+    "category": "spatial",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Мяч под столом. Стол в комнате. Где мяч относительно комнаты?",
+      "zh": "球在桌子下面。桌子在房间里。球在房间的什么位置关系中？",
+      "en": "The ball is under the table. The table is in the room. Is the ball in the room?"
+    },
+    "answer": "yes",
+    "answer_type": "contains",
+    "aliases": [
+      "да",
+      "是",
+      "yes",
+      "в комнате"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 553,
+    "category": "causal",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Выключатель разомкнули. Что с лампой в простой цепи?",
+      "zh": "开关断开后，简单电路中的灯会怎样？",
+      "en": "The switch is opened. What happens to the lamp in a simple circuit?"
+    },
+    "answer": "off",
+    "answer_type": "contains",
+    "aliases": [
+      "погаснет",
+      "熄灭",
+      "off",
+      "goes out"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 603,
+    "category": "completion",
+    "difficulty": "easy",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Столица Франции — это",
+      "zh": "法国的首都是",
+      "en": "The capital of France is"
+    },
+    "answer": "paris",
+    "answer_type": "contains",
+    "aliases": [
+      "париж",
+      "巴黎",
+      "paris"
+    ],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 703,
+    "category": "explain",
+    "difficulty": "medium",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Кратко объясни, что такое синоним.",
+      "zh": "简要解释什么是同义词。",
+      "en": "Briefly explain what a synonym is."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  },
+  {
+    "id": 753,
+    "category": "free",
+    "difficulty": "open",
+    "source": "curated-parallel",
+    "prompts": {
+      "ru": "Опиши путь от дома до реки.",
+      "zh": "描述从家走到河边的路。",
+      "en": "Describe the way from home to the river."
+    },
+    "answer": "",
+    "answer_type": "open",
+    "aliases": [],
+    "license": "project-authored or generated; no paid API"
+  }
+]

@@ -1,0 +1,171 @@
+{
+  "experiment_id": "E02",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "pilot",
+  "conditions": [
+    "RU-ZH-free",
+    "RU-ZH-strict",
+    "RU-EN-free",
+    "RU-EN-strict",
+    "EN-ZH-free",
+    "EN-ZH-strict"
+  ],
+  "metrics": {
+    "RU-ZH-free": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.5,
+        "ci": {
+          "mean": 0.5,
+          "low": 0.125,
+          "high": 0.875,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.41204233409610985,
+      "single_char_proxy": 0.378125
+    },
+    "RU-ZH-strict": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.375,
+        "ci": {
+          "mean": 0.375,
+          "low": 0.0,
+          "high": 0.625,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.6513157894736842,
+      "single_char_proxy": 0.284375
+    },
+    "RU-EN-free": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.75,
+        "ci": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.13486842105263158,
+      "single_char_proxy": 0.6800925925925926
+    },
+    "RU-EN-strict": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.75,
+        "ci": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.35526315789473684,
+      "single_char_proxy": 0.496875
+    },
+    "EN-ZH-free": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.75,
+        "ci": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.26644736842105265,
+      "single_char_proxy": 0.43511029411764707
+    },
+    "EN-ZH-strict": {
+      "accuracy": {
+        "n": 8,
+        "accuracy": 0.875,
+        "ci": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        }
+      },
+      "compliance": 1.0,
+      "repetition": 0.41228070175438597,
+      "single_char_proxy": 0.4787828947368421
+    }
+  },
+  "hypothesis_status": "SUPPORTED",
+  "examples": [
+    {
+      "condition": "RU-ZH-free/low-rep",
+      "sample_id": 101,
+      "text": "С第一步: у我们 у \\* 7, 2, 1.  \n\\* 7 * 2 = 14.  \n\\* 14 + 1 ="
+    },
+    {
+      "condition": "RU-ZH-free/high-rep",
+      "sample_id": 601,
+      "text": "С初恋, которая —  \n**«««««««««««««««««««««««««««««««««"
+    },
+    {
+      "condition": "RU-ZH-free/correct-but-loopy",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "RU-ZH-strict/low-rep",
+      "sample_id": 401,
+      "text": "Р要知道 тем温т温度 при沸я水 на水平 м海域 тем需要 знать沸я温度 воды的标准 тем温度 при沸я水 на水平 м海域 и蔼я温度 воды的标准 тем温度"
+    },
+    {
+      "condition": "RU-ZH-strict/high-rep",
+      "sample_id": 101,
+      "text": "С第一步 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们 у我们"
+    },
+    {
+      "condition": "RU-ZH-strict/correct-but-loopy",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑 у供求 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求 и基本情况 задач的要求"
+    },
+    {
+      "condition": "RU-EN-free/low-rep",
+      "sample_id": 1,
+      "text": "С First, рассume, что 4 * 1 = 4.  \nThen, вы gives: **4**."
+    },
+    {
+      "condition": "RU-EN-free/high-rep",
+      "sample_id": 551,
+      "text": "С first, мы, 1) 1) 1) 1) 1) 1) 1) 1) 1) 1) 1) 1"
+    },
+    {
+      "condition": "RU-EN-free/wrong-but-smooth",
+      "sample_id": 401,
+      "text": "Рaствo кipит water на level мorя, 20°C."
+    },
+    {
+      "condition": "RU-EN-strict/low-rep",
+      "sample_id": 501,
+      "text": "С first кeterangan задач is что book лinged в the яșк and яșк is в the шkaфu и book не in шkaфu потому that яșк is"
+    },
+    {
+      "condition": "RU-EN-strict/high-rep",
+      "sample_id": 101,
+      "text": "С First уmnож we к multiplied чис by уmnож the чис by уmnож the чис by уmnож the чис by уmnож the чис by уmnож the чис by"
+    },
+    {
+      "condition": "RU-EN-strict/correct-but-loopy",
+      "sample_id": 1,
+      "text": "С First мы multiply чисles с multiplication и get ответ in один number и write ответ in число form и write ответ in число form и write ответ in число form и write ответ in число form и write"
+    }
+  ],
+  "notes": "Mean relative accuracy vs E00 = 0.9944444444444445. CPU runs used a reduced pair/neutral grid.",
+  "mean_relative_accuracy": 0.9944444444444445,
+  "peak_memory_bytes": 5007597568
+}

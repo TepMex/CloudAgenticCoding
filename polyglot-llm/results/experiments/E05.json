@@ -1,0 +1,94 @@
+{
+  "experiment_id": "E05",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "cyclic",
+    "random",
+    "prob_0.5",
+    "matched_random"
+  ],
+  "metrics": {
+    "cyclic": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "cost": 8.451418713558878,
+      "compliance": 1.0
+    },
+    "random": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "cost": 11.107683549116304,
+      "compliance": 1.0
+    },
+    "prob_0.5": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "cost": 9.07088965738332,
+      "compliance": 1.0
+    },
+    "matched_random": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "cost": 8.451418713558878,
+      "compliance": 1.0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "cyclic",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "random",
+      "sample_id": 1,
+      "text": "Сначала, 4 * 1 — 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "prob_0.5",
+      "sample_id": 1,
+      "text": "Снач第一步 рассуждаем:  \n4 * 1 = 4.\n\n2. **4**."
+    },
+    {
+      "condition": "matched_random",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    }
+  ],
+  "notes": "Full switch-probability grid and multi-seed replication are reserved for GPU overnight runs.",
+  "peak_memory_bytes": 5007831040
+}

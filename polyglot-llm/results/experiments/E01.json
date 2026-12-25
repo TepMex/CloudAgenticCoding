@@ -1,0 +1,186 @@
+{
+  "experiment_id": "E01",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "ru->RU",
+    "ru->ZH",
+    "ru->EN",
+    "zh->RU",
+    "zh->ZH",
+    "zh->EN",
+    "en->RU",
+    "en->ZH",
+    "en->EN"
+  ],
+  "metrics": {
+    "ru->RU": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "ru->ZH": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "ru->EN": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "zh->RU": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "zh->ZH": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "zh->EN": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "en->RU": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "en->ZH": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 1.0,
+        "ci": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    },
+    "en->EN": {
+      "accuracy": {
+        "n": 3,
+        "accuracy": 0.6666666666666666,
+        "ci": {
+          "mean": 0.6666666666666666,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        }
+      },
+      "compliance": 1.0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "ru->RU",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1"
+    },
+    {
+      "condition": "ru->ZH",
+      "sample_id": 1,
+      "text": "1. **1.**  \n   4 * 1 = 4.  \n\n**2.**  \n   **4**."
+    },
+    {
+      "condition": "ru->EN",
+      "sample_id": 1,
+      "text": "1. **Réalisez une analyse** :  \n   La question demande de calculer $ 4 \\times 1 $.\n\n2. **Effect"
+    },
+    {
+      "condition": "zh->RU",
+      "sample_id": 1,
+      "text": "4 1 4 1 4 1 4 1 4 1 4 1 4 1 4 1 "
+    },
+    {
+      "condition": "zh->ZH",
+      "sample_id": 1,
+      "text": "4乘1等于4。\n\n答案：4"
+    },
+    {
+      "condition": "zh->EN",
+      "sample_id": 1,
+      "text": "4 × 1 = 4\n\n**Answer:** 4"
+    },
+    {
+      "condition": "en->RU",
+      "sample_id": 1,
+      "text": "4 * 1 = 4."
+    },
+    {
+      "condition": "en->ZH",
+      "sample_id": 1,
+      "text": "4 * 1 = 4."
+    },
+    {
+      "condition": "en->EN",
+      "sample_id": 1,
+      "text": "The value of $ 4 \\times 1 $ is simply $ 4 $.  \n\n**Answer:** 4"
+    }
+  ],
+  "notes": "Matched minus mismatched accuracy gap = -0.056. Explicit prompt-language instructions were not exhaustively crossed on CPU.",
+  "gap": -0.05555555555555569,
+  "peak_memory_bytes": 5007831040
+}

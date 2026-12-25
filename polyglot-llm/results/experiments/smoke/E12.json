@@ -1,0 +1,39 @@
+{
+  "experiment_id": "E12",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "RU-ZH-token"
+  ],
+  "metrics": {
+    "n_texts": 3,
+    "mean_repetition": 0.18357487922705315,
+    "mean_distinct_2": 0.6984767025089607,
+    "script_counts": {
+      "ru_nounish": 4,
+      "zh_nounish": 4,
+      "ru_other": 3,
+      "zh_other": 0
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "mixed",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "mixed",
+      "sample_id": 101,
+      "text": "С第一步: у我们 у \\* 7, 2, 1.  \n\\* 7 * 2 = 14.  \n\\"
+    },
+    {
+      "condition": "mixed",
+      "sample_id": 201,
+      "text": "С 8-10, 10 — **«10»**, 10 — **«10»**.  \n10 —"
+    }
+  ],
+  "notes": "Standard POS taggers are unreliable on mixed script. Counts above are script heuristics, not a full I(Language;POS) estimate. Manual inspection of examples is required.",
+  "peak_memory_bytes": 5007482880
+}

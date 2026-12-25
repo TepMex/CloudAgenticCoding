@@ -1,0 +1,148 @@
+{
+  "experiment_id": "E07",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "0",
+    "1",
+    "2",
+    "4",
+    "8"
+  ],
+  "metrics": {
+    "curve": [
+      {
+        "lambda": 0,
+        "accuracy": 1.0,
+        "zh_share": 0.0
+      },
+      {
+        "lambda": 1,
+        "accuracy": 1.0,
+        "zh_share": 0.0
+      },
+      {
+        "lambda": 2,
+        "accuracy": 1.0,
+        "zh_share": 0.0
+      },
+      {
+        "lambda": 4,
+        "accuracy": 0.6666666666666666,
+        "zh_share": 0.0
+      },
+      {
+        "lambda": 8,
+        "accuracy": 0.6666666666666666,
+        "zh_share": 0.0
+      }
+    ],
+    "by_lambda": {
+      "0": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 1.0,
+          "ci": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "zh_share": 0.0,
+        "repetition": 0.022222222222222223,
+        "mean_tokens": 32.0
+      },
+      "1": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 1.0,
+          "ci": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "zh_share": 0.0,
+        "repetition": 0.022222222222222223,
+        "mean_tokens": 32.0
+      },
+      "2": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 1.0,
+          "ci": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "zh_share": 0.0,
+        "repetition": 0.0,
+        "mean_tokens": 32.0
+      },
+      "4": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "ci": {
+            "mean": 0.6666666666666666,
+            "low": 0.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "zh_share": 0.0,
+        "repetition": 0.0,
+        "mean_tokens": 31.333333333333332
+      },
+      "8": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "ci": {
+            "mean": 0.6666666666666666,
+            "low": 0.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "zh_share": 0.0,
+        "repetition": 0.03333333333333333,
+        "mean_tokens": 31.333333333333332
+      }
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "lambda=0",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1"
+    },
+    {
+      "condition": "lambda=1",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто умножение.  \n4 * 1"
+    },
+    {
+      "condition": "lambda=2",
+      "sample_id": 1,
+      "text": "1. **Рассуждение:**  \n   Чтобы вычислить $ 4 \\times 1 $, нужно умножить "
+    },
+    {
+      "condition": "lambda=4",
+      "sample_id": 1,
+      "text": "1. **Рассуждение:**  \n   4 * 1 = 4.\n\n2. **Ответ:** 4."
+    },
+    {
+      "condition": "lambda=8",
+      "sample_id": 1,
+      "text": "1. **Рассуждение:**  \n   4 * 1 = 4.\n\n2. **Ответ:** 4."
+    }
+  ],
+  "notes": "Constant Chinese bonus on Russian prompts. Alternating/increasing/decreasing bonuses remain for GPU follow-up.",
+  "peak_memory_bytes": 5007831040
+}

@@ -1,0 +1,149 @@
+{
+  "experiment_id": "E03",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "suite": "smoke",
+  "conditions": [
+    "RU-ZH-block1",
+    "RU-ZH-block2",
+    "RU-ZH-block4",
+    "RU-ZH-block8",
+    "RU-ZH-block16"
+  ],
+  "metrics": {
+    "curve": [
+      {
+        "block": 1,
+        "accuracy": 0.6666666666666666,
+        "relative": 0.6666666666666666
+      },
+      {
+        "block": 2,
+        "accuracy": 0.6666666666666666,
+        "relative": 0.6666666666666666
+      },
+      {
+        "block": 4,
+        "accuracy": 1.0,
+        "relative": 1.0
+      },
+      {
+        "block": 8,
+        "accuracy": 1.0,
+        "relative": 1.0
+      },
+      {
+        "block": 16,
+        "accuracy": 0.6666666666666666,
+        "relative": 0.6666666666666666
+      }
+    ],
+    "thresholds": {
+      "0.5": 1,
+      "0.75": 4,
+      "0.9": 4,
+      "0.95": 4
+    },
+    "by_condition": {
+      "RU-ZH-block1": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "ci": {
+            "mean": 0.6666666666666666,
+            "low": 0.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "block": 1,
+        "compliance": 1.0
+      },
+      "RU-ZH-block2": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "ci": {
+            "mean": 0.6666666666666666,
+            "low": 0.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "block": 2,
+        "compliance": 1.0
+      },
+      "RU-ZH-block4": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 1.0,
+          "ci": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "block": 4,
+        "compliance": 1.0
+      },
+      "RU-ZH-block8": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 1.0,
+          "ci": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "block": 8,
+        "compliance": 1.0
+      },
+      "RU-ZH-block16": {
+        "accuracy": {
+          "n": 3,
+          "accuracy": 0.6666666666666666,
+          "ci": {
+            "mean": 0.6666666666666666,
+            "low": 0.0,
+            "high": 1.0,
+            "n": 3
+          }
+        },
+        "block": 16,
+        "compliance": 1.0
+      }
+    }
+  },
+  "hypothesis_status": "INCONCLUSIVE",
+  "examples": [
+    {
+      "condition": "RU-ZH-block1",
+      "sample_id": 1,
+      "text": "С第一步 расс要考虑:  \n4 * 1 = 4.\n\nОт 4 * 1 = 4."
+    },
+    {
+      "condition": "RU-ZH-block2",
+      "sample_id": 1,
+      "text": "Снач第一步, 4 * 1 — 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "RU-ZH-block4",
+      "sample_id": 1,
+      "text": "Сначала расс米尔, 4 * 1 — 4 * 1 = 4.  \n**4**."
+    },
+    {
+      "condition": "RU-ZH-block8",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 у 1 — 4 * 1 = 4.\n\n✅ **4**."
+    },
+    {
+      "condition": "RU-ZH-block16",
+      "sample_id": 1,
+      "text": "Сначала рассуждаем:  \n4 умножить на 1 — это просто у简单的.  \n4 * 1 = 4"
+    }
+  ],
+  "notes": "Block lengths were reduced on CPU. Character/word normalization is reported from tokenizer stats, not as a substitute for token blocks.",
+  "peak_memory_bytes": 5007831040
+}
