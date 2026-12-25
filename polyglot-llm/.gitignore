@@ -25,6 +25,10 @@ results/steps/
 results/tokenizer/*.jsonl
 results/tokenizer/vocab_browser.json
 results/report_payload.json
+results/v2/*.sqlite
+results/v2/*.sqlite-journal
+results/v2/cache/
+results/v2/report_payload.json
 *.log
 .DS_Store
 .env

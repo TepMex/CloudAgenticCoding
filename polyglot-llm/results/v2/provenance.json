@@ -1,0 +1,39 @@
+{
+  "protocol_version": "v2.0",
+  "git_commit": "fe9e75a54e2f858b644c09554feedeb72cc1a489",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "quantization": "none",
+  "dtype": "float32",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_vocab_size": 151643,
+  "dataset_hash": "d67a7735f084a1d6b27f6bbe74a92454008af2a1633308ad9ddf98c2356522fe",
+  "config_hash": "aa6bc2fd8a062c48935a11028140343f87a31051b2e4e817ece48fb6a738a161",
+  "seed": 42,
+  "decoding": {
+    "temperature": 0.0,
+    "max_new_tokens": 96
+  },
+  "libraries": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "numpy": "2.4.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "tokenizers": "0.23.3"
+  },
+  "device": "cpu",
+  "cuda": false,
+  "gpu_name": "cpu",
+  "n_requested": 0,
+  "n_actual": 0,
+  "started_at_utc": "2026-12-25T03:42:11.441278+00:00",
+  "cpu_fallback": true,
+  "notes": [
+    "CUDA is unavailable; running on CPU without bitsandbytes NF4",
+    "CPU fallback model Qwen/Qwen3-0.6B instead of target Qwen/Qwen3-4B"
+  ],
+  "suite": "research"
+}

@@ -33,12 +33,27 @@ def collect_results() -> dict[str, Any]:
             tokenizer_stats = json.loads(stats_files[0].read_text(encoding="utf-8"))
     hypotheses = yaml.safe_load((ROOT / "hypotheses.yaml").read_text(encoding="utf-8"))
     doctor = _load_json(RESULTS / "doctor.json", {})
+    v2_experiments = {}
+    v2_dir = RESULTS / "v2" / "experiments"
+    if v2_dir.exists():
+        for path in sorted(v2_dir.glob("E*.json")):
+            v2_experiments[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+    hypotheses_v2 = {}
+    hyp2 = ROOT / "hypotheses_v2.yaml"
+    if hyp2.exists():
+        hypotheses_v2 = yaml.safe_load(hyp2.read_text(encoding="utf-8"))
+    compare = _load_json(RESULTS / "v2" / "compare_v1_v2.json", {})
+    provenance_v2 = _load_json(RESULTS / "v2" / "provenance.json", {})
     return {
         "doctor": doctor,
         "tokenizer": tokenizer_stats,
         "runs": runs,
         "experiments": experiments,
         "hypotheses": hypotheses,
+        "experiments_v2": v2_experiments,
+        "hypotheses_v2": hypotheses_v2,
+        "compare_v1_v2": compare,
+        "provenance_v2": provenance_v2,
         "vocab_browser": _load_json(RESULTS / "tokenizer" / "vocab_sample.json", [])
         or _load_json(RESULTS / "tokenizer" / "vocab_browser.json", [])[:4000],
     }

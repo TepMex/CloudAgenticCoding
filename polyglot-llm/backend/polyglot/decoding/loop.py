@@ -145,12 +145,11 @@ def generate(
             stopped = "empty_allowed_set"
             break
 
-        if mask_mode == "soft" and required is not None:
+        custom_mask = allowed_fn is not None or allowed_override is not None
+        if mask_mode == "soft" and (required is not None or custom_mask):
             bonus = allowed.to(dtype=raw_logits.dtype)
             constrained = apply_soft_mask(raw_logits, bonus, strength)
-        elif required is None and mask_mode != "hard":
-            constrained = raw_logits
-        elif required is None:
+        elif required is None and not custom_mask:
             constrained = raw_logits
         else:
             constrained = apply_hard_mask(raw_logits, allowed)

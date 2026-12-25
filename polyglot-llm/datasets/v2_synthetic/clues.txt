@@ -1,0 +1,50 @@
+cat|Какое домашнее животное мяукает?|哪种宠物会喵喵叫？|Which pet meows?
+dog|Какое домашнее животное лает?|哪种宠物会汪汪叫？|Which pet barks?
+elephant|У какого огромного животного есть хобот?|哪种大型动物有长鼻子？|Which huge animal has a trunk?
+giraffe|Какое наземное животное выше всех?|最高的陆地动物是什么？|What is the tallest land animal?
+zebra|Кто похож на лошадь в чёрно-белую полоску?|什么动物像马，身上有黑白条纹？|Which animal resembles a horse with black and white stripes?
+panda|Какой чёрно-белый медведь ест бамбук?|哪种黑白相间的熊吃竹子？|Which black and white bear eats bamboo?
+camel|На каком горбатом животном ездят по пустыне?|人们骑哪种背上有峰的动物穿越沙漠？|Which humped animal do people ride across deserts?
+bee|Какое насекомое собирает нектар и делает мёд?|哪种昆虫采花蜜并酿蜜？|Which insect collects nectar and makes honey?
+spider|Кто ловит мух в паутину?|什么动物织网捕捉苍蝇？|What catches flies in a web?
+snail|Какой моллюск с раковиной ползает по саду?|哪种背着壳的软体动物在花园里爬？|Which shelled mollusk crawls through gardens?
+octopus|У какого морского моллюска восемь рук?|哪种海洋软体动物有八条腕？|Which marine mollusk has eight arms?
+penguin|Какая нелетающая птица живёт в Антарктиде?|哪种不会飞的鸟生活在南极洲？|Which flightless bird lives in Antarctica?
+parrot|Какая яркая птица умеет повторять человеческую речь?|哪种色彩鲜艳的鸟能模仿人说话？|Which colorful bird can mimic human speech?
+rooster|Кто кукарекает по утрам?|什么动物清晨打鸣？|What animal crows at dawn?
+sun|Вокруг какой звезды вращается Земля?|地球绕哪颗恒星运行？|Which star does Earth orbit?
+moon|Как называется естественный спутник Земли?|地球的天然卫星叫什么？|What is Earth's natural satellite?
+rainbow|Какая разноцветная дуга видна после дождя?|雨后天空中出现的七彩弧线叫什么？|What colorful arc appears after rain?
+thunder|Что слышно после вспышки молнии?|闪电之后会听到什么？|What do you hear after lightning?
+ice|Во что превращается вода при замерзании?|水冻结后变成什么？|What does water become when it freezes?
+island|Как называется участок суши, окружённый водой?|四面环水的陆地叫什么？|What is a piece of land surrounded by water called?
+volcano|Из какой горы извергается лава?|哪种山会喷出熔岩？|What kind of mountain erupts with lava?
+desert|Как называется крайне сухая местность с дюнами?|有沙丘的极干旱地区叫什么？|What is a very dry region with sand dunes called?
+root|Какая часть растения впитывает воду из почвы?|植物的哪个部分从土里吸水？|Which part of a plant absorbs water from soil?
+banana|Какой длинный жёлтый фрукт чистят от кожуры?|哪种黄色长水果吃前要剥皮？|Which long yellow fruit do you peel?
+carrot|Какой оранжевый корнеплод любят кролики?|兔子爱吃哪种橙色根菜？|Which orange root vegetable do rabbits like?
+honey|Какую сладкую пищу делают пчёлы?|蜜蜂酿出什么甜食？|What sweet food do bees make?
+milk|Какую белую жидкость получают от коров?|从奶牛身上挤出的白色液体是什么？|What white liquid comes from cows?
+flour|Что получают при помоле пшеницы для выпечки?|小麦磨成什么用来做面包？|What is wheat ground into for baking?
+heart|Какой орган перекачивает кровь?|哪个器官负责泵血？|Which organ pumps blood?
+nose|Каким органом мы ощущаем запахи?|我们用什么器官闻气味？|Which organ do we smell with?
+knee|Какой сустав соединяет бедро и голень?|大腿和小腿之间是什么关节？|Which joint connects the thigh to the lower leg?
+key|Чем открывают механический замок?|用什么打开机械锁？|What opens a mechanical lock?
+mirror|В каком предмете видят своё отражение?|人们用什么看自己的倒影？|What object shows your reflection?
+umbrella|Что раскрывают над головой в дождь?|下雨时人们在头顶撑开什么？|What do you open above your head in the rain?
+pillow|Что кладут под голову во время сна?|睡觉时头下垫什么？|What do you put under your head to sleep?
+refrigerator|Какой кухонный прибор охлаждает продукты?|哪种厨房电器能冷藏食物？|Which kitchen appliance keeps food cold?
+library|Где берут книги на время бесплатно?|哪里可以免费借书？|Where can you borrow books for free?
+pharmacy|Где покупают лекарства по рецепту?|在哪里凭处方买药？|Where do you buy prescription medicine?
+airport|Откуда взлетают пассажирские самолёты?|客机从哪里起飞？|Where do passenger planes take off from?
+bridge|Что строят над рекой для проезда машин?|为了让汽车过河，人们在河上建什么？|What is built over a river for cars to cross?
+bicycle|Какой двухколёсный транспорт приводят в движение педалями?|哪种两轮车靠脚踩踏板前进？|Which two-wheeled vehicle is powered by pedals?
+train|Что состоит из вагонов и движется по рельсам между городами?|什么由多节车厢组成，沿铁轨在城市间行驶？|What consists of carriages and travels between cities on rails?
+cold|Какой антоним у слова «горячий»?|热的反义词是什么？|What is the opposite of hot?
+short|Какой антоним у слова «длинный»?|长的反义词是什么？|What is the opposite of long?
+wide|Какой антоним у слова «узкий»?|窄的反义词是什么？|What is the opposite of narrow?
+slow|Какой антоним у слова «быстрый»?|快的反义词是什么？|What is the opposite of fast?
+deep|Какой антоним у слова «мелкий» по отношению к водоёму?|形容水域时，浅的反义词是什么？|What is the opposite of shallow for a lake?
+buy|Какой глагол противоположен «продавать»?|出售的反义词是什么？|Which verb is the opposite of sell?
+forget|Какой глагол противоположен «помнить»?|记得的反义词是什么？|Which verb is the opposite of remember?
+close|Какое действие противоположно открыванию двери?|开门的相反动作是什么？|Which verb is the opposite of open for a door?

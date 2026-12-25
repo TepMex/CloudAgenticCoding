@@ -31,7 +31,21 @@ async function collectReport() {
   let vocab: unknown[] = [];
   const vocabPath = path.join(results, "tokenizer", "vocab_sample.json");
   if (existsSync(vocabPath)) vocab = JSON.parse(await Bun.file(vocabPath).text());
-  return { doctor, tokenizer, experiments, vocab_browser: vocab };
+  const experiments_v2: Record<string, unknown> = {};
+  const v2Dir = path.join(results, "v2", "experiments");
+  if (existsSync(v2Dir)) {
+    const glob = new Bun.Glob("E*.json");
+    for await (const file of glob.scan(v2Dir)) {
+      experiments_v2[file.replace(".json", "")] = JSON.parse(await Bun.file(path.join(v2Dir, file)).text());
+    }
+  }
+  let provenance_v2 = {};
+  const provPath = path.join(results, "v2", "provenance.json");
+  if (existsSync(provPath)) provenance_v2 = JSON.parse(await Bun.file(provPath).text());
+  let compare_v1_v2 = {};
+  const comparePath = path.join(results, "v2", "compare_v1_v2.json");
+  if (existsSync(comparePath)) compare_v1_v2 = JSON.parse(await Bun.file(comparePath).text());
+  return { doctor, tokenizer, experiments, experiments_v2, provenance_v2, compare_v1_v2, vocab_browser: vocab };
 }
 
 const proc = Bun.spawn(["bun", "install"], { cwd: frontend, stdout: "inherit", stderr: "inherit" });

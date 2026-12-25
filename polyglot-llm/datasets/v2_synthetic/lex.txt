@@ -1,0 +1,48 @@
+animal
+кошка собака волк лиса медведь тигр лев слон заяц кролик лошадь корова овца коза свинья осёл верблюд олень жираф зебра обезьяна панда мышь крыса белка ёж кит дельфин акула тюлень
+猫 狗 狼 狐狸 熊 老虎 狮子 大象 野兔 兔子 马 奶牛 绵羊 山羊 猪 驴 骆驼 鹿 长颈鹿 斑马 猴子 熊猫 老鼠 大鼠 松鼠 刺猬 鲸鱼 海豚 鲨鱼 海豹
+cat dog wolf fox bear tiger lion elephant hare rabbit horse cow sheep goat pig donkey camel deer giraffe zebra monkey panda mouse rat squirrel hedgehog whale dolphin shark seal
+fauna
+орёл сова утка гусь лебедь воробей голубь ворона пингвин попугай курица петух страус павлин чайка аист дятел журавль сокол ласточка пчела муравей комнатная_муха комар бабочка паук жук улитка лягушка змея черепаха крокодил ящерица рыба краб осьминог медуза креветка
+鹰 猫头鹰 鸭子 鹅 天鹅 麻雀 鸽子 乌鸦 企鹅 鹦鹉 母鸡 公鸡 鸵鸟 孔雀 海鸥 鹳 啄木鸟 鹤 隼 燕子 蜜蜂 蚂蚁 家蝇 蚊子 蝴蝶 蜘蛛 甲虫 蜗牛 青蛙 蛇 乌龟 鳄鱼 蜥蜴 鱼 螃蟹 章鱼 水母 虾
+eagle owl duck goose swan sparrow pigeon crow penguin parrot hen rooster ostrich peacock gull stork woodpecker crane falcon swallow bee ant housefly mosquito butterfly spider beetle snail frog snake turtle crocodile lizard fish crab octopus jellyfish shrimp
+nature
+солнце луна звезда планета космос небо облако дождь снег град ветер буря туман молния гром радуга лёд роса мороз огонь дым пепел вода воздух почва песок камень глина пыль грязь гора холм долина лес река озеро море океан остров пляж пустыня пещера водопад вулкан берег болото ручей скала равнина поле
+太阳 月亮 星星 行星 宇宙 天空 云 雨 雪 冰雹 风 风暴 雾 闪电 雷 彩虹 冰 露水 严寒 火 烟 灰烬 水 空气 土壤 沙子 石头 黏土 灰尘 泥 山 小山 山谷 森林 河 湖 海 海洋 岛 沙滩 沙漠 洞穴 瀑布 火山 岸 沼泽 小溪 悬崖 平原 田野
+sun moon star planet universe sky cloud rain snow hail wind storm fog lightning thunder rainbow ice dew frost fire smoke ash water air soil sand stone clay dust mud mountain hill valley forest river lake sea ocean island beach desert cave waterfall volcano shore swamp stream cliff plain field
+plant
+дерево трава цветок лист ветка корень семя плод кора ствол дуб сосна берёза ива клён бамбук роза лилия тюльпан подсолнух кактус гриб мох куст пшеница кукуруза овёс рожь ячмень хлопок
+树 草 花 叶子 树枝 根 种子 果实 树皮 树干 橡树 松树 桦树 柳树 枫树 竹子 玫瑰 百合 郁金香 向日葵 仙人掌 蘑菇 苔藓 灌木 小麦 玉米 燕麦 黑麦 大麦 棉花
+tree grass flower leaf branch root seed fruit bark trunk oak pine birch willow maple bamboo rose lily tulip sunflower cactus mushroom moss shrub wheat corn oats rye barley cotton
+food
+яблоко груша банан апельсин лимон персик слива вишня виноград арбуз дыня ананас манго клубника малина голубика кокос огурец помидор картофель морковь капуста лук чеснок тыква баклажан латук шпинат горох фасоль хлеб сыр молоко масло яйцо мясо говядина свинина курятина рис лапша суп соль сахар мёд шоколад торт печенье мороженое чай кофе сок йогурт уксус мука
+苹果 梨 香蕉 橙子 柠檬 桃子 李子 樱桃 葡萄 西瓜 甜瓜 菠萝 芒果 草莓 覆盆子 蓝莓 椰子 黄瓜 西红柿 土豆 胡萝卜 卷心菜 洋葱 大蒜 南瓜 茄子 生菜 菠菜 豌豆 豆子 面包 奶酪 牛奶 黄油 鸡蛋 肉 牛肉 猪肉 鸡肉 米饭 面条 汤 盐 糖 蜂蜜 巧克力 蛋糕 饼干 冰淇淋 茶 咖啡 果汁 酸奶 醋 面粉
+apple pear banana orange lemon peach plum cherry grape watermelon melon pineapple mango strawberry raspberry blueberry coconut cucumber tomato potato carrot cabbage onion garlic pumpkin eggplant lettuce spinach pea bean bread cheese milk butter egg meat beef pork chicken rice noodles soup salt sugar honey chocolate cake cookie ice_cream tea coffee juice yogurt vinegar flour
+body
+голова лицо глаз ухо нос рот губа зуб язык подбородок щека лоб бровь ресница волосы шея плечо локоть запястье ладонь палец ноготь спина грудь живот колено пятка стопа кожа кость мышца кровь сердце мозг лёгкое печень почка желудок кишечник позвоночник
+头 脸 眼睛 耳朵 鼻子 嘴 嘴唇 牙齿 舌头 下巴 脸颊 额头 眉毛 睫毛 头发 脖子 肩膀 肘 手腕 手掌 手指 指甲 背 胸部 腹部 膝盖 脚后跟 脚 皮肤 骨头 肌肉 血液 心脏 大脑 肺 肝脏 肾 胃 肠道 脊柱
+head face eye ear nose mouth lip tooth tongue chin cheek forehead eyebrow eyelash hair neck shoulder elbow wrist palm finger fingernail back chest abdomen knee heel foot skin bone muscle blood heart brain lung liver kidney stomach intestine spine
+home
+дом комната кухня спальня ванная коридор балкон крыша потолок стена пол дверь окно лестница замок ключ стол стул кресло диван кровать шкаф полка зеркало ковёр штора лампа свеча подушка одеяло полотенце мыло щётка расчёска чашка тарелка ложка вилка нож кастрюля чайник бутылка ведро коробка корзина холодильник духовка часы зонт сумка
+房子 房间 厨房 卧室 浴室 走廊 阳台 屋顶 天花板 墙 地板 门 窗户 楼梯 锁 钥匙 桌子 椅子 扶手椅 沙发 床 衣柜 架子 镜子 地毯 窗帘 灯 蜡烛 枕头 被子 毛巾 肥皂 刷子 梳子 杯子 盘子 勺子 叉子 刀 锅 水壶 瓶子 桶 盒子 篮子 冰箱 烤箱 钟 雨伞 包
+house room kitchen bedroom bathroom corridor balcony roof ceiling wall floor door window stairs lock key table chair armchair sofa bed wardrobe shelf mirror carpet curtain lamp candle pillow quilt towel soap brush comb cup plate spoon fork knife pot kettle bottle bucket box basket refrigerator oven clock umbrella bag
+city
+город деревня улица дорога мост тоннель площадь парк сад школа университет библиотека музей театр больница аптека магазин рынок ресторан гостиница железнодорожный_вокзал аэропорт порт завод ферма банк почта стадион бассейн башня церковь храм дворец тюрьма автобус поезд самолёт корабль лодка автомобиль велосипед мотоцикл трамвай метро такси грузовик вертолёт ракета колесо двигатель
+城市 村庄 街道 道路 桥 隧道 广场 公园 花园 学校 大学 图书馆 博物馆 剧院 医院 药店 商店 市场 餐厅 酒店 火车站 机场 港口 工厂 农场 银行 邮局 体育场 游泳池 塔 教堂 寺庙 宫殿 监狱 公共汽车 火车 飞机 轮船 小船 汽车 自行车 摩托车 有轨电车 地铁 出租车 卡车 直升机 火箭 轮子 发动机
+city village street road bridge tunnel square park garden school university library museum theater hospital pharmacy shop market restaurant hotel train_station airport harbor factory farm bank post_office stadium swimming_pool tower church temple palace prison bus train airplane ship boat car bicycle motorcycle tram subway taxi truck helicopter rocket wheel engine
+abstract
+любовь дружба надежда страх радость грусть гнев счастье спокойствие зависть стыд вина доверие уважение свобода справедливость равенство истина ложь красота мудрость знание память внимание воображение мысль идея мечта цель причина следствие выбор решение ошибка успех неудача опыт привычка терпение смелость опасность безопасность здоровье жизнь смерть время история культура искусство наука
+爱 友谊 希望 恐惧 喜悦 悲伤 愤怒 幸福 平静 嫉妒 羞耻 内疚 信任 尊重 自由 公正 平等 真理 谎言 美 智慧 知识 记忆 注意力 想象力 思想 想法 梦想 目标 原因 结果 选择 决定 错误 成功 失败 经验 习惯 耐心 勇气 危险 安全 健康 生命 死亡 时间 历史 文化 艺术 科学
+love friendship hope fear joy sadness anger happiness calm envy shame guilt trust respect freedom justice equality truth lie beauty wisdom knowledge memory attention imagination thought idea dream goal cause consequence choice decision mistake success failure experience habit patience courage danger safety health life death time history culture art science
+verb
+читать писать говорить слушать видеть слышать думать понимать помнить забывать учиться преподавать спрашивать отвечать считать рисовать петь танцевать смеяться плакать улыбаться спать просыпаться есть пить готовить покупать продавать платить искать находить терять открывать закрывать начинать заканчивать строить разрушать ремонтировать мыть бежать прыгать плавать летать сидеть стоять падать подниматься толкать тянуть
+读 写 说 听 看见 听见 思考 理解 记得 忘记 学习 教 提问 回答 计数 画画 唱歌 跳舞 笑 哭 微笑 睡觉 醒来 吃 喝 做饭 购买 出售 付款 寻找 找到 丢失 打开 关闭 开始 结束 建造 破坏 修理 清洗 跑 跳跃 游泳 飞行 坐 站 跌倒 上升 推 拉
+read write speak listen see hear think understand remember forget learn teach ask answer count draw sing dance laugh cry smile sleep wake_up eat drink cook buy sell pay search find lose open close begin finish build destroy repair wash run jump swim fly sit stand fall rise push pull
+adj
+большой маленький высокий низкий длинный короткий широкий узкий толстый тонкий тяжёлый лёгкий быстрый медленный горячий холодный тёплый прохладный сухой мокрый чистый грязный новый старый молодой красивый уродливый умный глупый сильный слабый богатый бедный дорогой дешёвый простой сложный глубокий мелкий светлый тёмный мягкий твёрдый сладкий кислый горький солёный острый гладкий круглый
+大 小 高 低 长 短 宽 窄 厚 薄 重 轻 快 慢 热 冷 温暖 凉爽 干 湿 干净 肮脏 新 旧 年轻 漂亮 丑陋 聪明 愚蠢 强壮 虚弱 富有 贫穷 昂贵 便宜 简单 复杂 深 浅 明亮 黑暗 柔软 坚硬 甜 酸 苦 咸 锋利 光滑 圆
+big small tall low long short wide narrow thick thin heavy lightweight fast slow hot cold warm cool dry wet clean dirty new old young beautiful ugly smart stupid strong weak rich poor expensive cheap simple complex deep shallow bright dark soft hard sweet sour bitter salty sharp smooth round
+number
+ноль один два три четыре пять шесть семь восемь девять десять сто тысяча миллион
+零 一 二 三 四 五 六 七 八 九 十 百 千 百万
+zero one two three four five six seven eight nine ten hundred thousand million
