@@ -1,0 +1,54 @@
+model:
+  target_id: Qwen/Qwen3-4B
+  cpu_fallback_id: Qwen/Qwen3-0.6B
+  gguf_repo: Qwen/Qwen3-4B-GGUF
+  gguf_file: Qwen3-4B-Q4_K_M.gguf
+  quantization: q4
+  compute_dtype: bfloat16
+  enable_thinking: false
+  trust_remote_code: true
+
+sampling:
+  temperature: 0.0
+  top_k: 0
+  top_p: 1.0
+  max_new_tokens: 128
+  seed: 42
+
+runtime:
+  device: auto
+  backend: auto
+  vram_budget_gb: 8
+  oom_backoff: true
+
+generation:
+  prompt_id: baseline_v1
+
+phases:
+  smoke:
+    split: smoke
+    profiles: [V1000]
+    experiments: all
+    max_new_tokens: 96
+  development:
+    split: dev
+    profiles: [V500, V1000, V2000]
+    experiments: [E00, E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21]
+    max_new_tokens: 128
+  optimization:
+    split: dev
+    profiles: [V1000]
+    max_new_tokens: 128
+  final:
+    split: test
+    profiles: [V250, V500, V750, V1000, V1500, V2000, V3000, VALL]
+    seeds: [42, 43, 44]
+    max_new_tokens: 128
+  literary:
+    split: paragraphs
+    profiles: [V1000]
+    max_new_tokens: 192
+
+eval:
+  embedding_model: BAAI/bge-small-zh-v1.5
+  jieba: true

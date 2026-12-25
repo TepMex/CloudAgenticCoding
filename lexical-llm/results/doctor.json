@@ -1,0 +1,24 @@
+{
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "device": "cpu",
+  "cuda": false,
+  "mps": false,
+  "gpu_name": "cpu",
+  "vram_gb": null,
+  "ram_gb": 15.628181457519531,
+  "target_model": "Qwen/Qwen3-4B",
+  "resolved_model": "Qwen/Qwen3-0.6B",
+  "notes": [
+    "bitsandbytes is not available",
+    "Target RTX 5050 / NF4 path is unavailable",
+    "Fallback measurements are not Qwen3-4B 4-bit GPU results",
+    "CPU llama.cpp Q4_K_M path; not RTX 5050 NF4 measurements"
+  ],
+  "target_protocol": false,
+  "bitsandbytes": false,
+  "model_id": "Qwen/Qwen3-4B-GGUF:Qwen3-4B-Q4_K_M.gguf",
+  "quantized": true,
+  "dtype": "q4_k_m",
+  "backend": "llama.cpp",
+  "load_ok": true
+}

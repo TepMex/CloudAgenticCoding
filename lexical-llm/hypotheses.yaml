@@ -1,0 +1,148 @@
+# Pre-registered criteria. Do not change after inspecting held-out test results.
+meta:
+  registered_before_final_test: true
+  registered_before_smoke: true
+  statuses: [SUPPORTED, REJECTED, INCONCLUSIVE]
+  notes:
+    - Human comprehension hypotheses stay INCONCLUSIVE without reader evaluation.
+    - CPU or fallback-model measurements cannot confirm the Qwen3-4B Q4 protocol.
+    - Smoke n=10 is insufficient for SUPPORTED/REJECTED except technical H01.
+
+hypotheses:
+  H01:
+    statement: Hard Mask обеспечивает 100% покрытия иероглифов при технически корректном декодировании
+    support_if:
+      - On technically completed E02 outputs, character coverage after removing exact protected_terms equals 1.0
+      - Zero leaked unknown characters on the decoded string
+    reject_if:
+      - Any completed E02 output contains an unknown character outside exact protected_terms
+    inconclusive_if:
+      - No real E02 generations are available
+
+  H02:
+    statement: Soft Mask улучшает покрытие относительно Prompt Only
+    support_if:
+      - Best E03-E08 mean character coverage exceeds E01 by >= 0.05 on the same items
+      - Paired bootstrap 95% CI of the difference excludes 0
+    reject_if:
+      - No soft penalty improves mean character coverage vs E01 by >= 0.02
+    inconclusive_if:
+      - n < 30 or CI includes 0 while point estimate is positive
+
+  H03:
+    statement: Soft Mask сохраняет смысл лучше Hard Mask при близком покрытии
+    support_if:
+      - Among configs with mean CC within 0.02 of E02, a soft method has higher fact preservation by >= 0.05
+    reject_if:
+      - Soft methods with comparable coverage have fact preservation <= E02
+    inconclusive_if:
+      - No soft method reaches coverage within 0.02 of E02, or n < 30
+
+  H04:
+    statement: Существует оптимальный диапазон penalty
+    support_if:
+      - Coverage is non-decreasing in penalty across E03-E08 within noise
+      - Fact preservation peaks at an interior penalty or a contiguous interior range, not at both extremes equally
+    reject_if:
+      - Quality and coverage move monotonically so that the best tradeoff is always the weakest or strongest penalty
+    inconclusive_if:
+      - n < 30 or curves are flat within CI
+
+  H05:
+    statement: Dynamic Mask превосходит статический штраф
+    support_if:
+      - E11 or E12 Pareto-dominates the best static penalty on coverage and fact preservation, or wins both metrics by >= 0.03
+    reject_if:
+      - Best static penalty is at least as good on both coverage and fact preservation
+    inconclusive_if:
+      - Mixed wins or n < 30
+
+  H06:
+    statement: Backtracking снижает частоту деградации текста
+    support_if:
+      - E13 degraded-answer rate is lower than E02 by >= 0.05 absolute, or fact preservation higher by >= 0.05
+    reject_if:
+      - E13 is not better than E02 on degradation or facts
+    inconclusive_if:
+      - n < 30 or E13 rarely triggered
+
+  H07:
+    statement: Ограничение слов эффективнее ограничения иероглифов для понимания
+    support_if:
+      - Requires human understandability ratings; automatic WC is supporting evidence only
+    reject_if:
+      - Human ratings show word constraints are not easier to understand
+    inconclusive_if:
+      - No human evaluation, regardless of automatic word coverage
+
+  H08:
+    statement: Constraint pressure коррелирует с семантическими ошибками
+    support_if:
+      - Spearman correlation between mean constraint pressure and fact-loss is >= 0.30 with p < 0.05
+    reject_if:
+      - Absolute correlation < 0.10 or p >= 0.05 with n >= 30
+    inconclusive_if:
+      - n < 30 or pressure has near-zero variance
+
+  H09:
+    statement: Генерация нескольких кандидатов улучшает итоговое качество
+    support_if:
+      - E14 selected candidate improves fact preservation or coverage vs single-sample E02/E05 by >= 0.03 without using gold keys
+    reject_if:
+      - Multi-candidate selection does not improve automatic quality
+    inconclusive_if:
+      - n < 30
+
+  H10:
+    statement: Повторное упрощение приводит к накоплению семантических потерь
+    support_if:
+      - Fact preservation after 2 or 3 extra iterations is lower than after the first pass by >= 0.03
+    reject_if:
+      - Extra iterations do not reduce fact preservation
+    inconclusive_if:
+      - n < 30 or later iterations almost never run
+
+  H11:
+    statement: Unrestricted Thinking улучшает результат ограниченной генерации
+    support_if:
+      - E19 fact preservation exceeds the matched non-thinking constrained run by >= 0.03
+    reject_if:
+      - Thinking does not improve facts or coverage
+    inconclusive_if:
+      - Backend cannot separate reasoning from the answer, or n < 30
+
+  H12:
+    statement: При словаре из 1000 иероглифов возможно практически полезное упрощение
+    support_if:
+      - Requires human ratings plus engineering targets on V1000
+    reject_if:
+      - Even the best method misses coverage/fact targets by a wide margin on V1000
+    inconclusive_if:
+      - No human evaluation; automatic metrics alone cannot confirm usefulness
+
+  H13:
+    statement: Сложность текста можно плавно регулировать одним параметром
+    support_if:
+      - A single parameter (penalty or coverage budget) produces a monotonic coverage curve spanning >= 0.10 CC with gradual steps
+    reject_if:
+      - Coverage jumps or saturates so that intermediate values are unused
+    inconclusive_if:
+      - n < 30
+
+  H14:
+    statement: Персонализированный словарь эффективнее частотного словаря аналогичного размера для конкретного пользователя
+    support_if:
+      - Requires a PERSONAL profile and reader evaluation
+    reject_if:
+      - PERSONAL coverage/quality is not better than a matched frequency profile
+    inconclusive_if:
+      - PERSONAL profile is absent
+
+  H15:
+    statement: Комбинация упрощения и пояснений эффективнее полного запрета незнакомой лексики
+    support_if:
+      - Requires human evaluation; automatic fact preservation of E20 vs E02 is supporting evidence
+    reject_if:
+      - Human ratings prefer hard ban
+    inconclusive_if:
+      - No human evaluation

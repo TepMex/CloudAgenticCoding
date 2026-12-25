@@ -36,6 +36,7 @@ This repository hosts multiple browser apps and Android APK landing pages. Each 
 | `kontur-dnya` | [kontur-dnya](https://tepmex.github.io/CloudAgenticCoding/kontur-dnya/) | Контур дня · журнал 16 часов по 15 минут после пробуждения с Mi Fitness (APK) |
 | `kpt` | [kpt](https://tepmex.github.io/CloudAgenticCoding/kpt/) | КПТ · дневник мыслей ABCDEF (APK) |
 | `langswap-browser` | [langswap-browser](https://tepmex.github.io/CloudAgenticCoding/langswap-browser/) | LangSwap Browser · Reader Mode with known Chinese words in Russian pages (APK) |
+| `lexical-llm` | [lexical-llm](https://tepmex.github.io/CloudAgenticCoding/lexical-llm/) | lexical-llm · персонализированное упрощение китайского текста ограничением декодирования |
 | `local-tts` | [local-tts](https://tepmex.github.io/CloudAgenticCoding/local-tts/) | Local TTS · on-device Vosk ONNX text-to-speech (APK) |
 | `mandarin-kanshu-pengyou` | [mandarin-kanshu-pengyou](https://tepmex.github.io/CloudAgenticCoding/mandarin-kanshu-pengyou/) | 看书朋友 · local-first Chinese EPUB reading companion |
 | `mandarin-koan` | [mandarin-koan](https://tepmex.github.io/CloudAgenticCoding/mandarin-koan/) | Mandarin Koan |

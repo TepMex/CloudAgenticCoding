@@ -1,0 +1,10 @@
+{"id": "daily_003", "category": "daily", "kind": "sentence", "source": "洗衣机甩干时声音很大，楼下的邻居却说没听见。", "protected_terms": [], "difficulty": 2, "split": "dev"}
+{"id": "dialogue_001", "category": "dialogue", "kind": "sentence", "source": "“别等我吃饭了，今晚还得加班。”", "protected_terms": [], "difficulty": 2, "split": "dev"}
+{"id": "nature_003", "category": "nature", "kind": "sentence", "source": "山腰以上仍盖着雪，山脚的桃花却已经开了。", "protected_terms": [], "difficulty": 3, "split": "dev"}
+{"id": "emotion_001", "category": "emotion", "kind": "sentence", "source": "收到录取通知的那一刻，她先是愣住了，随后放声大哭。", "protected_terms": [], "difficulty": 3, "split": "dev"}
+{"id": "action_006", "category": "action", "kind": "sentence", "source": "救援队沿着脚印追到悬崖边，却没发现失踪的孩子。", "protected_terms": [], "difficulty": 3, "split": "dev"}
+{"id": "abstract_001", "category": "abstract", "kind": "sentence", "source": "拥有更多选择未必能让人更自由，有时反而让人难以下定决心。", "protected_terms": [], "difficulty": 4, "split": "dev"}
+{"id": "fantasy_004", "category": "fantasy", "kind": "sentence", "source": "每动用一次照骨镜，持镜人就会失去一年的寿命。", "protected_terms": ["照骨镜"], "difficulty": 4, "split": "dev"}
+{"id": "grammar_005", "category": "grammar", "kind": "sentence", "source": "这件事倒不是没人管，而是管的人太多，谁也做不了主。", "protected_terms": [], "difficulty": 4, "split": "dev"}
+{"id": "p_fantasy_001", "category": "fantasy", "kind": "paragraph", "source": "沈月把铜镜借给了师弟，叮嘱他天亮前务必归还。师弟半夜便送回了镜子。可直到太阳升起，镜子里映出的仍是师弟的脸。", "protected_terms": ["沈月"], "difficulty": 5, "split": "dev"}
+{"id": "p_abstract_003", "category": "abstract", "kind": "paragraph", "source": "老师把同一道题交给两组学生，一组可以讨论，另一组只能独立作答。前一组交卷更快，但错得也更多。只比较速度，就会漏掉这个差别。", "protected_terms": [], "difficulty": 5, "split": "dev"}
